@@ -1,7 +1,7 @@
 /* FILE: js/views_roadmap.js | TAB 1 V3.1: GIA SACH (3) + KHUNG THONG NHAT (24 CUM) + SOP + ON QUIZ */
 window.HVViewsRoadmap = (function () {
   var ui = {
-    sub: 'books',          // 'books' | 'unified' | 'sop'
+    sub: 'books',          // 'books' | 'unified' | 'studio' | 'sop'
     activeBookId: '',
     filt: 'ALL',
     openAcc: {},
@@ -79,6 +79,7 @@ window.HVViewsRoadmap = (function () {
         '<div class="chip-row">' +
           '<button type="button" class="btn btn-pri btn-sm" data-act="openUnit" data-id="' + esc(st.lastUnitId || 'U0.1.1') + '">▶ Học Tiếp (' + esc(st.lastUnitId || 'U0.1.1') + ')</button>' +
           '<button type="button" class="btn btn-amb btn-sm" data-act="openQuizArena" data-val="ALL" title="Làm nhanh 5 câu trắc nghiệm phản xạ từ ' + qCnt + ' câu">⚡ Ôn 5 Câu Quiz</button>' +
+          '<button type="button" class="btn btn-grn btn-sm" data-act="setT1Sub" data-val="studio" title="Đúc 2 Bộ Quy Trình Master A–Z &amp; Đồng bộ NotebookLM">🏭 Đúc Quy Trình</button>' +
           '<button type="button" class="btn btn-sm" data-act="openImportUnit">📥 Nạp Bài</button>' +
         '</div></div>' +
       '<div class="prog-track" style="height:8px;margin:4px 0 0;"><div class="prog-fill" style="width:' + pr.pct + '%"></div></div></div>';
@@ -102,12 +103,17 @@ window.HVViewsRoadmap = (function () {
         '<div class="book-hd"><span>➕ <b>Khe Cắm Sách Mới (Vô Hạn)</b></span><span class="badge">Scale-Up</span></div>' +
         '<div class="sub-txt" style="text-align:left;">Sẵn sàng cho 100 cuốn sách &amp; tinh hoa VAM ở Đợt 2 (Antigravity + Pyramid Compiler)!</div></button></div>';
 
+    var v3d = (window.HVSync.getConn().v3Drive || {});
+    var bkDrvUrl = activeBook && v3d.books && v3d.books[activeBook.id];
     var filtBar = '<div class="card-hd" style="margin:0 0 8px;">' +
       '<div class="chip-row">' +
         [['ALL', 'Tất cả'], ['TODO', 'Chưa học'], ['FUZZY', '⚠️ Lơ mơ'], ['DONE', '✅ Đã thông']].map(function (f) {
           return '<button type="button" class="chip ' + (ui.filt === f[0] ? 'active' : '') + '" data-act="setRmFilt" data-val="' + f[0] + '">' + f[1] + '</button>';
         }).join('') + '</div>' +
-      '<div class="chip-row"><button type="button" class="btn btn-sm" data-act="expandAllAcc">📂 Mở hết</button><button type="button" class="btn btn-sm" data-act="collapseAllAcc">📁 Thu gọn</button></div></div>';
+      '<div class="chip-row">' +
+      (activeBook ? '<button type="button" class="btn btn-ext btn-sm" data-act="openStudioWithNlm" data-val="BOOK_' + esc(activeBook.id) + '">📓 NotebookLM Sách Này</button>' : '') +
+      (bkDrvUrl ? '<a class="btn btn-sm" href="' + esc(bkDrvUrl) + '" target="_blank" rel="noopener">📂 Drive Sách</a>' : '') +
+      '<button type="button" class="btn btn-sm" data-act="expandAllAcc">📂 Mở hết</button><button type="button" class="btn btn-sm" data-act="collapseAllAcc">📁 Thu gọn</button></div></div>';
 
     if (!activeBook) return shelfHtml;
     var accs = activeBook.chapters.map(function (ch) {
@@ -155,7 +161,9 @@ window.HVViewsRoadmap = (function () {
     var seg = '<div class="seg-bar">' +
       '<button type="button" class="seg-btn ' + (ui.sub === 'books' ? 'active' : '') + '" data-act="setT1Sub" data-val="books">📚 Giá Sách (' + booksN + ')</button>' +
       '<button type="button" class="seg-btn ' + (ui.sub === 'unified' ? 'active' : '') + '" data-act="setT1Sub" data-val="unified">🧬 Khung Thống Nhất (24 Cụm)</button>' +
-      '<button type="button" class="seg-btn ' + (ui.sub === 'sop' ? 'active' : '') + '" data-act="setT1Sub" data-val="sop">🧭 SOP Vibe Code A–Z</button></div>';
+      '<button type="button" class="seg-btn ' + (ui.sub === 'studio' ? 'active' : '') + '" data-act="setT1Sub" data-val="studio">🏭 Đúc Quy Trình</button>' +
+      '<button type="button" class="seg-btn ' + (ui.sub === 'sop' ? 'active' : '') + '" data-act="setT1Sub" data-val="sop">🧭 SOP A–Z</button></div>';
+    if (ui.sub === 'studio') return seg + window.HVPlaybook.renderStudioView(st);
     if (ui.sub === 'sop') return seg + renderSopPlaybook(st);
     if (ui.sub === 'unified') return seg + renderHeaderBar(st) + window.HVViewsUnified.renderUnifiedView(st);
     return seg + renderHeaderBar(st) + renderBooksView(st);

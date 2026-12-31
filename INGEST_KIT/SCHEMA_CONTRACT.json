@@ -1,0 +1,56 @@
+{
+  "atomic_card_v1_required_fields": [
+    "card_id",
+    "canonical_slug",
+    "domain",
+    "cluster_id",
+    "sub_topic",
+    "card_type",
+    "source_kind",
+    "freshness_date",
+    "authority_tier",
+    "evidence_count",
+    "core_rule",
+    "verbatim_hard_facts",
+    "when_to_use",
+    "when_not_to_use",
+    "source_refs",
+    "tags",
+    "supersedes"
+  ],
+  "enums": {
+    "domain": [
+      "Vibe Code & AI",
+      "Tiếng Anh & Sư Phạm"
+    ],
+    "card_type": [
+      "PRINCIPLE",
+      "WORKFLOW",
+      "HACK_FIX",
+      "ANTI_PATTERN",
+      "TOOL_CMD"
+    ],
+    "source_kind": [
+      "BOOK",
+      "FB_POST",
+      "DOC_NOTE"
+    ],
+    "authority_tier": [
+      "S",
+      "A",
+      "B"
+    ]
+  },
+  "rules": {
+    "freshness_regex": "^20\\d{2}-(0[1-9]|1[0-2])$",
+    "core_rule_len": [
+      20,
+      220
+    ],
+    "when_to_use_min_len": 15,
+    "min_hard_facts": 1,
+    "min_source_refs": 1,
+    "max_cards_per_tier3_pack": 25,
+    "min_audit_preservation_ratio": 0.95
+  }
+}

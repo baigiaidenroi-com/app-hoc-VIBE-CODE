@@ -55,6 +55,7 @@ window.HVApp = (function () {
     if (window.HVViewsUnified && window.HVViewsUnified.handleAction(act, el)) return;
     if (window.HVQuizArena && window.HVQuizArena.handleAction(act, el)) return;
     if (window.HVWorkshop && window.HVWorkshop.handleAction(act, el)) return;
+    if (window.HVPlaybook && window.HVPlaybook.handleAction(act, el)) return;
 
     var st = window.HVSync.getState();
     if (act === 'goTab') { activeTab = el.getAttribute('data-val'); render(); window.scrollTo({ top: 0 }); return; }
@@ -253,6 +254,7 @@ window.HVApp = (function () {
     if (window.HVVerify && window.HVVerify.handleInput(k, ev.target.value)) return;
     if (window.HVViewsImprove && window.HVViewsImprove.handleInput(k, ev.target.value)) return;
     if (window.HVViewsUnified && window.HVViewsUnified.handleInput(k, ev.target)) return;
+    if (window.HVPlaybook && window.HVPlaybook.handleInput(k, ev.target)) return;
     if (k === 'dictQ') { window.HVViewsLearn.ui.dictQ = ev.target.value; render(); var i1 = document.querySelector('[data-in="dictQ"]'); if (i1) { i1.focus(); i1.setSelectionRange(i1.value.length, i1.value.length); } }
     else if (k === 'prmQ') { window.HVViewsLearn.ui.prmQ = ev.target.value; render(); var i2 = document.querySelector('[data-in="prmQ"]'); if (i2) { i2.focus(); i2.setSelectionRange(i2.value.length, i2.value.length); } }
     else if (k === 'globalSearch') { var out = document.getElementById('hvGlobalSearchOut'); if (out) out.innerHTML = window.HVModals.buildSearchHtml(ev.target.value); }
@@ -273,6 +275,7 @@ window.HVApp = (function () {
     if (window.HVVerify && window.HVVerify.handleChange(k, ev.target.value)) return;
     if (window.HVViewsImprove && window.HVViewsImprove.handleChange(k, ev.target)) return;
     if (window.HVViewsUnified && window.HVViewsUnified.handleChange(k, ev.target.value)) return;
+    if (window.HVPlaybook && window.HVPlaybook.handleChange(k, ev.target.value)) return;
     if (k === 'selPrmApp') { window.HVViewsRoadmap.ui.selectedAppForPrm = ev.target.value; render(); }
     else if (k === 'importBackupFile' && ev.target.files && ev.target.files[0]) {
       ev.target.files[0].text().then(function (txt) {
@@ -292,7 +295,9 @@ window.HVApp = (function () {
     }
     render();
     var c = window.HVSync.getConn();
-    if (c.gasUrl && c.token) window.HVSync.pullFromDrive().then(render).catch(function () {});
+    if (c.gasUrl && c.token) window.HVSync.pullFromDrive().then(function () {
+      if (window.HVBookCache) return window.HVBookCache.syncDriveManifest();
+    }).then(render).catch(function () {});
   });
 
   return { render: render, toast: toast, copyText: copyText, goTab: function (t) { activeTab = t; render(); window.scrollTo({ top: 0 }); } };

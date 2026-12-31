@@ -277,3 +277,12 @@ body.dark { --ext: #2dd4bf; --ext-bd: #14b8a6; --ext-soft: #042f2e; --ext-tag: #
   background: var(--surface); border: 1px solid var(--ext-bd); border-radius: 8px; padding: 7px 9px; margin-top: 5px;
 }
 .cl-note-box { background: var(--surface); border: 1.5px dashed var(--border-dark); border-radius: 9px; padding: 9px 10px; margin-top: 8px; }
+
+/* V3.2: XUONG DUC 2 BO QUY TRINH MASTER (8 PHA STRIP) */
+.phase-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); gap: 6px; margin: 8px 0; }
+.phase-pill {
+  background: var(--soft); border: 1px solid var(--border); border-radius: 8px;
+  padding: 5px 8px; display: flex; flex-direction: column; font-size: 11.5px; line-height: 1.3;
+}
+.phase-pill b { color: var(--pri); font-size: 12.5px; }
+.phase-pill small { color: var(--muted); font-size: 10.8px; }

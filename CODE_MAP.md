@@ -1,11 +1,9 @@
-# BẢN ĐỒ MÃ NGUỒN (CODE MAP) — V3.1.0 (GĐ V3-B: KHUNG THỐNG NHẤT 24 CỤM + XƯỞNG SỬA PROMPT + ÔN QUIZ + SÁCH #3 NOTEBOOKLM)
-- **Dữ Liệu Mới (`data/`):**
-  - `data/master_curriculum.js`: 8 Trụ (`M01..M08`) → 24 Cụm A–Z + 8 Pha `P1..P8` + 24 Bảng So Sánh 3 Dải (`🟢 Giống / 🟠 Khác / 💎 Improve`).
-  - `data/books/b03_notebooklm_az.js`: Cuốn Sách #3 (`🎙️ Thực Chiến NotebookLM A–Z`, `NB01 → NB04`, 16 Quiz, 0% code).
-  - `data/catalog_books.js`: Tủ sách 3 cuốn + ánh xạ 68/68 bài vào 8 Trụ cột.
-- **Mô-đun Mới & Nâng Cấp (`js/`, 100% `<=420` dòng):**
-  - `js/views_unified.js`: Khung Thống Nhất 24 Cụm (Accordion 2 cấp, lọc màu sách, lọc Pha, lọc có Note, 3 Dải So Sánh, Sổ Tay Cụm Auto-Save).
-  - `js/prompt_workshop.js`: Xưởng Chỉnh Sửa & Lưu Prompt (`✏️ Chỉnh & Lưu`, gán Pha `P1..P8`, tick `⭐ Master Doc`, Copy gói tối ưu Gemini Pro).
-  - `js/quiz_arena.js`: Trung Tâm Ôn Phản Xạ 5 Câu (rút ngẫu nhiên từ 272 câu Quiz theo Mảng / Bài đã học / Bài Lơ Mơ).
-  - `js/books_engine.js`, `js/views_roadmap.js`, `js/views_learn.js`, `js/state_sync.js`, `js/app_shell.js`, `css/app.css`.
-- **0 chạm `gas_backend/`:** `2_CAP_NHAT_1_CLICK.bat` tự khớp SHA-256 bỏ qua `clasp push`, đẩy xong trong ~15 giây.
+# BẢN ĐỒ MÃ NGUỒN (CODE MAP) — V3.2.0 (HOÀN TẤT ĐỢT 1: XƯỞNG ĐÚC MASTER A–Z + GOOGLE DOCS + DRIVE 8 MẢNG + INGEST_KIT)
+- **Xưởng Đúc Quy Trình & NotebookLM (`js/playbook_compiler.js` + `js/book_cache_idb.js`):**
+  - Đúc tức thì `0.1s` (0 lỗi 429) ra **DOC 1 (Vibe Code A–Z)** & **DOC 2 (Antigravity A–Z)** đủ 8 Pha `P1..P8` (Markdown / Plain Text `=>` Word / Gói Tinh Luyện Gemini Pro / **Google Doc thật**).
+  - Trạm xuất & đồng bộ 1 Google Doc cố định theo từng Mảng `M01..M08` hoặc từng Cuốn Sách cho **NotebookLM Sync 1 chạm**.
+  - Bộ đệm `IndexedDB LRU` (trần 30 sách nhẹ 2GB RAM) sẵn tải sách động từ Drive.
+- **Backend Google Drive & Docs V3 (`gas_backend/03_V3_Studio_Drive.gs` + `4_NOI_CONG_DRIVE_V3.bat`):**
+  - Giữ nguyên 100% `00..02.gs` cũ, chỉ mở rộng cây thư mục `00_KHUNG_THONG_NHAT_8_MANG/M01..M08`, `04_THU_VIEN_SACH...`, `05_CAU_NOI_TINH_HOA_VAM`, `06_QUY_TRINH_MASTER_DA_DUC`.
+  - Chạy `4_NOI_CONG_DRIVE_V3.bat` 1 lần để gắn 4 dòng hook an toàn vào `00_Core_Auth.gs` & tự `clasp push` giữ nguyên `/exec`.
+- **Bộ Nền Móng Đợt 2 (`INGEST_KIT/`):** `PYRAMID_COMPILER_V1_1_PATCHED.md`, `taxonomy_24_clusters.json` (24 Cụm × 120 Nhánh con), `SCHEMA_CONTRACT.json`, `validate_raw_pack.py`.

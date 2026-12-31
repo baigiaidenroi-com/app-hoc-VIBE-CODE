@@ -1,15 +1,16 @@
 {
   "project_id": "HOC_VIEN_SOLO_ARCHITECT",
   "project_name": "Học Viện Solo AI Systems Architect",
-  "version": "3.1.0",
-  "stage": "V3B_UNIFIED_24CLUSTERS_QUIZ_WORKSHOP_NLM",
-  "build_id": "HV-20270101-V3.1.0",
+  "version": "3.2.0",
+  "stage": "V3C_PLAYBOOK_STUDIO_DRIVE8_DOCS_INGESTKIT",
+  "build_id": "HV-20270101-V3.2.0",
   "managed_dirs": [
     "css",
     "js",
     "data",
     "gas_backend",
-    "scripts"
+    "scripts",
+    "INGEST_KIT"
   ],
   "schema_version": 1
 }

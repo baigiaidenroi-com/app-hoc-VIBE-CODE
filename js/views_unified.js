@@ -64,9 +64,15 @@ window.HVViewsUnified = (function () {
       var pr = window.HVBooks.calcProgress(pItemObjs, st);
       var isPOpen = Boolean(ui.openPillars[pl.id]);
 
-      var clustersHtml = isPOpen ? pClusters.map(function (cl) {
+      var v3d = (window.HVSync.getConn().v3Drive || {}), plDrvUrl = v3d.pillars && v3d.pillars[pl.id];
+      var plTools = isPOpen ? ('<div class="chip-row" style="margin-bottom:6px;">' +
+        '<button type="button" class="btn btn-ext btn-sm" data-act="openStudioWithNlm" data-val="' + esc(pl.id) + '">📓 Xuất NotebookLM Mảng ' + esc(pl.id) + '</button>' +
+        '<button type="button" class="btn btn-amb btn-sm" data-act="openQuizArena" data-val="' + esc(pl.id) + '">⚡ Ôn 5 Câu Mảng ' + esc(pl.id) + '</button>' +
+        (plDrvUrl ? '<a class="btn btn-sm" href="' + esc(plDrvUrl) + '" target="_blank" rel="noopener">📂 Drive ' + esc(pl.id) + '</a>' : '') +
+      '</div>') : '';
+      var clustersHtml = isPOpen ? (plTools + pClusters.map(function (cl) {
         return renderClusterAccordion(cl, pl.color, st);
-      }).join('') : '';
+      }).join('')) : '';
 
       return '<section class="acc-card ' + (isPOpen ? 'is-open' : '') + '" style="border-left-color:' + esc(pl.color) + ';">' +
         '<button type="button" class="acc-head" data-act="uniTogglePillar" data-val="' + esc(pl.id) + '">' +

@@ -1,0 +1,319 @@
+{
+  "schema_version": "1.1",
+  "total_clusters": 24,
+  "total_sub_topics": 120,
+  "clusters": [
+    {
+      "cluster_id": 1,
+      "code": "M01.1",
+      "domain": "Vibe Code & AI",
+      "name": "Bản chất LLM, Ảo giác & Code cứng vs AI",
+      "sub_topics": [
+        "C01_01_LLM_PROBABILITY",
+        "C01_02_KNOWLEDGE_CUTOFF",
+        "C01_03_HALLUCINATION_GUARDS",
+        "C01_04_DETERMINISTIC_VS_AI",
+        "C01_05_EVAL_MINDSET"
+      ]
+    },
+    {
+      "cluster_id": 2,
+      "code": "M01.2",
+      "domain": "Vibe Code & AI",
+      "name": "Token tiếng Việt, Chọn Model Tier & Kinh tế Chi phí",
+      "sub_topics": [
+        "C02_01_TOKEN_VN_ECONOMICS",
+        "C02_02_MODEL_TIER_SELECTION",
+        "C02_03_THINKING_REASONING",
+        "C02_04_SUBSCRIPTION_VS_API",
+        "C02_05_COST_BRAKES"
+      ]
+    },
+    {
+      "cluster_id": 3,
+      "code": "M01.3",
+      "domain": "Vibe Code & AI",
+      "name": "Context Window, Compact/Clear & Prompt Engineering",
+      "sub_topics": [
+        "C03_01_CONTEXT_ROT_COMPACT",
+        "C03_02_PROMPT_CACHING",
+        "C03_03_PROMPT_6_PARTS",
+        "C03_04_FEW_SHOT_EXAMPLES",
+        "C03_05_ASK_BEFORE_ACT"
+      ]
+    },
+    {
+      "cluster_id": 4,
+      "code": "M02.1",
+      "domain": "Vibe Code & AI",
+      "name": "Hệ 3 tầng Google AI Pro & NotebookLM RAG",
+      "sub_topics": [
+        "C04_01_GOOGLE_3_FLOORS",
+        "C04_02_DEEP_RESEARCH",
+        "C04_03_AI_STUDIO_LAB",
+        "C04_04_NOTEBOOKLM_STUDIO",
+        "C04_05_NLM_DRIVE_SYNC"
+      ]
+    },
+    {
+      "cluster_id": 5,
+      "code": "M02.2",
+      "domain": "Vibe Code & AI",
+      "name": "Google Antigravity IDE/CLI & Tối ưu 12GB RAM",
+      "sub_topics": [
+        "C05_01_ANTIGRAVITY_SETUP",
+        "C05_02_PLAN_ARTIFACTS",
+        "C05_03_BUILTIN_BROWSER_QA",
+        "C05_04_AGY_CLI_WORKFLOW",
+        "C05_05_LOW_RAM_12GB_TUNING"
+      ]
+    },
+    {
+      "cluster_id": 6,
+      "code": "M03.1",
+      "domain": "Vibe Code & AI",
+      "name": "Bản đồ 4 nhóm công cụ & Quy đổi Claude/Codex",
+      "sub_topics": [
+        "C06_01_FOUR_AI_CATEGORIES",
+        "C06_02_CLAUDE_CODE_CONCEPTS",
+        "C06_03_CODEX_CONCEPTS",
+        "C06_04_GOOGLE_EQUIVALENTS",
+        "C06_05_ANTI_FOMO_EVAL"
+      ]
+    },
+    {
+      "cluster_id": 7,
+      "code": "M03.2",
+      "domain": "Vibe Code & AI",
+      "name": "Phối hợp 3 Trạm & Review chéo Mắt thứ hai",
+      "sub_topics": [
+        "C07_01_THREE_STATION_PIPELINE",
+        "C07_02_FILE_HANDOFF_DOCS",
+        "C07_03_SECOND_EYE_REVIEW",
+        "C07_04_AGENTS_MD_SSOT",
+        "C07_05_MULTI_ACC_ROTATION"
+      ]
+    },
+    {
+      "cluster_id": 8,
+      "code": "M04.1",
+      "domain": "Vibe Code & AI",
+      "name": "AI Agent Loop 5 bước, Tool Use & Human-in-the-loop",
+      "sub_topics": [
+        "C08_01_AGENT_5_STEP_LOOP",
+        "C08_02_TOOL_USE_HARNESS",
+        "C08_03_AUTONOMY_LEVELS",
+        "C08_04_HUMAN_CHECKPOINTS",
+        "C08_05_SCOPE_STOP_RULES"
+      ]
+    },
+    {
+      "cluster_id": 9,
+      "code": "M04.2",
+      "domain": "Vibe Code & AI",
+      "name": "MCP USB-C & Tự xây MCP Server nhẹ (FastMCP)",
+      "sub_topics": [
+        "C09_01_MCP_HOST_CLIENT_SERVER",
+        "C09_02_FASTMCP_PYTHON",
+        "C09_03_STDIO_VS_HTTP",
+        "C09_04_MCP_INSPECTOR_DESIGN",
+        "C09_05_MCP_SECURITY_INJECTION"
+      ]
+    },
+    {
+      "cluster_id": 10,
+      "code": "M04.3",
+      "domain": "Vibe Code & AI",
+      "name": "Hiến pháp GEMINI.md, Agent Skills, Hooks & Subagents",
+      "sub_topics": [
+        "C10_01_GEMINI_MD_RULES",
+        "C10_02_SKILL_PROGRESSIVE",
+        "C10_03_HOOKS_EXIT2_GUARD",
+        "C10_04_SUBAGENTS_READONLY",
+        "C10_05_SKILL_EVALS_PLUGINS"
+      ]
+    },
+    {
+      "cluster_id": 11,
+      "code": "M04.4",
+      "domain": "Vibe Code & AI",
+      "name": "Multi-Agent song song, File Ownership & git worktree",
+      "sub_topics": [
+        "C11_01_WHEN_MULTI_AGENT",
+        "C11_02_FILE_OWNERSHIP",
+        "C11_03_GIT_WORKTREE_TRAPS",
+        "C11_04_STATUS_DISPATCH_CARD",
+        "C11_05_CLOUD_AGENTS"
+      ]
+    },
+    {
+      "cluster_id": 12,
+      "code": "M05.1",
+      "domain": "Vibe Code & AI",
+      "name": "Quy trình 7 bước, PRD 1 trang & SDD nhiều Phase",
+      "sub_topics": [
+        "C12_01_BRAINSTORM_CRITIQUE",
+        "C12_02_PRD_ONE_PAGE_OUT",
+        "C12_03_PHASED_PLAN_FILES",
+        "C12_04_AC_GIVEN_WHEN_THEN",
+        "C12_05_RED_TEAM_ROLLBACK"
+      ]
+    },
+    {
+      "cluster_id": 13,
+      "code": "M05.2",
+      "domain": "Vibe Code & AI",
+      "name": "Kiến trúc AI-Friendly, Zod, 2GB RAM & Môi trường",
+      "sub_topics": [
+        "C13_01_FEATURE_BASED_420L",
+        "C13_02_TS_STRICT_ZOD",
+        "C13_03_YAGNI_KISS_DRY",
+        "C13_04_MOBILE_2GB_PERF",
+        "C13_05_TERMINAL_NODE_PYTHON_UV"
+      ]
+    },
+    {
+      "cluster_id": 14,
+      "code": "M05.3",
+      "domain": "Vibe Code & AI",
+      "name": "UI/UX với AI, Design System, Tailwind & Chống AI Slop",
+      "sub_topics": [
+        "C14_01_FIVE_UI_PRINCIPLES",
+        "C14_02_DESIGN_MD_LOCK",
+        "C14_03_TAILWIND_SHADCN",
+        "C14_04_ANTI_AI_SLOP",
+        "C14_05_LANDING_SEO_OPENGRAPH"
+      ]
+    },
+    {
+      "cluster_id": 15,
+      "code": "M06.1",
+      "domain": "Vibe Code & AI",
+      "name": "Git, Rollback 30s, Vệ sinh kho & Deploy an toàn",
+      "sub_topics": [
+        "C15_01_CONVENTIONAL_COMMITS",
+        "C15_02_RESTORE_REVERT_BRANCH",
+        "C15_03_PR_ISSUES_WORKFLOW",
+        "C15_04_VERCEL_DNS_DOMAINS",
+        "C15_05_VPS_SSH_UFW_BASICS"
+      ]
+    },
+    {
+      "cluster_id": 16,
+      "code": "M06.2",
+      "domain": "Vibe Code & AI",
+      "name": "Bảo mật Fail-Closed, OWASP Top 10:2025 & RLS",
+      "sub_topics": [
+        "C16_01_SECRETS_ENV_REVOKE",
+        "C16_02_FAIL_CLOSED_AUTH",
+        "C16_03_SUPABASE_RLS_TRAPS",
+        "C16_04_SERVER_VALIDATION_XSS",
+        "C16_05_OWASP_2025_SLOPSQUAT"
+      ]
+    },
+    {
+      "cluster_id": 17,
+      "code": "M06.3",
+      "domain": "Vibe Code & AI",
+      "name": "Debug 5 bước Bác sĩ, 4 Camera & Thoát kẹt 3 vòng",
+      "sub_topics": [
+        "C17_01_FIVE_STEP_DEBUG",
+        "C17_02_FOUR_SECURITY_CAMERAS",
+        "C17_03_ROOT_CAUSE_VS_PATCH",
+        "C17_04_RULE_OF_3_UNSTUCK",
+        "C17_05_BUG_LEDGER_ZERO_RECUR"
+      ]
+    },
+    {
+      "cluster_id": 18,
+      "code": "M06.4",
+      "domain": "Vibe Code & AI",
+      "name": "Kim tự tháp Test, TDD, Evals & CI/CD",
+      "sub_topics": [
+        "C18_01_TESTING_PYRAMID",
+        "C18_02_VITEST_PYTEST_UNIT",
+        "C18_03_PLAYWRIGHT_E2E_POV",
+        "C18_04_TDD_ANTI_FAKE_GREEN",
+        "C18_05_PRECOMMIT_GITHUB_CI"
+      ]
+    },
+    {
+      "cluster_id": 19,
+      "code": "M07.1",
+      "domain": "Vibe Code & AI",
+      "name": "Lập trình LLM API, Structured Output, Batch & Xoay Key",
+      "sub_topics": [
+        "C19_01_LLM_GATEWAY_WRAPPER",
+        "C19_02_STREAMING_TOOL_LOOP",
+        "C19_03_STRUCTURED_JSON_OUT",
+        "C19_04_CACHE_BATCH_SAVINGS",
+        "C19_05_RETRY_BACKOFF_KEYS"
+      ]
+    },
+    {
+      "cluster_id": 20,
+      "code": "M07.2",
+      "domain": "Vibe Code & AI",
+      "name": "RAG, Embeddings, Chunking, pgvector & Hybrid Search",
+      "sub_topics": [
+        "C20_01_WHEN_RAG_VS_PROMPT",
+        "C20_02_EMBEDDINGS_CHUNKING",
+        "C20_03_PGVECTOR_HYBRID_RERANK",
+        "C20_04_RAG_GOLDEN_EVALS",
+        "C20_05_RAG_SQL_ACL_SECURITY"
+      ]
+    },
+    {
+      "cluster_id": 21,
+      "code": "M07.3",
+      "domain": "Vibe Code & AI",
+      "name": "Scale-Up (Next.js + Supabase + R2) & Strangler Fig",
+      "sub_topics": [
+        "C21_01_FOUR_SCALEUP_GATES",
+        "C21_02_NEXTJS_SUPABASE_CRUD",
+        "C21_03_OAUTH_BETTER_AUTH",
+        "C21_04_PRIVATE_BUCKET_SIGNED",
+        "C21_05_STRANGLER_FIG_MONOLITH"
+      ]
+    },
+    {
+      "cluster_id": 22,
+      "code": "M07.4",
+      "domain": "Vibe Code & AI",
+      "name": "Agent Production (ADK), Capstone & Kiếm tiền SePay/Polar",
+      "sub_topics": [
+        "C22_01_WORKFLOW_VS_AGENT",
+        "C22_02_GOOGLE_ADK_GUARDRAILS",
+        "C22_03_OBSERVABILITY_TRACES",
+        "C22_04_CAPSTONE_FEATURE_FREEZE",
+        "C22_05_SEPAY_VIETQR_POLAR"
+      ]
+    },
+    {
+      "cluster_id": 23,
+      "code": "M08.1",
+      "domain": "Tiếng Anh & Sư Phạm",
+      "name": "AI Trợ giảng, NotebookLM Web học liệu & Podcast lớp học",
+      "sub_topics": [
+        "C23_01_NLM_TO_CANVAS_WEB",
+        "C23_02_AUDIO_PODCAST_CLASS",
+        "C23_03_LESSON_PLAN_DESIGN",
+        "C23_04_GLOBAL_SUCCESS_L6_L9",
+        "C23_05_EDTECH_PRIVACY_PII"
+      ]
+    },
+    {
+      "cluster_id": 24,
+      "code": "M08.2",
+      "domain": "Tiếng Anh & Sư Phạm",
+      "name": "Chuẩn hóa đề TS10, Giữ thẻ <u>, Plain Text Word & Gamification",
+      "sub_topics": [
+        "C24_01_OCR_UNDERLINE_GUARD",
+        "C24_02_PLAIN_TEXT_MSWORD",
+        "C24_03_IPA_PHONETICS_STRESS",
+        "C24_04_TS10_EXAM_TRAPS",
+        "C24_05_GAMIFICATION_S16"
+      ]
+    }
+  ]
+}

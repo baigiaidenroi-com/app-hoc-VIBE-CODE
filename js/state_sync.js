@@ -5,10 +5,10 @@ window.HVSync = (function () {
     rev: 1, updatedAt: '', lastUnitId: 'U0.1.1', dark: false, fontPx: 15,
     progress: {}, items: [], ideaSets: [], specHistory: [],
     promptMeta: {}, customPrompts: [], knowledgeOverlay: {},
-    verifyLog: [], customApps: [], modelTiers: null, topicNotes: {}, promptOverrides: {}, matrixOverlay: {}
+    verifyLog: [], customApps: [], modelTiers: null, topicNotes: {}, promptOverrides: {}, matrixOverlay: {}, masterDocs: {}
   };
 
-  var state = null, conn = { gasUrl: '', token: '', drive: null };
+  var state = null, conn = { gasUrl: '', token: '', drive: null, v3Drive: null };
   var syncStatus = 'local', syncMsg = 'Chưa nối Drive';
   var dirty = false, inFlight = false, pendingAgain = false, debounceTimer = null, listeners = [];
 
@@ -23,6 +23,7 @@ window.HVSync = (function () {
         conn.gasUrl = String(c.gasUrl || '').trim();
         conn.token = String(c.token || '').trim();
         conn.drive = c.drive || null;
+        conn.v3Drive = c.v3Drive || null;
       }
     } catch (e2) {}
     setSyncUi((conn.gasUrl && conn.token) ? 'ok' : 'local', (conn.gasUrl && conn.token) ? 'Sẵn sàng Drive' : 'Chưa nối Drive (Lưu máy)');
@@ -93,6 +94,7 @@ window.HVSync = (function () {
     state.topicNotes = Object.assign({}, remote.topicNotes || {}, state.topicNotes || {});
     state.promptOverrides = Object.assign({}, remote.promptOverrides || {}, state.promptOverrides || {});
     state.matrixOverlay = Object.assign({}, remote.matrixOverlay || {}, state.matrixOverlay || {});
+    state.masterDocs = Object.assign({}, remote.masterDocs || {}, state.masterDocs || {});
     state.items = mergeById(state.items, remote.items);
     state.ideaSets = mergeById(state.ideaSets, remote.ideaSets);
     state.specHistory = mergeById(state.specHistory, remote.specHistory);
@@ -142,6 +144,8 @@ window.HVSync = (function () {
     setSyncUi('busy', 'Đang tải từ Drive...');
     var ov = await apiPost({ action: 'getDriveOverview' }, 20000);
     if (ov && ov.ok) { conn.drive = ov; saveConn(); }
+    var ov3 = await apiPost({ action: 'v3GetOverview' }, 15000);
+    if (ov3 && ov3.ok && ov3.v3Drive) { conn.v3Drive = ov3.v3Drive; saveConn(); }
     var res = await apiPost({ action: 'pullState' }, 20000);
     if (res && res.ok && res.state) {
       mergeRemoteIntoLocal(res.state);
