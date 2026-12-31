@@ -1,0 +1,45 @@
+================================================================================
+HƯỚNG DẪN CÀI ĐẶT ALL-IN-ONE V2.0.0 (DÀNH CHO NGƯỜI 0% CODE — 5 PHÚT XONG A-Z)
+Dự án: HỌC VIỆN SOLO AI SYSTEMS ARCHITECT (Trọn bộ GĐ 1 -> GĐ 7, 28/28 Units)
+================================================================================
+
+BẠN KHÔNG CẦN DÙNG 6 FILE ZIP CŨ NỮA — FILE NÀY ĐÃ GỘP ĐỦ 100%!
+
+BƯỚC 1 — GIẢI NÉN VÀO Ổ C SẠCH (NGOÀI ONEDRIVE):
+  1. Tạo thư mục: C:\Dev\hoc-vien-4-app\
+  2. Giải nén toàn bộ file HV_V2.0_ALL_IN_ONE_FULL.zip vào đúng thư mục đó.
+
+BƯỚC 2 — TẠO 1 KHO GITHUB TRỐNG (20 GIÂY):
+  1. Vào https://github.com/new
+  2. Ô Repository name gõ: hoc-vien-4-app (chọn Private hoặc Public đều được).
+  3. Bấm nút xanh Create repository -> Copy đường link kho vừa tạo.
+
+BƯỚC 3 — CHẠY 1-CLICK CÀI ĐẶT (2 PHÚT):
+  1. Nhấp đúp file: 1_CAI_DAT_LAN_DAU.bat
+  2. Dán link GitHub vừa copy + dán GitHub PAT Token (ghp_...) -> Tool tự chạy
+     QA 7 Cổng, khởi tạo Git thật (main + staging) và đẩy toàn bộ bản v2.0.0
+     lên GitHub cho bạn!
+  3. Tới bước Google Apps Script -> gõ NEW -> Enter -> Tool tự tạo dự án API
+     và đẩy 3 file Backend (.gs) lên Google giúp bạn.
+
+BƯỚC 4 — BẬT CÂY THƯ MỤC GOOGLE DRIVE & LẤY LINK /exec (60 GIÂY):
+  1. Vào https://script.google.com -> mở dự án HOC_VIEN_SOLO_ARCHITECT_API.
+  2. Chọn file 00_Core_Auth -> trên thanh trên cùng chọn hàm setupHocVien1Click
+     -> bấm nút Run -> bấm Xem lại quyền -> Nâng cao -> Đi tới dự án -> Cho phép.
+  3. Kiểm tra Google Drive: thư mục 00_HOC_VIEN_SOLO_ARCHITECT đã tự mọc đủ 4 nhánh!
+  4. Bấm nút xanh Triển khai (Deploy) góc trên phải -> Tùy chọn triển khai mới
+     -> chọn bánh răng: Ứng dụng web (Web app):
+     - Thực thi với tư cách: Tôi (Me)
+     - Ai có quyền truy cập: Bất kỳ ai (Anyone)  [Đã khóa PIN SHA-256 riêng!]
+     -> Bấm Triển khai -> Copy đường link kết thúc bằng /exec.
+
+BƯỚC 5 — ĐƯA LÊN VERCEL & CÀI LÊN ĐIỆN THOẠI (60 GIÂY):
+  1. Vào https://vercel.com/new -> Import kho hoc-vien-4-app -> bấm Deploy.
+  2. Mở link Vercel vừa tạo trên cả Máy tính và Điện thoại.
+  3. Trên Điện thoại: mở menu trình duyệt -> bấm "Thêm vào Màn hình chính"
+     (Add to Home Screen) để biến thành App có biểu tượng HV 4-APP.
+  4. Bấm biểu tượng ⚙️ góc trên phải App -> Dán link /exec (Bước 4) + tự nghĩ
+     1 Mã PIN (từ 4 ký tự trở lên) -> bấm "Kết Nối & Mở Khóa PIN".
+  5. Dán thêm 1–3 API Key Gemini (dạng Gmail | AIza...) vào mục 2 trong ⚙️ ->
+     bấm "Lưu Key Lên GAS" để bật Phòng Thẩm Định AI (🔬)!
+================================================================================

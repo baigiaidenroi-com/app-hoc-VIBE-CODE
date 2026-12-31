@@ -1,0 +1,15 @@
+{
+  "project_id": "HOC_VIEN_SOLO_ARCHITECT",
+  "project_name": "Học Viện Solo AI Systems Architect",
+  "version": "2.0.0",
+  "stage": "V2.0_ALL_IN_ONE_FULL_28_UNITS",
+  "build_id": "HV-20261231-V2.0.0",
+  "managed_dirs": [
+    "css",
+    "js",
+    "data",
+    "gas_backend",
+    "scripts"
+  ],
+  "schema_version": 1
+}

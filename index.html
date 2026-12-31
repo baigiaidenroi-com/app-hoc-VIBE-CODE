@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Học Viện Solo AI Systems Architect — v2.0.0 FULL</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="stylesheet" href="./css/app.css?v=2.0.0">
+</head>
+<body>
+  <header class="topbar">
+    <div class="tb-left">
+      <button type="button" class="brand-btn" data-act="goTab" data-val="roadmap">
+        <span class="brand-mark">HV</span>
+        <span class="brand-name">Học Viện <span class="hide-xs">Solo Architect</span></span>
+      </button>
+      <span id="hvVerBadge" class="ver-pill">v2.0.0 FULL</span>
+    </div>
+    <div class="tb-right">
+      <button type="button" id="hvSyncPill" class="sync-pill is-local" data-act="retrySync" title="Trạng thái đồng bộ Drive">⚪ Chưa nối Drive</button>
+      <a id="hvDriveTopBtn" class="icon-btn drive-btn hidden" href="#" target="_blank" rel="noopener" title="Mở thư mục gốc trên Google Drive">📂 <span class="hide-xs">Drive</span></a>
+      <button type="button" class="icon-btn" data-act="openVerifyModal" data-topic="Kiến thức & Công cụ mới trên mạng" data-uid="" title="Phòng Thẩm Định Ý Tưởng Mạng (AI Double-Check)">🔬</button>
+      <button type="button" class="icon-btn" data-act="openSearch" title="Tìm toàn App (Ctrl+K)">🔍</button>
+      <button type="button" class="icon-btn" data-act="openSettings" title="Kết nối Drive, PIN, API Key & Model Tier">⚙️</button>
+    </div>
+  </header>
+
+  <nav class="pc-tabs" id="hvPcTabs" aria-label="Điều hướng chính">
+    <button type="button" class="pc-tab" data-act="goTab" data-val="roadmap">🗺️ Lộ Trình (28) &amp; SOP</button>
+    <button type="button" class="pc-tab" data-act="goTab" data-val="learn">📖 Phòng Học</button>
+    <button type="button" class="pc-tab" data-act="goTab" data-val="dict">📚 Từ Điển (44) &amp; ⚔️ Lệnh (24)</button>
+    <button type="button" class="pc-tab" data-act="goTab" data-val="improve">🧠 Kho Gom &amp; 🚀 Spec</button>
+    <button type="button" class="pc-tab" data-act="goTab" data-val="apps">🔍 Toàn Cảnh 4 App</button>
+  </nav>
+
+  <main id="hvMain" class="shell"></main>
+
+  <button type="button" class="fab-capture" data-act="openQuickCapture" title="Ghi nhanh Vấn đề / Improve / Kiến thức / Luật">
+    <span>+</span><span class="fab-lbl">Ghi Nhanh</span>
+  </button>
+
+  <nav class="bottom-nav" id="hvBottomNav" aria-label="Thanh điều hướng di động">
+    <button type="button" class="bnav-btn" data-act="goTab" data-val="roadmap"><span>🗺️</span><small>Lộ Trình</small></button>
+    <button type="button" class="bnav-btn" data-act="goTab" data-val="learn"><span>📖</span><small>Học Bài</small></button>
+    <button type="button" class="bnav-btn" data-act="goTab" data-val="dict"><span>📚</span><small>Từ &amp; Lệnh</small></button>
+    <button type="button" class="bnav-btn" data-act="goTab" data-val="improve"><span>🧠</span><small>Kho Gom</small></button>
+    <button type="button" class="bnav-btn" data-act="goTab" data-val="apps"><span>🔍</span><small>4 App</small></button>
+  </nav>
+
+  <div id="hvModalOv" class="modal-ov" data-act="closeModalBackdrop">
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <strong id="hvModalTitle">Thông báo</strong>
+        <button type="button" class="icon-btn btn-sm" data-act="closeModal">✕</button>
+      </div>
+      <div id="hvModalBody" class="modal-body"></div>
+      <div id="hvModalFoot" class="modal-foot"></div>
+    </div>
+  </div>
+
+  <div id="hvToast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>window.HV_DATA = { version: '2.0.0', dict: [], prompts: [], apps: {}, units: {} };</script>
+  <script src="./data/registry.js?v=2.0.0"></script>
+  <script src="./data/dict_part1.js?v=2.0.0"></script>
+  <script src="./data/dict_part2.js?v=2.0.0"></script>
+  <script src="./data/dict_part3.js?v=2.0.0"></script>
+  <script src="./data/prompts_core.js?v=2.0.0"></script>
+  <script src="./data/apps_profile.js?v=2.0.0"></script>
+  <script src="./data/units/t0_part1.js?v=2.0.0"></script>
+  <script src="./data/units/t0_part2.js?v=2.0.0"></script>
+  <script src="./data/units/t1_full.js?v=2.0.0"></script>
+  <script src="./data/units/t2_full.js?v=2.0.0"></script>
+  <script src="./data/units/t3_full.js?v=2.0.0"></script>
+  <script src="./data/units/t4_full.js?v=2.0.0"></script>
+  <script src="./data/units/t5_full.js?v=2.0.0"></script>
+  <script src="./js/auto_tag_models.js?v=2.0.0"></script>
+  <script src="./js/state_sync.js?v=2.0.0"></script>
+  <script src="./js/views_learn.js?v=2.0.0"></script>
+  <script src="./js/views_verify.js?v=2.0.0"></script>
+  <script src="./js/views_improve.js?v=2.0.0"></script>
+  <script src="./js/views_apps.js?v=2.0.0"></script>
+  <script src="./js/modals_ui.js?v=2.0.0"></script>
+  <script src="./js/app_shell.js?v=2.0.0"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+const CACHE_NAME = 'hv-solo-architect-v2.0.0';
+const SHELL_ASSETS = [
+  './', './index.html', './manifest.json', './icon.svg',
+  './css/app.css?v=2.0.0',
+  './data/registry.js?v=2.0.0',
+  './data/dict_part1.js?v=2.0.0',
+  './data/dict_part2.js?v=2.0.0',
+  './data/dict_part3.js?v=2.0.0',
+  './data/prompts_core.js?v=2.0.0',
+  './data/apps_profile.js?v=2.0.0',
+  './data/units/t0_part1.js?v=2.0.0',
+  './data/units/t0_part2.js?v=2.0.0',
+  './data/units/t1_full.js?v=2.0.0',
+  './data/units/t2_full.js?v=2.0.0',
+  './data/units/t3_full.js?v=2.0.0',
+  './data/units/t4_full.js?v=2.0.0',
+  './data/units/t5_full.js?v=2.0.0',
+  './js/auto_tag_models.js?v=2.0.0', './js/state_sync.js?v=2.0.0',
+  './js/views_learn.js?v=2.0.0', './js/views_verify.js?v=2.0.0',
+  './js/views_improve.js?v=2.0.0', './js/views_apps.js?v=2.0.0',
+  './js/modals_ui.js?v=2.0.0', './js/app_shell.js?v=2.0.0'
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(SHELL_ASSETS)).then(() => self.skipWaiting()).catch(() => {}));
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+});
+
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+  const u = req.url || '';
+  if (u.indexOf('script.google.com') !== -1 || u.indexOf('version.json') !== -1) return;
+  event.respondWith(
+    fetch(new Request(req, { cache: 'no-cache' })).then((resp) => {
+      if (resp && resp.status === 200 && resp.type === 'basic') {
+        const clone = resp.clone();
+        caches.open(CACHE_NAME).then((c) => c.put(req, clone)).catch(() => {});
+      }
+      return resp;
+    }).catch(() => caches.match(req).then((m) => m || caches.match('./index.html')))
+  );
+});

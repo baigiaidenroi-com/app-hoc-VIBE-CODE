@@ -1,0 +1,25 @@
+# Bảo mật tuyệt đối - Không đẩy bí mật, cấu hình máy cục bộ hay rác lên GitHub
+.env
+.env.*
+*.pem
+*.key
+*secret*
+*token*
+config_local.json
+.hv_last_gas_sha.txt
+gas_backend/.clasp.json
+
+# Thư mục vận hành cục bộ & sao lưu
+_00_DROP_ZIP_HERE/*.zip
+ARCHIVE_ZIPS/
+BACKUPS/
+_GOI_AUDIT/
+logs/
+*.log
+*.zip
+__pycache__/
+.venv/
+venv/
+node_modules/
+.DS_Store
+Thumbs.db

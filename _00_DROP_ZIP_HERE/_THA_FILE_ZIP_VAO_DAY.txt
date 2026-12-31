@@ -1,0 +1,2 @@
+Thả file ZIP cập nhật của riêng Học Viện (HV_*.zip) vào thư mục này rồi bấm đúp 2_CAP_NHAT_1_CLICK.bat.
+Hệ thống có Khóa Chữ Ký Dự Án: nếu thả nhầm ZIP của S16, VAM, MedFlow hay ELT, script sẽ báo đỏ và tự dừng an toàn.

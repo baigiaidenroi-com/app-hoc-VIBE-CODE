@@ -1,0 +1,19 @@
+{
+  "name": "Học Viện Solo AI Systems Architect",
+  "short_name": "Học Viện AI",
+  "description": "PWA Học hiểu 4 App thật, Quy trình Vibe Code A-Z, Kho Lệnh theo Tier & Tự lưu Google Drive.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f172a",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
