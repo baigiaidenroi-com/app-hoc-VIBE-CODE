@@ -5,7 +5,7 @@ window.HVSync = (function () {
     rev: 1, updatedAt: '', lastUnitId: 'U0.1.1', dark: false, fontPx: 15,
     progress: {}, items: [], ideaSets: [], specHistory: [],
     promptMeta: {}, customPrompts: [], knowledgeOverlay: {},
-    verifyLog: [], customApps: [], modelTiers: null
+    verifyLog: [], customApps: [], modelTiers: null, topicNotes: {}, promptOverrides: {}, matrixOverlay: {}
   };
 
   var state = null, conn = { gasUrl: '', token: '', drive: null };
@@ -90,6 +90,9 @@ window.HVSync = (function () {
     state.progress = Object.assign({}, remote.progress || {}, state.progress || {});
     state.promptMeta = Object.assign({}, remote.promptMeta || {}, state.promptMeta || {});
     state.knowledgeOverlay = Object.assign({}, remote.knowledgeOverlay || {}, state.knowledgeOverlay || {});
+    state.topicNotes = Object.assign({}, remote.topicNotes || {}, state.topicNotes || {});
+    state.promptOverrides = Object.assign({}, remote.promptOverrides || {}, state.promptOverrides || {});
+    state.matrixOverlay = Object.assign({}, remote.matrixOverlay || {}, state.matrixOverlay || {});
     state.items = mergeById(state.items, remote.items);
     state.ideaSets = mergeById(state.ideaSets, remote.ideaSets);
     state.specHistory = mergeById(state.specHistory, remote.specHistory);

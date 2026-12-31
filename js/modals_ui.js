@@ -88,11 +88,8 @@ window.HVModals = (function () {
     var st = window.HVSync.getState();
     var dictHits = (window.HV_DATA.dict || []).filter(function (d) { return window.HVAuto.stripVN(d.name + ' ' + d.vn + ' ' + d.eli6).indexOf(q) !== -1; }).slice(0, 5);
     var unitHits = [];
-    (window.HV_REGISTRY.tiers || []).forEach(function (t) {
-      t.units.forEach(function (u) { if (window.HVAuto.stripVN(u.id + ' ' + u.title + ' ' + u.goal).indexOf(q) !== -1) unitHits.push(u); });
-    });
-    (window.HV_EXT36_REGISTRY || []).forEach(function (cg) {
-      (cg.lessons || []).forEach(function (ls) { if (window.HVAuto.stripVN(ls.id + ' ' + ls.title + ' ' + ls.goal).indexOf(q) !== -1) unitHits.push(ls); });
+    (window.HVBooks ? window.HVBooks.getAllItems() : []).forEach(function (u) {
+      if (window.HVAuto.stripVN(u.id + ' ' + u.title + ' ' + u.goal).indexOf(q) !== -1) unitHits.push(u);
     });
     var itemHits = (st.items || []).filter(function (x) { return window.HVAuto.stripVN(x.title + ' ' + x.detail).indexOf(q) !== -1; }).slice(0, 5);
     var fomoHits = (st.verifyLog || []).filter(function (v) { return window.HVAuto.stripVN(v.idea + ' ' + v.verdictTitle).indexOf(q) !== -1; }).slice(0, 4);

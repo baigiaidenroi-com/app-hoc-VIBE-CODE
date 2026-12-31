@@ -189,3 +189,91 @@ body.dark { --ext: #2dd4bf; --ext-bd: #14b8a6; --ext-soft: #042f2e; --ext-tag: #
 .chip.chip-ext.active { background: #0f766e; color: #f0fdfa; border-color: #0f766e; }
 .btn-ext { background: #0f766e; color: #fff; border-color: #115e59; }
 @media (max-width: 720px) { .ext-side-grid { grid-template-columns: 1fr; } }
+
+/* V3.0: KE TU SACH (BOOKSHELF) + ACCORDION THONG MINH + DONG BAI 2 DONG SIEU THOANG */
+.shelf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 9px; margin-bottom: 12px; }
+.book-card {
+  text-align: left; background: var(--surface); border: 1.5px solid var(--border);
+  border-left: 5px solid var(--bk-col, var(--pri)); border-radius: 11px; padding: 10px 12px;
+  cursor: pointer; color: var(--ink); font-family: inherit; transition: border-color 0.15s ease;
+}
+.book-card:hover { border-color: var(--bk-col, var(--pri)); }
+.book-card.active {
+  border: 2px solid var(--bk-col, var(--pri)); border-left-width: 6px;
+  box-shadow: 3px 3px 0 var(--bk-col, var(--border-dark)); background: var(--soft);
+}
+.book-card.book-add { border-style: dashed; border-left-style: dashed; opacity: 0.85; }
+.book-hd { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 13.5px; margin-bottom: 4px; }
+
+.acc-card {
+  background: var(--surface); border: 1.5px solid var(--border); border-left: 5px solid var(--pri);
+  border-radius: 11px; margin-bottom: 8px; overflow: hidden;
+}
+.acc-card.is-open { border-color: var(--border-dark); }
+.acc-head {
+  width: 100%; border: 0; background: transparent; color: var(--ink); font-family: inherit;
+  padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  cursor: pointer; text-align: left;
+}
+.acc-head:hover { background: var(--soft); }
+.acc-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+.acc-chev { font-size: 14px; font-weight: 900; color: var(--muted); width: 14px; flex-shrink: 0; }
+.acc-code {
+  color: #fff; font-size: 11px; font-weight: 900; padding: 2px 7px; border-radius: 6px;
+  white-space: nowrap; flex-shrink: 0;
+}
+.acc-titles { min-width: 0; font-size: 14px; line-height: 1.35; }
+.acc-sub { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 560px; }
+.acc-right { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+.acc-cnt { font-size: 12px; font-weight: 800; color: var(--muted); white-space: nowrap; }
+.acc-mini-track { width: 54px; height: 7px; background: var(--border); border-radius: 99px; overflow: hidden; }
+.acc-mini-fill { height: 100%; border-radius: 99px; transition: width 0.2s ease; }
+
+.acc-body { border-top: 1px solid var(--border); padding: 6px 10px 9px; background: var(--soft); }
+.ls-row {
+  display: flex; align-items: flex-start; gap: 9px; padding: 8px 10px; margin-top: 5px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 9px; cursor: pointer;
+}
+.ls-row:hover { border-color: var(--pri); }
+.ls-row.is-done { border-left: 3.5px solid #16a34a; }
+.ls-row.is-fuzzy { border-left: 3.5px solid #d97706; }
+.ls-status { font-size: 14px; line-height: 1.4; flex-shrink: 0; }
+.ls-main { flex: 1; min-width: 0; }
+.ls-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.ls-title { font-size: 13.8px; font-weight: 700; line-height: 1.35; }
+.ls-bk-dot { display: inline-block; padding: 0 4px; border-radius: 4px; font-size: 11px; color: #fff; }
+.ls-goal { font-size: 12.2px; color: var(--muted); margin-top: 2px; line-height: 1.4; }
+.ls-apps-txt { font-size: 11px; font-weight: 700; opacity: 0.78; }
+.acc-gate { font-size: 12px; color: var(--muted); margin-top: 8px; padding-top: 6px; border-top: 1px dashed var(--border); }
+
+@media (max-width: 720px) {
+  .acc-sub { display: none; }
+  .acc-mini-track { width: 38px; }
+  .shelf-grid { grid-template-columns: 1fr; }
+}
+
+/* V3.1: 2-LEVEL CLUSTER ACCORDION + 3-BAND HIGHLIGHT COMPARISON MATRIX + CLUSTER NOTE */
+.cl-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 10px; margin-top: 7px; overflow: hidden; }
+.cl-card.is-open { border-color: var(--pri); }
+.cl-head {
+  width: 100%; border: 0; background: transparent; color: var(--ink); font-family: inherit;
+  padding: 9px 11px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  cursor: pointer; text-align: left;
+}
+.cl-head:hover { background: var(--soft); }
+.cl-inner { border-top: 1px solid var(--border); padding: 9px 11px; background: var(--soft); }
+
+.mx-band { border-radius: 9px; padding: 9px 11px; margin-bottom: 7px; font-size: 13px; border: 1.5px solid var(--border); }
+.mx-hd { font-weight: 900; font-size: 12.2px; margin-bottom: 5px; }
+.mx-li { margin-bottom: 3px; line-height: 1.48; }
+.mx-same { background: var(--grn-soft); border-color: #16a34a; }
+.mx-same .mx-hd { color: var(--grn); }
+.mx-diff { background: var(--amb-soft); border-color: #d97706; }
+.mx-diff .mx-hd { color: var(--amb); }
+.mx-imp  { background: var(--ext-soft); border-color: var(--ext-bd); }
+.mx-imp .mx-hd { color: var(--ext); }
+.mx-imp-row {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap;
+  background: var(--surface); border: 1px solid var(--ext-bd); border-radius: 8px; padding: 7px 9px; margin-top: 5px;
+}
+.cl-note-box { background: var(--surface); border: 1.5px dashed var(--border-dark); border-radius: 9px; padding: 9px 10px; margin-top: 8px; }

@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#0f172a">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>Học Viện Solo AI Systems Architect — v2.6.0 FULL (64/64 Bài)</title>
+  <title>Học Viện Solo AI Systems Architect — v3.1.0 (3 Sách · 24 Cụm A–Z)</title>
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
-  <link rel="stylesheet" href="./css/app.css?v=2.6.0">
+  <link rel="stylesheet" href="./css/app.css?v=3.1.0">
 </head>
 <body>
   <header class="topbar">
@@ -18,11 +18,12 @@
         <span class="brand-mark">HV</span>
         <span class="brand-name">Học Viện <span class="hide-xs">Solo Architect</span></span>
       </button>
-      <span id="hvVerBadge" class="ver-pill">v2.6.0 FULL 💎</span>
+      <span id="hvVerBadge" class="ver-pill">v3.1.0 🧬</span>
     </div>
     <div class="tb-right">
       <button type="button" id="hvSyncPill" class="sync-pill is-local" data-act="retrySync" title="Trạng thái đồng bộ Drive">⚪ Chưa nối Drive</button>
       <a id="hvDriveTopBtn" class="icon-btn drive-btn hidden" href="#" target="_blank" rel="noopener" title="Mở thư mục gốc trên Google Drive">📂 <span class="hide-xs">Drive</span></a>
+      <button type="button" class="icon-btn" data-act="openQuizArena" data-val="ALL" title="Ôn phản xạ nhanh 5 câu Quiz">⚡</button>
       <button type="button" class="icon-btn" data-act="openVerifyModal" data-topic="Kiến thức & Công cụ mới trên mạng" data-uid="" title="Phòng Thẩm Định Ý Tưởng Mạng (AI Double-Check)">🔬</button>
       <button type="button" class="icon-btn" data-act="openSearch" title="Tìm toàn App (Ctrl+K)">🔍</button>
       <button type="button" class="icon-btn" data-act="openSettings" title="Kết nối Drive, PIN, API Key & Model Tier">⚙️</button>
@@ -30,7 +31,7 @@
   </header>
 
   <nav class="pc-tabs" id="hvPcTabs" aria-label="Điều hướng chính">
-    <button type="button" class="pc-tab" data-act="goTab" data-val="roadmap">🗺️ Lộ Trình (64) &amp; SOP</button>
+    <button type="button" class="pc-tab" data-act="goTab" data-val="roadmap">📚 Tủ Sách &amp; 24 Cụm</button>
     <button type="button" class="pc-tab" data-act="goTab" data-val="learn">📖 Phòng Học</button>
     <button type="button" class="pc-tab" data-act="goTab" data-val="dict">📚 Từ Điển (76) &amp; ⚔️ Lệnh (48)</button>
     <button type="button" class="pc-tab" data-act="goTab" data-val="improve">🧠 Kho Gom &amp; 🚀 Spec</button>
@@ -44,7 +45,7 @@
   </button>
 
   <nav class="bottom-nav" id="hvBottomNav" aria-label="Thanh điều hướng di động">
-    <button type="button" class="bnav-btn" data-act="goTab" data-val="roadmap"><span>🗺️</span><small>Lộ Trình</small></button>
+    <button type="button" class="bnav-btn" data-act="goTab" data-val="roadmap"><span>📚</span><small>Tủ Sách</small></button>
     <button type="button" class="bnav-btn" data-act="goTab" data-val="learn"><span>📖</span><small>Học Bài</small></button>
     <button type="button" class="bnav-btn" data-act="goTab" data-val="dict"><span>📚</span><small>Từ &amp; Lệnh</small></button>
     <button type="button" class="bnav-btn" data-act="goTab" data-val="improve"><span>🧠</span><small>Kho Gom</small></button>
@@ -64,40 +65,48 @@
 
   <div id="hvToast" class="toast" role="status" aria-live="polite"></div>
 
-  <script>window.HV_DATA = { version: '2.6.0', dict: [], prompts: [], apps: {}, units: {}, extSide: {}, extUnits: {} };</script>
-  <script src="./data/registry.js?v=2.6.0"></script>
-  <script src="./data/dict_part1.js?v=2.6.0"></script>
-  <script src="./data/dict_part2.js?v=2.6.0"></script>
-  <script src="./data/dict_part3.js?v=2.6.0"></script>
-  <script src="./data/prompts_core.js?v=2.6.0"></script>
-  <script src="./data/apps_profile.js?v=2.6.0"></script>
-  <script src="./data/units/t0_part1.js?v=2.6.0"></script>
-  <script src="./data/units/t0_part2.js?v=2.6.0"></script>
-  <script src="./data/units/t1_full.js?v=2.6.0"></script>
-  <script src="./data/units/t2_full.js?v=2.6.0"></script>
-  <script src="./data/units/t3_full.js?v=2.6.0"></script>
-  <script src="./data/units/t4_full.js?v=2.6.0"></script>
-  <script src="./data/units/t5_full.js?v=2.6.0"></script>
-  <script src="./data/ext36/registry_36.js?v=2.6.0"></script>
-  <script src="./data/ext36/side_by_side.js?v=2.6.0"></script>
-  <script src="./data/ext36/dict_ext32.js?v=2.6.0"></script>
-  <script src="./data/ext36/prompts_ext24.js?v=2.6.0"></script>
-  <script src="./data/ext36/c1_lessons.js?v=2.6.0"></script>
-  <script src="./data/ext36/c2_lessons.js?v=2.6.0"></script>
-  <script src="./data/ext36/c3_lessons.js?v=2.6.0"></script>
-  <script src="./data/ext36/c4_part1.js?v=2.6.0"></script>
-  <script src="./data/ext36/c4_part2.js?v=2.6.0"></script>
-  <script src="./data/ext36/c5_part1.js?v=2.6.0"></script>
-  <script src="./data/ext36/c5_part2.js?v=2.6.0"></script>
-  <script src="./data/ext36/c6_lessons.js?v=2.6.0"></script>
-  <script src="./js/auto_tag_models.js?v=2.6.0"></script>
-  <script src="./js/state_sync.js?v=2.6.0"></script>
-  <script src="./js/views_ext36.js?v=2.6.0"></script>
-  <script src="./js/views_learn.js?v=2.6.0"></script>
-  <script src="./js/views_verify.js?v=2.6.0"></script>
-  <script src="./js/views_improve.js?v=2.6.0"></script>
-  <script src="./js/views_apps.js?v=2.6.0"></script>
-  <script src="./js/modals_ui.js?v=2.6.0"></script>
-  <script src="./js/app_shell.js?v=2.6.0"></script>
+  <script>window.HV_DATA = { version: '3.1.0', dict: [], prompts: [], apps: {}, units: {}, extSide: {}, extUnits: {}, bookUnits: {} };</script>
+  <script src="./data/registry.js?v=3.1.0"></script>
+  <script src="./data/catalog_books.js?v=3.1.0"></script>
+  <script src="./data/master_curriculum.js?v=3.1.0"></script>
+  <script src="./data/dict_part1.js?v=3.1.0"></script>
+  <script src="./data/dict_part2.js?v=3.1.0"></script>
+  <script src="./data/dict_part3.js?v=3.1.0"></script>
+  <script src="./data/prompts_core.js?v=3.1.0"></script>
+  <script src="./data/apps_profile.js?v=3.1.0"></script>
+  <script src="./data/units/t0_part1.js?v=3.1.0"></script>
+  <script src="./data/units/t0_part2.js?v=3.1.0"></script>
+  <script src="./data/units/t1_full.js?v=3.1.0"></script>
+  <script src="./data/units/t2_full.js?v=3.1.0"></script>
+  <script src="./data/units/t3_full.js?v=3.1.0"></script>
+  <script src="./data/units/t4_full.js?v=3.1.0"></script>
+  <script src="./data/units/t5_full.js?v=3.1.0"></script>
+  <script src="./data/ext36/registry_36.js?v=3.1.0"></script>
+  <script src="./data/ext36/side_by_side.js?v=3.1.0"></script>
+  <script src="./data/ext36/dict_ext32.js?v=3.1.0"></script>
+  <script src="./data/ext36/prompts_ext24.js?v=3.1.0"></script>
+  <script src="./data/ext36/c1_lessons.js?v=3.1.0"></script>
+  <script src="./data/ext36/c2_lessons.js?v=3.1.0"></script>
+  <script src="./data/ext36/c3_lessons.js?v=3.1.0"></script>
+  <script src="./data/ext36/c4_part1.js?v=3.1.0"></script>
+  <script src="./data/ext36/c4_part2.js?v=3.1.0"></script>
+  <script src="./data/ext36/c5_part1.js?v=3.1.0"></script>
+  <script src="./data/ext36/c5_part2.js?v=3.1.0"></script>
+  <script src="./data/ext36/c6_lessons.js?v=3.1.0"></script>
+  <script src="./data/books/b03_notebooklm_az.js?v=3.1.0"></script>
+  <script src="./js/auto_tag_models.js?v=3.1.0"></script>
+  <script src="./js/state_sync.js?v=3.1.0"></script>
+  <script src="./js/books_engine.js?v=3.1.0"></script>
+  <script src="./js/prompt_workshop.js?v=3.1.0"></script>
+  <script src="./js/quiz_arena.js?v=3.1.0"></script>
+  <script src="./js/views_unified.js?v=3.1.0"></script>
+  <script src="./js/views_roadmap.js?v=3.1.0"></script>
+  <script src="./js/views_ext36.js?v=3.1.0"></script>
+  <script src="./js/views_learn.js?v=3.1.0"></script>
+  <script src="./js/views_verify.js?v=3.1.0"></script>
+  <script src="./js/views_improve.js?v=3.1.0"></script>
+  <script src="./js/views_apps.js?v=3.1.0"></script>
+  <script src="./js/modals_ui.js?v=3.1.0"></script>
+  <script src="./js/app_shell.js?v=3.1.0"></script>
 </body>
 </html>

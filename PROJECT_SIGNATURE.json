@@ -1,9 +1,9 @@
 {
   "project_id": "HOC_VIEN_SOLO_ARCHITECT",
   "project_name": "Học Viện Solo AI Systems Architect",
-  "version": "2.6.0",
-  "stage": "E6_COMPLETE_64_LESSONS_EXT36_FULL",
-  "build_id": "HV-20270101-V2.6.0",
+  "version": "3.1.0",
+  "stage": "V3B_UNIFIED_24CLUSTERS_QUIZ_WORKSHOP_NLM",
+  "build_id": "HV-20270101-V3.1.0",
   "managed_dirs": [
     "css",
     "js",

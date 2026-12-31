@@ -1,10 +1,11 @@
-# BẢN ĐỒ MÃ NGUỒN (CODE MAP) — V2.6.0 COMPLETE (HOÀN TẤT 64/64 BÀI FULL — 0 XÓA CŨ)
-- **Giao diện 2 Hệ Màu (`css/app.css` + `js/views_ext36.js` + `js/views_learn.js`):**
-  - 📘 Lõi 4 App gốc (`28` Units, `44` Từ điển, `24` Lệnh): giữ nguyên 100% không xóa 1 chữ.
-  - 💎 Khóa 36 Bài mở rộng (Xanh Ngọc Lục Bảo `#0d9488`, lọc 3 chế độ `Tất cả / 📘 Lõi / 💎 Khóa 36F`, `19` khung Bổ sung Kế bên Side-by-Side).
-- **Trọn Bộ Dữ Liệu Khóa 36 Bài (`data/ext36/` — đọc sâu 100% 348 trang PDF):**
-  - `registry_36.js` (6 Chặng / 36 Bài `K01..K36`) · `side_by_side.js` (19 đối chiếu kế bên)
-  - `dict_ext32.js` (+32 thuật ngữ -> **76 Từ điển Kép**) · `prompts_ext24.js` (+24 lệnh -> **48 Lệnh AI**)
-  - `c1_lessons.js` (`K01..K06`) · `c2_lessons.js` (`K07..K11`) · `c3_lessons.js` (`K12..K16`)
-  - `c4_part1.js` (`K17..K20`) · `c4_part2.js` (`K21..K24`) · `c5_part1.js` (`K25..K29`) · `c5_part2.js` (`K30..K34`) · `c6_lessons.js` (`K35..K36`)
-- **An toàn 100% Google Drive & Backend:** Không chạm `gas_backend/` (`2_CAP_NHAT_1_CLICK.bat` tự khớp SHA-256 bỏ qua `clasp push`, đẩy xong trong ~15 giây).
+# BẢN ĐỒ MÃ NGUỒN (CODE MAP) — V3.1.0 (GĐ V3-B: KHUNG THỐNG NHẤT 24 CỤM + XƯỞNG SỬA PROMPT + ÔN QUIZ + SÁCH #3 NOTEBOOKLM)
+- **Dữ Liệu Mới (`data/`):**
+  - `data/master_curriculum.js`: 8 Trụ (`M01..M08`) → 24 Cụm A–Z + 8 Pha `P1..P8` + 24 Bảng So Sánh 3 Dải (`🟢 Giống / 🟠 Khác / 💎 Improve`).
+  - `data/books/b03_notebooklm_az.js`: Cuốn Sách #3 (`🎙️ Thực Chiến NotebookLM A–Z`, `NB01 → NB04`, 16 Quiz, 0% code).
+  - `data/catalog_books.js`: Tủ sách 3 cuốn + ánh xạ 68/68 bài vào 8 Trụ cột.
+- **Mô-đun Mới & Nâng Cấp (`js/`, 100% `<=420` dòng):**
+  - `js/views_unified.js`: Khung Thống Nhất 24 Cụm (Accordion 2 cấp, lọc màu sách, lọc Pha, lọc có Note, 3 Dải So Sánh, Sổ Tay Cụm Auto-Save).
+  - `js/prompt_workshop.js`: Xưởng Chỉnh Sửa & Lưu Prompt (`✏️ Chỉnh & Lưu`, gán Pha `P1..P8`, tick `⭐ Master Doc`, Copy gói tối ưu Gemini Pro).
+  - `js/quiz_arena.js`: Trung Tâm Ôn Phản Xạ 5 Câu (rút ngẫu nhiên từ 272 câu Quiz theo Mảng / Bài đã học / Bài Lơ Mơ).
+  - `js/books_engine.js`, `js/views_roadmap.js`, `js/views_learn.js`, `js/state_sync.js`, `js/app_shell.js`, `css/app.css`.
+- **0 chạm `gas_backend/`:** `2_CAP_NHAT_1_CLICK.bat` tự khớp SHA-256 bỏ qua `clasp push`, đẩy xong trong ~15 giây.
