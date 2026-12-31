@@ -1,24 +1,23 @@
-const CACHE_NAME = 'hv-solo-architect-v2.0.0';
+const CACHE_NAME = 'hv-solo-architect-v2.6.0';
 const SHELL_ASSETS = [
   './', './index.html', './manifest.json', './icon.svg',
-  './css/app.css?v=2.0.0',
-  './data/registry.js?v=2.0.0',
-  './data/dict_part1.js?v=2.0.0',
-  './data/dict_part2.js?v=2.0.0',
-  './data/dict_part3.js?v=2.0.0',
-  './data/prompts_core.js?v=2.0.0',
-  './data/apps_profile.js?v=2.0.0',
-  './data/units/t0_part1.js?v=2.0.0',
-  './data/units/t0_part2.js?v=2.0.0',
-  './data/units/t1_full.js?v=2.0.0',
-  './data/units/t2_full.js?v=2.0.0',
-  './data/units/t3_full.js?v=2.0.0',
-  './data/units/t4_full.js?v=2.0.0',
-  './data/units/t5_full.js?v=2.0.0',
-  './js/auto_tag_models.js?v=2.0.0', './js/state_sync.js?v=2.0.0',
-  './js/views_learn.js?v=2.0.0', './js/views_verify.js?v=2.0.0',
-  './js/views_improve.js?v=2.0.0', './js/views_apps.js?v=2.0.0',
-  './js/modals_ui.js?v=2.0.0', './js/app_shell.js?v=2.0.0'
+  './css/app.css?v=2.6.0',
+  './data/registry.js?v=2.6.0',
+  './data/dict_part1.js?v=2.6.0', './data/dict_part2.js?v=2.6.0', './data/dict_part3.js?v=2.6.0',
+  './data/prompts_core.js?v=2.6.0', './data/apps_profile.js?v=2.6.0',
+  './data/units/t0_part1.js?v=2.6.0', './data/units/t0_part2.js?v=2.6.0',
+  './data/units/t1_full.js?v=2.6.0', './data/units/t2_full.js?v=2.6.0',
+  './data/units/t3_full.js?v=2.6.0', './data/units/t4_full.js?v=2.6.0', './data/units/t5_full.js?v=2.6.0',
+  './data/ext36/registry_36.js?v=2.6.0', './data/ext36/side_by_side.js?v=2.6.0',
+  './data/ext36/dict_ext32.js?v=2.6.0', './data/ext36/prompts_ext24.js?v=2.6.0',
+  './data/ext36/c1_lessons.js?v=2.6.0', './data/ext36/c2_lessons.js?v=2.6.0',
+  './data/ext36/c3_lessons.js?v=2.6.0', './data/ext36/c4_part1.js?v=2.6.0',
+  './data/ext36/c4_part2.js?v=2.6.0', './data/ext36/c5_part1.js?v=2.6.0',
+  './data/ext36/c5_part2.js?v=2.6.0', './data/ext36/c6_lessons.js?v=2.6.0',
+  './js/auto_tag_models.js?v=2.6.0', './js/state_sync.js?v=2.6.0',
+  './js/views_ext36.js?v=2.6.0', './js/views_learn.js?v=2.6.0',
+  './js/views_verify.js?v=2.6.0', './js/views_improve.js?v=2.6.0',
+  './js/views_apps.js?v=2.6.0', './js/modals_ui.js?v=2.6.0', './js/app_shell.js?v=2.6.0'
 ];
 
 self.addEventListener('install', (event) => {

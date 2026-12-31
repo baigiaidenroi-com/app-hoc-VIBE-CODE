@@ -57,6 +57,9 @@ window.HVApp = (function () {
     if (act === 'goTabFromModal') { window.HVModals.close(); activeTab = el.getAttribute('data-val'); render(); return; }
     if (act === 'setT1Sub') { window.HVViewsLearn.ui.tab1Sub = el.getAttribute('data-val'); render(); return; }
     if (act === 'setRmFilt') { window.HVViewsLearn.ui.roadmapFilt = el.getAttribute('data-val'); render(); return; }
+    if (act === 'setRmSrc') { window.HVViewsLearn.ui.roadmapSrc = el.getAttribute('data-val'); render(); return; }
+    if (act === 'setDictSrc') { window.HVViewsLearn.ui.dictSrc = el.getAttribute('data-val'); render(); return; }
+    if (act === 'setPrmSrc') { window.HVViewsLearn.ui.prmSrc = el.getAttribute('data-val'); render(); return; }
     if (act === 'setT3Sub') { window.HVViewsLearn.ui.tab3Sub = el.getAttribute('data-val'); render(); return; }
     if (act === 'setDictGrp') { window.HVViewsLearn.ui.dictGrp = el.getAttribute('data-val'); render(); return; }
     if (act === 'setPrmTier') { window.HVViewsLearn.ui.prmTier = el.getAttribute('data-val'); render(); return; }
@@ -94,7 +97,8 @@ window.HVApp = (function () {
     }
     if (act === 'pinUnitImprove') {
       var uId = el.getAttribute('data-uid'), ix = Number(el.getAttribute('data-idx'));
-      var uObj = window.HV_DATA.units && window.HV_DATA.units[uId], imp = uObj && uObj.improves && uObj.improves[ix];
+      var uObj = (window.HV_DATA.units && window.HV_DATA.units[uId]) || (window.HV_DATA.extUnits && window.HV_DATA.extUnits[uId]);
+      var imp = uObj && uObj.improves && uObj.improves[ix];
       if (!imp) return;
       var ref = uId + '_IMP_' + ix;
       if (!(st.items || []).some(function (x) { return x.sourceRef === ref; })) {

@@ -170,3 +170,22 @@ body.dark .improve-box { background: #431407; }
   .modal-ov { align-items: flex-end; padding: 0; }
   .modal-box { border-radius: 16px 16px 0 0; max-height: 92dvh; }
 }
+
+/* E1: HE MAU XANH NGOC RIENG BIET CHO KHOA 36 BAI (PHAN BIET 1 GIAY VOI LOI 4 APP) */
+:root { --ext: #0f766e; --ext-bd: #0d9488; --ext-soft: #f0fdfa; --ext-tag: #ccfbf1; }
+body.dark { --ext: #2dd4bf; --ext-bd: #14b8a6; --ext-soft: #042f2e; --ext-tag: #115e59; }
+.b-ext { background: var(--ext-tag); color: var(--ext); border: 1px solid var(--ext-bd); }
+.ext-card { background: var(--ext-soft); border: 2px solid var(--ext-bd); border-radius: var(--radius); padding: 13px; margin-bottom: 12px; }
+.ext-tier-sec { border-left: 5px solid var(--ext-bd); background: var(--ext-soft); border-color: var(--ext-bd); }
+.ext-row { border-color: #99f6e4; background: var(--surface); }
+.ext-row:hover { border-color: var(--ext-bd); }
+.ext-box { background: var(--ext-soft); border: 2px solid var(--ext-bd); border-radius: 11px; padding: 12px; margin: 10px 0; }
+.ext-bridge-box { background: var(--pur-soft); border: 2px solid var(--ext-bd); border-radius: 11px; padding: 12px; margin: 10px 0; }
+.ext-fomo-box { background: var(--red-soft); border: 2px dashed var(--ext-bd); border-radius: 11px; padding: 11px 12px; margin: 10px 0; font-size: 13.5px; }
+.ext-side-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+.ext-side-pane { border-radius: 10px; padding: 10px 11px; font-size: 13px; }
+.ext-side-core { background: var(--surface); border: 1.5px solid var(--border); }
+.ext-side-new { background: var(--surface); border: 2px solid var(--ext-bd); }
+.chip.chip-ext.active { background: #0f766e; color: #f0fdfa; border-color: #0f766e; }
+.btn-ext { background: #0f766e; color: #fff; border-color: #115e59; }
+@media (max-width: 720px) { .ext-side-grid { grid-template-columns: 1fr; } }
