@@ -1,0 +1,8 @@
+THU MUC THA SACH CHO PC BRIDGE (0-UPLOAD, CHONG TRAN RAM TRINH DUYET)
+====================================================================
+1. Copy cac file sach .pdf (ke ca PDF scan CamScanner, PDF vo font PUA/CMap,
+   PDF nang 50-200MB) hoac file .docx vao dung thu muc nay.
+2. Nhap dup file 4_MO_BRIDGE_DUC_SACH.bat o thu muc goc Hoc Vien.
+3. Trinh duyet se tu mo vao Xuong Duc Sach (den xanh PC Bridge tu bat).
+4. Bam nut "Quet thu muc PC" -> chon cuon sach muon xu ly -> nhan Super Prompt
+   tung me dan sang Gemini Web Pro (Neon Cao) va ghep 1-Click len Ke Sach!

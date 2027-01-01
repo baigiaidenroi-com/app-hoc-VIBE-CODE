@@ -1,5 +1,7 @@
 {
-  "atomic_card_v1_required_fields": [
+  "schema_name": "HV_ATOMIC_CARD_AND_BOOK_CONTRACT",
+  "version": "1.1.0",
+  "atomic_card_required_fields": [
     "card_id",
     "canonical_slug",
     "domain",
@@ -41,16 +43,14 @@
       "B"
     ]
   },
-  "rules": {
-    "freshness_regex": "^20\\d{2}-(0[1-9]|1[0-2])$",
+  "hard_rules": {
     "core_rule_len": [
       20,
       220
     ],
-    "when_to_use_min_len": 15,
     "min_hard_facts": 1,
     "min_source_refs": 1,
     "max_cards_per_tier3_pack": 25,
-    "min_audit_preservation_ratio": 0.95
+    "anchor_retention_floor_pct": 95
   }
 }

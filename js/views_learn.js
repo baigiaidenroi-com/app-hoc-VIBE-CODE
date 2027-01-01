@@ -1,4 +1,4 @@
-/* FILE: js/views_learn.js | TAB 2 (PHONG HOC DA SACH + 7 MANG) & TAB 3 (TU DIEN 76 + KHO LENH 48) */
+/* FILE: js/views_learn.js | TAB 2 (PHONG HOC DA SACH) & TAB 3 (TU DIEN + KHO LENH SSOT + IME-SAFE) (v3.1.0) */
 window.HVViewsLearn = (function () {
   var ui = {
     tab3Sub: 'dict', dictQ: '', dictGrp: 'ALL', dictSrc: 'ALL',
@@ -34,33 +34,43 @@ window.HVViewsLearn = (function () {
     return (topicIds || []).map(function (tid) {
       var tp = (window.HV_TOPICS || []).find(function (x) { return x.id === tid; });
       var lbl = tp ? (tp.icon + ' ' + tp.id) : tid;
-      return '<button type="button" class="chip" style="border-color:' + esc((tp && tp.color) || '#64748b') + ';" data-act="jumpTopic" data-val="' + esc(tid) + '" title="Xem tất cả bài thuộc mảng này">' + esc(lbl) + '</button>';
+      return '<button type="button" class="chip" style="border-color:' + esc((tp && tp.color) || '#64748b') + ';" data-act="jumpTopic" data-val="' + esc(tid) + '" title="Xem mảng này trong 24 Cụm A-Z">' + esc(lbl) + '</button>';
     }).join('');
   }
 
-  function renderTab1(st) {
-    return window.HVViewsRoadmap.renderTab1(st);
-  }
+  function renderTab1(st) { return window.HVViewsRoadmap.renderTab1(st); }
 
   function renderTab2(st) {
     var uid = st.lastUnitId || 'U0.1.1';
     var meta = window.HVBooks.findItemMeta(uid);
-    if (!meta) return '<div class="card">Không tìm thấy bài học ' + esc(uid) + '.</div>';
-    if (meta.item.isExt && window.HVViewsExt36) {
-      return window.HVViewsExt36.renderExtLessonPage(uid, st, meta);
+    if (!meta) {
+      uid = 'U0.1.1'; st.lastUnitId = uid;
+      meta = window.HVBooks.findItemMeta(uid);
+      if (!meta) return '<div class="card">Không tìm thấy bài học.</div>';
     }
+    var loaded = window.HVBooks.getLessonData(uid);
+    if (!loaded && meta.book && meta.book.scripts && meta.book.scripts.length) {
+      window.HVBooks.ensureBookLoaded(meta.book.id).then(function () { if (window.HVApp) window.HVApp.render(); }).catch(function () {});
+    }
+    if (meta.item.isExt && window.HVViewsExt36) return window.HVViewsExt36.renderExtLessonPage(uid, st, meta);
 
     var u = meta.item, ch = meta.chapter, prog = st.progress[uid] || {};
-    var loaded = window.HVBooks.getLessonData(uid), overlay = st.knowledgeOverlay && st.knowledgeOverlay[uid];
+    var overlay = st.knowledgeOverlay && st.knowledgeOverlay[uid];
+    var pinnedF = (st.focusQueue || []).indexOf(uid) !== -1;
+
     var head = '<div class="card card-strong"><div class="card-hd">' +
       '<div><span class="badge b-pri">📘 ' + esc(ch.code) + '</span> <b style="font-size:16px;">' + esc(u.id) + ' — ' + esc(u.title) + '</b></div>' +
       '<div class="chip-row">' +
         '<button type="button" class="btn btn-sm ' + (prog.status === 'done' ? 'btn-grn' : '') + '" data-act="markUnit" data-id="' + esc(uid) + '" data-st="done">✅ Đã Hiểu</button>' +
         '<button type="button" class="btn btn-sm ' + (prog.status === 'fuzzy' ? 'btn-amb' : '') + '" data-act="markUnit" data-id="' + esc(uid) + '" data-st="fuzzy">⚠️ Lơ Mơ</button>' +
+        '<button type="button" class="btn btn-sm ' + (pinnedF ? 'btn-amb' : '') + '" data-act="toggleFocusItem" data-id="' + esc(uid) + '">🎯 Tiêu điểm</button>' +
         '<button type="button" class="btn btn-sm btn-pur" data-act="openVerifyModal" data-topic="' + esc(u.id + ' ' + u.title) + '" data-uid="' + esc(uid) + '">🔬 Thẩm Định</button>' +
       '</div></div>' +
-      '<div class="chip-row" style="margin-top:6px;">' + renderTopicPills(u.topics) + renderAppTags(u.apps) +
-      (u.terms || []).map(function (tm) { return '<span class="term-link" data-act="openTermPopup" data-term="' + esc(tm) + '">📖 ' + esc(tm) + '</span>'; }).join('') + '</div></div>';
+      '<div class="chip-row" style="margin-top:6px;">' +
+        (u.primaryCluster ? '<span class="phase-pill">' + esc(u.primaryCluster) + '</span>' : '') +
+        renderTopicPills(u.topics) + renderAppTags(u.apps) +
+        (u.terms || []).map(function (tm) { return '<span class="term-link" data-act="openTermPopup" data-term="' + esc(tm) + '">📖 ' + esc(tm) + '</span>'; }).join('') +
+      '</div></div>';
 
     var sideHtml = window.HVViewsExt36 ? window.HVViewsExt36.renderCoreSideBySide(uid) : '';
     var bodyHtml = loaded ? renderLoadedUnitBody(uid, loaded, st) : '<div class="card">Chưa có nội dung bài này.</div>';
@@ -74,8 +84,7 @@ window.HVViewsLearn = (function () {
       '<button type="button" class="btn btn-sm" data-act="goTab" data-val="roadmap">📚 Về Tủ Sách</button>' +
       (meta.nextId ? '<button type="button" class="btn btn-pri btn-sm" data-act="openUnit" data-id="' + esc(meta.nextId) + '">Bài Tiếp (' + esc(meta.nextId) + ') ▶</button>' : '<span></span>') +
     '</div></div>';
-
-    var noteHtml = '<div class="card"><div class="card-hd"><h3 class="card-title">📝 Ghi Chú Riêng Của Bạn (Auto-Save 0ms + Drive)</h3></div>' +
+    var noteHtml = '<div class="card"><div class="card-hd"><h3 class="card-title">📝 Ghi Chú Riêng Của Bài (Auto-Save 300ms + Drive)</h3></div>' +
       '<textarea class="ta" data-in="unitNote" data-uid="' + esc(uid) + '" placeholder="Ghi lại ý bạn rút ra hoặc kết quả thực hành trên 4 App...">' + esc(prog.note || '') + '</textarea></div>';
     return head + ovHtml + sideHtml + bodyHtml + noteHtml + navFoot;
   }
@@ -83,14 +92,18 @@ window.HVViewsLearn = (function () {
   function renderCommonUnitExtras(uid, uData, st) {
     var html = '';
     if (Array.isArray(uData.prompts) && uData.prompts.length) {
-      html += '<div class="card"><h3 class="card-title">⚔️ Lệnh AI Gợi Ý Chuẩn Kỹ Sư (Kèm Model Tier)</h3>' +
+      html += '<div class="card"><h3 class="card-title">⚔️ Lệnh AI Gợi Ý Chuẩn Kỹ Sư (Bấm ✏️ Để Cá Nhân Hóa)</h3>' +
         uData.prompts.map(function (p, idx) {
           var pid = uid + '_P' + (idx + 1), meta = st.promptMeta[pid] || { tag: '', copies: 0 };
-          var rP = window.HVWorkshop.resolve(pid, p.title, p.body, '');
-          return '<div class="prompt-card"><div class="card-hd"><b>' + esc(rP.title) + '</b><div class="chip-row">' + renderTierBadge(p.tier || 'S+') + window.HVAuto.renderTierSelectHtml(p.tier || 'S+', '', '', st.modelTiers) + '</div></div>' +
-            '<div class="prompt-pre" id="upre_' + esc(pid) + '">' + esc(rP.body) + '</div>' +
-            '<div class="chip-row"><button type="button" class="btn btn-pri btn-sm" data-act="copyPromptId" data-pid="' + esc(pid) + '" data-src="upre_' + esc(pid) + '">📋 Copy' + (meta.copies ? ' (' + meta.copies + ')' : '') + '</button>' +
-            window.HVWorkshop.renderBadgesAndEditBtn(pid, rP) + renderOutcomeButtons(pid, meta.tag) + '</div></div>';
+          var res = window.HVPromptWorkshop.resolvePrompt(pid, p.body, p.title, '', st);
+          var preId = 'upre_' + pid;
+          return '<div class="prompt-card"><div class="card-hd"><b>' + esc(res.title) + '</b><div class="chip-row">' +
+            window.HVPromptWorkshop.renderWorkshopBadges(pid, st) + renderTierBadge(p.tier || 'S+') +
+            window.HVAuto.renderTierSelectHtml(p.tier || 'S+', '', '', st.modelTiers) + '</div></div>' +
+            '<div class="prompt-pre" id="' + esc(preId) + '">' + esc(res.body) + '</div>' +
+            '<div class="chip-row"><button type="button" class="btn btn-pri btn-sm" data-act="copyPromptId" data-pid="' + esc(pid) + '" data-src="' + esc(preId) + '">📋 Copy' + (meta.copies ? ' (' + meta.copies + ')' : '') + '</button>' +
+            window.HVPromptWorkshop.renderEditBtn(pid, res.title, res.phase, preId) +
+            renderOutcomeButtons(pid, meta.tag) + '</div></div>';
         }).join('') + '</div>';
     }
     if (Array.isArray(uData.improves) && uData.improves.length) {
@@ -156,32 +169,23 @@ window.HVViewsLearn = (function () {
     return html + renderCommonUnitExtras(uid, uData, st);
   }
 
-  function renderTab3(st) {
-    var seg = '<div class="seg-bar">' +
-      '<button type="button" class="seg-btn ' + (ui.tab3Sub === 'dict' ? 'active' : '') + '" data-act="setT3Sub" data-val="dict">📚 Từ Điển Kép (' + (window.HV_DATA.dict || []).length + ')</button>' +
-      '<button type="button" class="seg-btn ' + (ui.tab3Sub === 'prompts' ? 'active' : '') + '" data-act="setT3Sub" data-val="prompts">⚔️ Kho Vũ Khí Lệnh AI (' + ((window.HV_DATA.prompts || []).length + (st.customPrompts || []).length) + ')</button></div>';
-    return seg + (ui.tab3Sub === 'prompts' ? renderPromptArsenal(st) : renderDictionary(st));
+  function matchSrc(srcVal, filterCode) {
+    if (filterCode === 'ALL') return true;
+    if (filterCode === 'core') return !srcVal || srcVal === 'core';
+    return srcVal === filterCode;
   }
 
-  function renderDictionary(st) {
-    var allD = window.HV_DATA.dict || [], q = window.HVAuto.stripVN(ui.dictQ);
-    var cExt = allD.filter(function (x) { return x.source === 'ext36'; }).length, cCore = allD.length - cExt;
-    var groups = [['ALL', 'Tất cả'], ['A', 'A. Hạ tầng'], ['B', 'B. Chỉ huy AI'], ['C', 'C. Bảo mật & Dữ liệu'], ['D', 'D. Double-Check'], ['E', 'E. Scale-Up']];
+  function buildDictListHtml() {
+    var allD = window.HVBooks.getAllDict(), q = window.HVAuto.stripVN(ui.dictQ);
     var list = allD.filter(function (t) {
-      if (ui.dictSrc === 'core' && t.source === 'ext36') return false;
-      if (ui.dictSrc === 'ext36' && t.source !== 'ext36') return false;
+      if (!matchSrc(t.source, ui.dictSrc)) return false;
       if (ui.dictGrp !== 'ALL' && t.group !== ui.dictGrp) return false;
       return !q || window.HVAuto.stripVN(t.name + ' ' + t.vn + ' ' + t.eli6 + ' ' + t.evidence).indexOf(q) !== -1;
     });
-    var bar = '<div class="card"><input type="search" class="inp" data-in="dictQ" value="' + esc(ui.dictQ) + '" placeholder="🔍 Tìm ' + allD.length + ' thuật ngữ không dấu (VD: rag, mcp, skill, hooks, sepay, monolith)...">' +
-      window.HVViewsExt36.renderSourceBar(ui.dictSrc, 'setDictSrc', allD.length, cCore, cExt) +
-      '<div class="chip-row" style="margin-top:6px;">' + groups.map(function (g) {
-        return '<button type="button" class="chip ' + (ui.dictGrp === g[0] ? 'active' : '') + '" data-act="setDictGrp" data-val="' + g[0] + '">' + g[1] + '</button>';
-      }).join('') + '</div></div>';
-    var cards = list.map(function (t) {
-      var isExt = t.source === 'ext36';
+    return list.map(function (t) {
+      var isExt = Boolean(t.source && t.source !== 'core');
       return '<div class="' + (isExt ? 'ext-card' : 'card') + '"><div class="card-hd"><div>' +
-        (isExt ? '<span class="badge b-ext">💎 ' + esc(t.refFile || 'Khóa 36F') + '</span> ' : '<span class="badge b-pri">📘 Lõi</span> ') +
+        (isExt ? '<span class="badge b-ext">💎 ' + esc(t.refFile || t.source) + '</span> ' : '<span class="badge b-pri">📘 Lõi</span> ') +
         '<b style="font-size:15.5px;">' + esc(t.name) + '</b> <span class="sub-txt">(' + esc(t.vn) + ')</span></div>' +
         '<div class="chip-row">' + renderAppTags(t.apps) + '</div></div>' +
         '<div class="' + (isExt ? 'ext-box' : 'eli6-box') + '" style="margin:6px 0;"><b>🧒 Hiểu kiểu 6 tuổi:</b> ' + esc(t.eli6) + '</div>' +
@@ -191,56 +195,73 @@ window.HVViewsLearn = (function () {
         '<button type="button" class="btn btn-pri btn-sm" data-act="copyPromptId" data-pid="DICT_' + esc(t.id) + '" data-src="dictCmd_' + esc(t.id) + '">📋 Copy</button></div>' +
         '<div class="prompt-pre" id="dictCmd_' + esc(t.id) + '">' + esc(t.promptCmd) + '</div></div></div>';
     }).join('') || '<div class="card">Không tìm thấy thuật ngữ phù hợp.</div>';
-    return bar + cards;
   }
 
-  function renderPromptArsenal(st) {
-    var all = (window.HV_DATA.prompts || []).concat(st.customPrompts || []), q = window.HVAuto.stripVN(ui.prmQ), apps = window.HVAuto.getAllApps(st.customApps);
-    var cExt = all.filter(function (x) { return x.source === 'ext36'; }).length, cCore = all.length - cExt;
+  function buildPromptListHtml(st) {
+    var all = window.HVBooks.getAllPrompts(st.customPrompts), q = window.HVAuto.stripVN(ui.prmQ);
     var filtered = all.filter(function (p) {
       var meta = st.promptMeta[p.id] || {};
-      if (ui.prmSrc === 'core' && p.source === 'ext36') return false;
-      if (ui.prmSrc === 'ext36' && p.source !== 'ext36') return false;
+      var res = window.HVPromptWorkshop.resolvePrompt(p.id, p.body, p.title, '', st);
+      if (!matchSrc(p.source, ui.prmSrc)) return false;
       if (ui.prmTier !== 'ALL' && p.tier !== ui.prmTier) return false;
-      if (ui.prmStage !== 'ALL' && p.stage !== ui.prmStage) return false;
-      if (ui.prmTag === 'master' && !(st.promptOverrides && st.promptOverrides[p.id] && st.promptOverrides[p.id].includeMaster)) return false;
-      else if (ui.prmTag !== 'ALL' && ui.prmTag !== 'master' && meta.tag !== ui.prmTag) return false;
+      if (ui.prmTag === 'edited' && !res.isEdited) return false;
+      else if (ui.prmTag !== 'ALL' && ui.prmTag !== 'edited' && meta.tag !== ui.prmTag) return false;
       if (ui.prmApp !== 'ALL' && (p.apps || []).indexOf(ui.prmApp) === -1) return false;
-      return !q || window.HVAuto.stripVN(p.title + ' ' + p.body + ' ' + (p.terms || []).join(' ')).indexOf(q) !== -1;
+      return !q || window.HVAuto.stripVN(res.title + ' ' + res.body + ' ' + (p.terms || []).join(' ')).indexOf(q) !== -1;
     }).sort(function (a, b) { return ((st.promptMeta[b.id] || {}).copies || 0) - ((st.promptMeta[a.id] || {}).copies || 0); });
 
-    var bar = '<div class="card"><div class="card-hd"><h3 class="card-title">⚔️ Kho Vũ Khí Lệnh AI (' + all.length + ' lệnh)</h3>' +
-      '<button type="button" class="btn btn-amb btn-sm" data-act="openAddPrompt">+ Thêm Lệnh Riêng</button></div>' +
-      '<input type="search" class="inp" data-in="prmQ" value="' + esc(ui.prmQ) + '" placeholder="🔍 Tìm lệnh theo từ khóa kỹ thuật hoặc mục đích...">' +
-      window.HVViewsExt36.renderSourceBar(ui.prmSrc, 'setPrmSrc', all.length, cCore, cExt) +
-      '<div class="chip-row" style="margin-top:6px;">' +
-        ['ALL', 'S+', 'S', 'A', 'B', 'C'].map(function (t) { return '<button type="button" class="chip ' + (ui.prmTier === t ? 'active' : '') + '" data-act="setPrmTier" data-val="' + t + '">' + (t === 'ALL' ? 'Mọi Tier' : 'Tier ' + t) + '</button>'; }).join('') +
-        [['ALL', 'Mọi trạng thái'], ['master', '⭐ Master'], ['core', '📌 Tủ'], ['good', '🔥 Ngon'], ['fix', '⚠️ Chỉnh']].map(function (tg) { return '<button type="button" class="chip ' + (ui.prmTag === tg[0] ? 'active' : '') + '" data-act="setPrmTag" data-val="' + tg[0] + '">' + tg[1] + '</button>'; }).join('') +
-      '</div><div class="chip-row" style="margin-top:6px;">' +
-        '<button type="button" class="chip ' + (ui.prmApp === 'ALL' ? 'active' : '') + '" data-act="setPrmAppFilt" data-val="ALL">Mọi App</button>' +
-        apps.map(function (a) { return '<button type="button" class="chip ' + (ui.prmApp === a.id ? 'active' : '') + '" data-act="setPrmAppFilt" data-val="' + esc(a.id) + '">' + esc(a.id) + '</button>'; }).join('') +
-      '</div></div>';
-
-    var cards = filtered.map(function (p) {
-      var isExt = p.source === 'ext36', meta = st.promptMeta[p.id] || { tag: '', copies: 0 };
+    return filtered.map(function (p) {
+      var isExt = Boolean(p.source && p.source !== 'core'), meta = st.promptMeta[p.id] || { tag: '', copies: 0 };
       var defApp = (window.HVViewsRoadmap && window.HVViewsRoadmap.ui.selectedAppForPrm) || 'S16';
-      var filled = String(p.body || '').replace(/\{\{APP\}\}/g, ui.prmApp === 'ALL' ? defApp : ui.prmApp);
-      var rP = window.HVWorkshop.resolve(p.id, p.title, filled, p.stage);
+      var res = window.HVPromptWorkshop.resolvePrompt(p.id, p.body, p.title, '', st);
+      var filled = String(res.body || '').replace(/\{\{APP\}\}/g, ui.prmApp === 'ALL' ? defApp : ui.prmApp);
+      var preId = 'ars_' + p.id;
       return '<div class="' + (isExt ? 'ext-card' : 'card') + '"><div class="card-hd"><div>' +
-        (isExt ? '<span class="badge b-ext">💎 ' + esc(p.refFile || 'Khóa 36F') + '</span> ' : '<span class="badge b-pri">📘 Lõi</span> ') +
-        '<b>' + esc(rP.title) + '</b> <span class="badge b-pri">GĐ ' + esc(p.stage || '-') + '</span></div>' +
-        '<div class="chip-row">' + renderTierBadge(p.tier || 'S+') + window.HVAuto.renderTierSelectHtml(p.tier || 'S+', '', '', st.modelTiers) + '</div></div>' +
+        (isExt ? '<span class="badge b-ext">💎 ' + esc(p.refFile || p.source) + '</span> ' : '<span class="badge b-pri">📘 Lõi</span> ') +
+        '<b>' + esc(res.title) + '</b> <span class="badge b-pri">GĐ ' + esc(p.stage || '-') + '</span></div>' +
+        '<div class="chip-row">' + window.HVPromptWorkshop.renderWorkshopBadges(p.id, st) + renderTierBadge(p.tier || 'S+') +
+        window.HVAuto.renderTierSelectHtml(p.tier || 'S+', '', '', st.modelTiers) + '</div></div>' +
         '<div class="chip-row" style="margin-bottom:6px;">' + renderAppTags(p.apps) + '</div>' +
-        '<div class="prompt-pre" id="ars_' + esc(p.id) + '">' + esc(rP.body) + '</div>' +
-        '<div class="chip-row"><button type="button" class="btn btn-pri btn-sm" data-act="copyPromptId" data-pid="' + esc(p.id) + '" data-src="ars_' + esc(p.id) + '">📋 Copy' + (meta.copies ? ' (' + meta.copies + ')' : '') + '</button>' +
-        window.HVWorkshop.renderBadgesAndEditBtn(p.id, rP) + renderOutcomeButtons(p.id, meta.tag) + '</div></div>';
+        '<div class="prompt-pre" id="' + esc(preId) + '">' + esc(filled) + '</div>' +
+        '<div class="chip-row"><button type="button" class="btn btn-pri btn-sm" data-act="copyPromptId" data-pid="' + esc(p.id) + '" data-src="' + esc(preId) + '">📋 Copy' + (meta.copies ? ' (' + meta.copies + ')' : '') + '</button>' +
+        window.HVPromptWorkshop.renderEditBtn(p.id, res.title, res.phase, preId) +
+        renderOutcomeButtons(p.id, meta.tag) + '</div></div>';
     }).join('') || '<div class="card">Không có câu lệnh nào khớp bộ lọc.</div>';
-    return bar + cards;
+  }
+
+  function renderTab3(st) {
+    var allD = window.HVBooks.getAllDict(), allP = window.HVBooks.getAllPrompts(st.customPrompts);
+    var seg = '<div class="seg-bar">' +
+      '<button type="button" class="seg-btn ' + (ui.tab3Sub === 'dict' ? 'active' : '') + '" data-act="setT3Sub" data-val="dict">📚 Từ Điển Kép (' + allD.length + ')</button>' +
+      '<button type="button" class="seg-btn ' + (ui.tab3Sub === 'prompts' ? 'active' : '') + '" data-act="setT3Sub" data-val="prompts">⚔️ Kho Lệnh AI (' + allP.length + ')</button></div>';
+    if (ui.tab3Sub === 'prompts') {
+      var apps = window.HVAuto.getAllApps(st.customApps);
+      var pbar = '<div class="card"><div class="card-hd"><h3 class="card-title">⚔️ Kho Vũ Khí Lệnh AI (' + allP.length + ' lệnh · Hỗ trợ ✏️ Sửa &amp; Lưu)</h3>' +
+        '<button type="button" class="btn btn-amb btn-sm" data-act="openAddPrompt">+ Thêm Lệnh Riêng</button></div>' +
+        '<input type="search" class="inp" data-in="prmQ" value="' + esc(ui.prmQ) + '" placeholder="🔍 Tìm lệnh theo từ khóa kỹ thuật hoặc mục đích (không vỡ dấu tiếng Việt)...">' +
+        window.HVViewsExt36.renderSourceBar(ui.prmSrc, 'setPrmSrc', allP) +
+        '<div class="chip-row" style="margin-top:6px;">' +
+          ['ALL', 'S+', 'S', 'A', 'B', 'C'].map(function (t) { return '<button type="button" class="chip ' + (ui.prmTier === t ? 'active' : '') + '" data-act="setPrmTier" data-val="' + t + '">' + (t === 'ALL' ? 'Mọi Tier' : 'Tier ' + t) + '</button>'; }).join('') +
+          [['ALL', 'Mọi trạng thái'], ['edited', '✏️ Đã chỉnh'], ['core', '📌 Tủ'], ['good', '🔥 Ngon'], ['fix', '⚠️ Chỉnh']].map(function (tg) { return '<button type="button" class="chip ' + (ui.prmTag === tg[0] ? 'active' : '') + '" data-act="setPrmTag" data-val="' + tg[0] + '">' + tg[1] + '</button>'; }).join('') +
+        '</div><div class="chip-row" style="margin-top:6px;">' +
+          '<button type="button" class="chip ' + (ui.prmApp === 'ALL' ? 'active' : '') + '" data-act="setPrmAppFilt" data-val="ALL">Mọi App</button>' +
+          apps.map(function (a) { return '<button type="button" class="chip ' + (ui.prmApp === a.id ? 'active' : '') + '" data-act="setPrmAppFilt" data-val="' + esc(a.id) + '">' + esc(a.id) + '</button>'; }).join('') +
+        '</div></div>';
+      return seg + pbar + '<div id="hvPrmList">' + buildPromptListHtml(st) + '</div>';
+    }
+    var groups = [['ALL', 'Tất cả'], ['A', 'A. Hạ tầng'], ['B', 'B. Chỉ huy AI'], ['C', 'C. Bảo mật & Dữ liệu'], ['D', 'D. Double-Check'], ['E', 'E. Scale-Up']];
+    var dbar = '<div class="card"><input type="search" class="inp" data-in="dictQ" value="' + esc(ui.dictQ) + '" placeholder="🔍 Tìm ' + allD.length + ' thuật ngữ không dấu (VD: rag, mcp, notebooklm, sepay)...">' +
+      window.HVViewsExt36.renderSourceBar(ui.dictSrc, 'setDictSrc', allD) +
+      '<div class="chip-row" style="margin-top:6px;">' + groups.map(function (g) {
+        return '<button type="button" class="chip ' + (ui.dictGrp === g[0] ? 'active' : '') + '" data-act="setDictGrp" data-val="' + g[0] + '">' + g[1] + '</button>';
+      }).join('') + '</div></div>';
+    return seg + dbar + '<div id="hvDictList">' + buildDictListHtml() + '</div>';
   }
 
   return {
     ui: ui, esc: esc, findUnitMeta: findUnitMeta, renderAppTags: renderAppTags,
     renderTierBadge: renderTierBadge, renderOutcomeButtons: renderOutcomeButtons, renderTopicPills: renderTopicPills,
-    renderCommonUnitExtras: renderCommonUnitExtras, renderTab1: renderTab1, renderTab2: renderTab2, renderTab3: renderTab3
+    renderCommonUnitExtras: renderCommonUnitExtras, buildDictListHtml: buildDictListHtml,
+    buildPromptListHtml: buildPromptListHtml, renderTab1: renderTab1, renderTab2: renderTab2, renderTab3: renderTab3
   };
 })();

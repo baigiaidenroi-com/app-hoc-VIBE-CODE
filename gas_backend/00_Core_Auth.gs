@@ -105,6 +105,10 @@ function hvRouteAction_(payload) {
     return { ok: false, authRequired: true, error: auth.error || 'Phiên đăng nhập không hợp lệ hoặc đã hết hạn.' };
   }
 
+  if (typeof HVStudioDrive !== 'undefined' && action.indexOf('v3') === 0) {
+    var hvV3Res = HVStudioDrive.handleV3Action(action, payload);
+    if (hvV3Res) return hvJsonOut_(hvV3Res);
+  }
   switch (action) {
     case 'logout':              return HVAuth.revokeSession(payload.token);
     case 'changePin':           return HVAuth.changePin(payload.oldPin, payload.newPin);

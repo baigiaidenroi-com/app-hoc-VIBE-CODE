@@ -1,9 +1,8 @@
-# BẢN ĐỒ MÃ NGUỒN (CODE MAP) — V3.2.0 (HOÀN TẤT ĐỢT 1: XƯỞNG ĐÚC MASTER A–Z + GOOGLE DOCS + DRIVE 8 MẢNG + INGEST_KIT)
-- **Xưởng Đúc Quy Trình & NotebookLM (`js/playbook_compiler.js` + `js/book_cache_idb.js`):**
-  - Đúc tức thì `0.1s` (0 lỗi 429) ra **DOC 1 (Vibe Code A–Z)** & **DOC 2 (Antigravity A–Z)** đủ 8 Pha `P1..P8` (Markdown / Plain Text `=>` Word / Gói Tinh Luyện Gemini Pro / **Google Doc thật**).
-  - Trạm xuất & đồng bộ 1 Google Doc cố định theo từng Mảng `M01..M08` hoặc từng Cuốn Sách cho **NotebookLM Sync 1 chạm**.
-  - Bộ đệm `IndexedDB LRU` (trần 30 sách nhẹ 2GB RAM) sẵn tải sách động từ Drive.
-- **Backend Google Drive & Docs V3 (`gas_backend/03_V3_Studio_Drive.gs` + `4_NOI_CONG_DRIVE_V3.bat`):**
-  - Giữ nguyên 100% `00..02.gs` cũ, chỉ mở rộng cây thư mục `00_KHUNG_THONG_NHAT_8_MANG/M01..M08`, `04_THU_VIEN_SACH...`, `05_CAU_NOI_TINH_HOA_VAM`, `06_QUY_TRINH_MASTER_DA_DUC`.
-  - Chạy `4_NOI_CONG_DRIVE_V3.bat` 1 lần để gắn 4 dòng hook an toàn vào `00_Core_Auth.gs` & tự `clasp push` giữ nguyên `/exec`.
-- **Bộ Nền Móng Đợt 2 (`INGEST_KIT/`):** `PYRAMID_COMPILER_V1_1_PATCHED.md`, `taxonomy_24_clusters.json` (24 Cụm × 120 Nhánh con), `SCHEMA_CONTRACT.json`, `validate_raw_pack.py`.
+# BẢN ĐỒ MÃ NGUỒN (CODE MAP) — V3.3.0 (GĐ V3-D · TÍCH LŨY FULL V3-B + V3-C-A + V3-C-B + V3-D)
+- **GĐ V3-D — 🏆 Xưởng Đúc 2 Bộ Quy Trình Master Full A–Z, Xuất NotebookLM/Word, Toàn Kho Offline & `INGEST_KIT/`:**
+  - `js/playbook_compiler.js` (`326` dòng): Đúc tức thì `0.1s` ra **DOC 1 (Vibe Code A–Z)** & **DOC 2 (Antigravity A–Z)** đủ 8 Pha `P1..P8` (3 Stack Profiles, 3 Cấp Kiểm Chứng, bản Gọn / Đầy đủ, công tắc chọn sách); xuất **Markdown `.md`**, **Plain Text `=>` sạch MS Word**, **File `.doc` mở Word / Google Docs**, **Gói Tinh Luyện 2 nửa (`P1–P4` / `P5–P8`)** cho Gemini Pro; xuất gói sạch cho **NotebookLM** theo 8 Mảng hoặc từng Cuốn Sách.
+  - `js/views_playbook.js` (`227` dòng): Giao diện Playbook Studio trực quan + lưu lịch sử phiên bản Master trong IndexedDB (0 nâng `DB_VER` tránh `onblocked`) + nút **`💾 Toàn Kho Offline` / `⬆️ Phục Hồi Toàn Kho`**.
+  - `INGEST_KIT/`: Bộ hợp đồng Đợt 2 chờ Google Antigravity (`PYRAMID_COMPILER_V1.1_PATCHED.md`, `taxonomy_24_clusters.json` 24 Cụm × 96 Nhánh con, `SCHEMA_CONTRACT.json`, `SKILL_DISTILL_BOOK.md`, `SKILL_DISTILL_VAM.md`, `validate_raw_pack.py`).
+  - `scripts/qa_v3_crossref.py`: Cổng 8 kiểm toán độc lập (trần `<=420` dòng, JS/PY syntax, PWA `index.html ↔ sw.js`, Cross-Ref 24 Cụm ↔ `INGEST_KIT`, Event wiring & Chống hạ cấp phiên bản).
+- **Tích lũy đầy đủ V3-B + V3-C-A + V3-C-B:** 24 Cụm A–Z, 24 Bảng 3 Dải, Sổ Tay Cụm, Ôn Quiz 5 Câu, Xưởng Prompt `✏️`, Cuốn #3 `🎙️ NotebookLM A–Z`, Book Studio Web `PDF.js` & PC Local Bridge `127.0.0.1:8770` (RapidOCR + `.docx`).
+- **0 chạm `gas_backend/` và `js/state_sync.js` (an toàn tuyệt đối, không làm hỏng PIN hay Drive hiện hành).**

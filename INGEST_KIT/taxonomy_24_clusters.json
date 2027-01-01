@@ -1,318 +1,366 @@
 {
-  "schema_version": "1.1",
-  "total_clusters": 24,
-  "total_sub_topics": 120,
+  "version": "1.1.0",
+  "syncedWith": "data/master_curriculum.js (v3.3.0)",
+  "totalClusters": 24,
   "clusters": [
     {
-      "cluster_id": 1,
-      "code": "M01.1",
+      "numeric_id": 1,
+      "cluster_id": "M01.1",
+      "pillar_id": "M01",
+      "phase": "P1",
       "domain": "Vibe Code & AI",
-      "name": "Bản chất LLM, Ảo giác & Code cứng vs AI",
+      "title": "Bản chất LLM, Ảo giác & 4 Tầng Hạ Tầng",
+      "goal": "Hiểu cơ chế xác suất của LLM, tách việc cứng (Code) vs AI và đặt đúng tầng phần cứng 12GB/2GB RAM.",
       "sub_topics": [
-        "C01_01_LLM_PROBABILITY",
-        "C01_02_KNOWLEDGE_CUTOFF",
-        "C01_03_HALLUCINATION_GUARDS",
-        "C01_04_DETERMINISTIC_VS_AI",
-        "C01_05_EVAL_MINDSET"
+        "M01_1_01_LLM_MECHANICS",
+        "M01_1_02_HARD_VS_AI_SPLIT",
+        "M01_1_03_HARDWARE_4_TIERS",
+        "M01_1_04_HALLUCINATION_GUARDS"
       ]
     },
     {
-      "cluster_id": 2,
-      "code": "M01.2",
+      "numeric_id": 2,
+      "cluster_id": "M01.2",
+      "pillar_id": "M01",
+      "phase": "P1",
       "domain": "Vibe Code & AI",
-      "name": "Token tiếng Việt, Chọn Model Tier & Kinh tế Chi phí",
+      "title": "Kinh tế Token Tiếng Việt, Model Tier & Chi phí API",
+      "goal": "Chọn đúng tầng Model (S+→C), dự trù Token tiếng Việt và tránh đốt quota vô ích.",
       "sub_topics": [
-        "C02_01_TOKEN_VN_ECONOMICS",
-        "C02_02_MODEL_TIER_SELECTION",
-        "C02_03_THINKING_REASONING",
-        "C02_04_SUBSCRIPTION_VS_API",
-        "C02_05_COST_BRAKES"
+        "M01_2_01_VI_TOKEN_ECONOMICS",
+        "M01_2_02_MODEL_TIER_ROUTING",
+        "M01_2_03_QUOTA_COST_CAP",
+        "M01_2_04_PROMPT_CACHING"
       ]
     },
     {
-      "cluster_id": 3,
-      "code": "M01.3",
+      "numeric_id": 3,
+      "cluster_id": "M01.3",
+      "pillar_id": "M01",
+      "phase": "P2",
       "domain": "Vibe Code & AI",
-      "name": "Context Window, Compact/Clear & Prompt Engineering",
+      "title": "Context Window, Chống Loãng Ngữ Cảnh & Prompt 6 Thành Phần",
+      "goal": "Viết lệnh sắc nét 6 thành phần, dùng Compact/Bàn giao chống Lost-in-the-Middle.",
       "sub_topics": [
-        "C03_01_CONTEXT_ROT_COMPACT",
-        "C03_02_PROMPT_CACHING",
-        "C03_03_PROMPT_6_PARTS",
-        "C03_04_FEW_SHOT_EXAMPLES",
-        "C03_05_ASK_BEFORE_ACT"
+        "M01_3_01_CONTEXT_WINDOW_BUDGET",
+        "M01_3_02_COMPACT_HANDOVER",
+        "M01_3_03_PROMPT_6_PARTS",
+        "M01_3_04_FEW_SHOT_RECENCY"
       ]
     },
     {
-      "cluster_id": 4,
-      "code": "M02.1",
+      "numeric_id": 4,
+      "cluster_id": "M02.1",
+      "pillar_id": "M02",
+      "phase": "P1",
       "domain": "Vibe Code & AI",
-      "name": "Hệ 3 tầng Google AI Pro & NotebookLM RAG",
+      "title": "Hệ Sinh Thái 3 Tầng Google AI Pro & NotebookLM",
+      "goal": "Phân vai rạch ròi Gemini Pro Chat, Deep Research, AI Studio, NotebookLM & VAM.",
       "sub_topics": [
-        "C04_01_GOOGLE_3_FLOORS",
-        "C04_02_DEEP_RESEARCH",
-        "C04_03_AI_STUDIO_LAB",
-        "C04_04_NOTEBOOKLM_STUDIO",
-        "C04_05_NLM_DRIVE_SYNC"
+        "M02_1_01_GOOGLE_3_TIERS",
+        "M02_1_02_NOTEBOOKLM_GROUNDING",
+        "M02_1_03_DEEP_RESEARCH_FLOW",
+        "M02_1_04_AI_STUDIO_BUILD"
       ]
     },
     {
-      "cluster_id": 5,
-      "code": "M02.2",
+      "numeric_id": 5,
+      "cluster_id": "M02.2",
+      "pillar_id": "M02",
+      "phase": "P3",
       "domain": "Vibe Code & AI",
-      "name": "Google Antigravity IDE/CLI & Tối ưu 12GB RAM",
+      "title": "Google Antigravity IDE/CLI & Tối Ưu Laptop 12GB RAM",
+      "goal": "Cài đặt và điều khiển Antigravity nhẹ RAM (1 Workspace = 1 App, Plan Mode, Diff Xanh/Đỏ).",
       "sub_topics": [
-        "C05_01_ANTIGRAVITY_SETUP",
-        "C05_02_PLAN_ARTIFACTS",
-        "C05_03_BUILTIN_BROWSER_QA",
-        "C05_04_AGY_CLI_WORKFLOW",
-        "C05_05_LOW_RAM_12GB_TUNING"
+        "M02_2_01_AGY_SETUP_12GB",
+        "M02_2_02_PLAN_MODE_DIFF",
+        "M02_2_03_AGY_WORKFLOWS_CLI",
+        "M02_2_04_WORKSPACE_ISOLATION"
       ]
     },
     {
-      "cluster_id": 6,
-      "code": "M03.1",
+      "numeric_id": 6,
+      "cluster_id": "M03.1",
+      "pillar_id": "M03",
+      "phase": "P1",
       "domain": "Vibe Code & AI",
-      "name": "Bản đồ 4 nhóm công cụ & Quy đổi Claude/Codex",
+      "title": "Bản Đồ 4 Nhóm Công Cụ & Quy Đổi Claude/Codex → Google",
+      "goal": "Không bị FOMO công cụ mới; quy đổi trọn vẹn kỹ thuật Claude Code/Codex sang hệ Google.",
       "sub_topics": [
-        "C06_01_FOUR_AI_CATEGORIES",
-        "C06_02_CLAUDE_CODE_CONCEPTS",
-        "C06_03_CODEX_CONCEPTS",
-        "C06_04_GOOGLE_EQUIVALENTS",
-        "C06_05_ANTI_FOMO_EVAL"
+        "M03_1_01_TOOL_4_CATEGORIES",
+        "M03_1_02_CLAUDE_TO_GOOGLE_MAP",
+        "M03_1_03_CODEX_TO_GOOGLE_MAP",
+        "M03_1_04_ANTI_FOMO_FILTER"
       ]
     },
     {
-      "cluster_id": 7,
-      "code": "M03.2",
+      "numeric_id": 7,
+      "cluster_id": "M03.2",
+      "pillar_id": "M03",
+      "phase": "P4",
       "domain": "Vibe Code & AI",
-      "name": "Phối hợp 3 Trạm & Review chéo Mắt thứ hai",
+      "title": "Chuẩn AGENTS.md / GEMINI.md & Phối Hợp Review 3 Trạm",
+      "goal": "Xây Hiến pháp dự án bất biến và dây chuyền 3 não (Kiến trúc → Thi công → Soi chéo).",
       "sub_topics": [
-        "C07_01_THREE_STATION_PIPELINE",
-        "C07_02_FILE_HANDOFF_DOCS",
-        "C07_03_SECOND_EYE_REVIEW",
-        "C07_04_AGENTS_MD_SSOT",
-        "C07_05_MULTI_ACC_ROTATION"
+        "M03_2_01_GEMINI_AGENTS_MD",
+        "M03_2_02_REVIEW_3_STATIONS",
+        "M03_2_03_SECOND_EYES_AUDIT",
+        "M03_2_04_CONFLICT_RESOLUTION"
       ]
     },
     {
-      "cluster_id": 8,
-      "code": "M04.1",
+      "numeric_id": 8,
+      "cluster_id": "M04.1",
+      "pillar_id": "M04",
+      "phase": "P4",
       "domain": "Vibe Code & AI",
-      "name": "AI Agent Loop 5 bước, Tool Use & Human-in-the-loop",
+      "title": "Vòng Lặp Agent 5 Bước & Cơ Chế Gọi Công Cụ (Tool Use)",
+      "goal": "Hiểu cách Agent tự đọc–nghĩ–chạy–sửa và khi nào nên dùng Workflow cứng thay vì Agent.",
       "sub_topics": [
-        "C08_01_AGENT_5_STEP_LOOP",
-        "C08_02_TOOL_USE_HARNESS",
-        "C08_03_AUTONOMY_LEVELS",
-        "C08_04_HUMAN_CHECKPOINTS",
-        "C08_05_SCOPE_STOP_RULES"
+        "M04_1_01_AGENT_5_STEP_LOOP",
+        "M04_1_02_TOOL_USE_SCHEMA",
+        "M04_1_03_WORKFLOW_VS_AGENT",
+        "M04_1_04_MAX_STEPS_GUARD"
       ]
     },
     {
-      "cluster_id": 9,
-      "code": "M04.2",
+      "numeric_id": 9,
+      "cluster_id": "M04.2",
+      "pillar_id": "M04",
+      "phase": "P3",
       "domain": "Vibe Code & AI",
-      "name": "MCP USB-C & Tự xây MCP Server nhẹ (FastMCP)",
+      "title": "Giao Thức MCP (USB-C AI) & Xây FastMCP Server",
+      "goal": "Kết nối dữ liệu ngoài qua MCP an toàn, chỉ cài 1–2 MCP nhẹ tránh phình ngữ cảnh.",
       "sub_topics": [
-        "C09_01_MCP_HOST_CLIENT_SERVER",
-        "C09_02_FASTMCP_PYTHON",
-        "C09_03_STDIO_VS_HTTP",
-        "C09_04_MCP_INSPECTOR_DESIGN",
-        "C09_05_MCP_SECURITY_INJECTION"
+        "M04_2_01_MCP_PROTOCOL_CORE",
+        "M04_2_02_FASTMCP_PYTHON",
+        "M04_2_03_READONLY_PERMISSIONS",
+        "M04_2_04_MCP_TOKEN_DIET"
       ]
     },
     {
-      "cluster_id": 10,
-      "code": "M04.3",
+      "numeric_id": 10,
+      "cluster_id": "M04.3",
+      "pillar_id": "M04",
+      "phase": "P3",
       "domain": "Vibe Code & AI",
-      "name": "Hiến pháp GEMINI.md, Agent Skills, Hooks & Subagents",
+      "title": "Agent Skills (SKILL.md), Hooks Khóa Cứng & Subagents",
+      "goal": "Đóng gói quy trình lặp vào SKILL.md 3 tầng và dùng Hook khóa cứng chống AI lách luật.",
       "sub_topics": [
-        "C10_01_GEMINI_MD_RULES",
-        "C10_02_SKILL_PROGRESSIVE",
-        "C10_03_HOOKS_EXIT2_GUARD",
-        "C10_04_SUBAGENTS_READONLY",
-        "C10_05_SKILL_EVALS_PLUGINS"
+        "M04_3_01_SKILL_MD_3_TIERS",
+        "M04_3_02_HOOKS_MECHANICAL_LOCK",
+        "M04_3_03_SUBAGENTS_ISOLATION",
+        "M04_3_04_QA_AS_HOOK"
       ]
     },
     {
-      "cluster_id": 11,
-      "code": "M04.4",
+      "numeric_id": 11,
+      "cluster_id": "M04.4",
+      "pillar_id": "M04",
+      "phase": "P4",
       "domain": "Vibe Code & AI",
-      "name": "Multi-Agent song song, File Ownership & git worktree",
+      "title": "Điều Phối Multi-Agent, File Ownership & Git Worktree",
+      "goal": "Chạy song song nhiều luồng công việc không đè code nhau bằng phân quyền thư mục.",
       "sub_topics": [
-        "C11_01_WHEN_MULTI_AGENT",
-        "C11_02_FILE_OWNERSHIP",
-        "C11_03_GIT_WORKTREE_TRAPS",
-        "C11_04_STATUS_DISPATCH_CARD",
-        "C11_05_CLOUD_AGENTS"
+        "M04_4_01_FILE_OWNERSHIP",
+        "M04_4_02_GIT_WORKTREE_PARALLEL",
+        "M04_4_03_LEAD_WORKER_COORD",
+        "M04_4_04_CONFLICT_FREE_MERGE"
       ]
     },
     {
-      "cluster_id": 12,
-      "code": "M05.1",
+      "numeric_id": 12,
+      "cluster_id": "M05.1",
+      "pillar_id": "M05",
+      "phase": "P2",
       "domain": "Vibe Code & AI",
-      "name": "Quy trình 7 bước, PRD 1 trang & SDD nhiều Phase",
+      "title": "Quy Trình Vibe Code 7 Bước, PRD 1 Trang & SDD Nhiều Phase",
+      "goal": "Khóa phạm vi bằng PRD (có Ngoài phạm vi) và đặc tả SPEC nhiều Phase trước khi mở IDE.",
       "sub_topics": [
-        "C12_01_BRAINSTORM_CRITIQUE",
-        "C12_02_PRD_ONE_PAGE_OUT",
-        "C12_03_PHASED_PLAN_FILES",
-        "C12_04_AC_GIVEN_WHEN_THEN",
-        "C12_05_RED_TEAM_ROLLBACK"
+        "M05_1_01_PRD_1_PAGE_NOGO",
+        "M05_1_02_HAPPY_VS_3_SAD_PATHS",
+        "M05_1_03_SDD_MULTI_PHASE",
+        "M05_1_04_INTERVIEW_BEFORE_CODE"
       ]
     },
     {
-      "cluster_id": 13,
-      "code": "M05.2",
+      "numeric_id": 13,
+      "cluster_id": "M05.2",
+      "pillar_id": "M05",
+      "phase": "P4",
       "domain": "Vibe Code & AI",
-      "name": "Kiến trúc AI-Friendly, Zod, 2GB RAM & Môi trường",
+      "title": "Kiến Trúc Modular (<=420L), Feature-Based, Zod & 2GB RAM",
+      "goal": "Chia ngăn sạch, khóa Schema COL_MAP/Zod, bảo toàn dữ liệu Sheets & mượt máy học sinh 2GB RAM.",
       "sub_topics": [
-        "C13_01_FEATURE_BASED_420L",
-        "C13_02_TS_STRICT_ZOD",
-        "C13_03_YAGNI_KISS_DRY",
-        "C13_04_MOBILE_2GB_PERF",
-        "C13_05_TERMINAL_NODE_PYTHON_UV"
+        "M05_2_01_MODULAR_420L_LIMIT",
+        "M05_2_02_COL_MAP_ZOD_SCHEMA",
+        "M05_2_03_IDB_LRU_2GB_RAM",
+        "M05_2_04_LOCK_IDEMPOTENCY"
       ]
     },
     {
-      "cluster_id": 14,
-      "code": "M05.3",
+      "numeric_id": 14,
+      "cluster_id": "M05.3",
+      "pillar_id": "M05",
+      "phase": "P4",
       "domain": "Vibe Code & AI",
-      "name": "UI/UX với AI, Design System, Tailwind & Chống AI Slop",
+      "title": "UI/UX Thực Chiến, Design System & Chống AI Slop",
+      "goal": "Giữ thẩm mỹ đồng nhất, đủ 5 trạng thái UI (cấm báo xanh giả) và không phá Neo-Brutalism.",
       "sub_topics": [
-        "C14_01_FIVE_UI_PRINCIPLES",
-        "C14_02_DESIGN_MD_LOCK",
-        "C14_03_TAILWIND_SHADCN",
-        "C14_04_ANTI_AI_SLOP",
-        "C14_05_LANDING_SEO_OPENGRAPH"
+        "M05_3_01_DESIGN_SYSTEM_LOCK",
+        "M05_3_02_ANTI_AI_SLOP_6_SIGNS",
+        "M05_3_03_UI_5_STATES",
+        "M05_3_04_WCAG_22_AA_MOBILE"
       ]
     },
     {
-      "cluster_id": 15,
-      "code": "M06.1",
+      "numeric_id": 15,
+      "cluster_id": "M06.1",
+      "pillar_id": "M06",
+      "phase": "P3",
       "domain": "Vibe Code & AI",
-      "name": "Git, Rollback 30s, Vệ sinh kho & Deploy an toàn",
+      "title": "Môi Trường Windows (C:\\Dev), Git, Diff, Rollback & Deploy 1-Click",
+      "goal": "Thoát OneDrive, làm chủ nhánh main/staging, đọc Diff 60s và Rollback 30s không mất dữ liệu.",
       "sub_topics": [
-        "C15_01_CONVENTIONAL_COMMITS",
-        "C15_02_RESTORE_REVERT_BRANCH",
-        "C15_03_PR_ISSUES_WORKFLOW",
-        "C15_04_VERCEL_DNS_DOMAINS",
-        "C15_05_VPS_SSH_UFW_BASICS"
+        "M06_1_01_WIN_C_DEV_NO_ONEDRIVE",
+        "M06_1_02_GIT_STAGING_ROLLBACK",
+        "M06_1_03_DIFF_60S_REVIEW",
+        "M06_1_04_ONE_CLICK_DEPLOY_BAT"
       ]
     },
     {
-      "cluster_id": 16,
-      "code": "M06.2",
+      "numeric_id": 16,
+      "cluster_id": "M06.2",
+      "pillar_id": "M06",
+      "phase": "P5",
       "domain": "Vibe Code & AI",
-      "name": "Bảo mật Fail-Closed, OWASP Top 10:2025 & RLS",
+      "title": "Bảo Mật Fail-Closed Auth, Secrets, OWASP Top 10 & RLS",
+      "goal": "Chặn tận gốc 4 lỗ hổng P0 AI hay viết (lộ Key, thiếu Auth Server, CORS mở, lộ PII).",
       "sub_topics": [
-        "C16_01_SECRETS_ENV_REVOKE",
-        "C16_02_FAIL_CLOSED_AUTH",
-        "C16_03_SUPABASE_RLS_TRAPS",
-        "C16_04_SERVER_VALIDATION_XSS",
-        "C16_05_OWASP_2025_SLOPSQUAT"
+        "M06_2_01_FAIL_CLOSED_AUTH",
+        "M06_2_02_SECRETS_ENV_VAULT",
+        "M06_2_03_OWASP_2025_XSS_CORS",
+        "M06_2_04_SUPABASE_RLS_PII"
       ]
     },
     {
-      "cluster_id": 17,
-      "code": "M06.3",
+      "numeric_id": 17,
+      "cluster_id": "M06.3",
+      "pillar_id": "M06",
+      "phase": "P7",
       "domain": "Vibe Code & AI",
-      "name": "Debug 5 bước Bác sĩ, 4 Camera & Thoát kẹt 3 vòng",
+      "title": "Debug 5 Bước Bác Sĩ, 4 Camera An Ninh & Zero-Recurrence",
+      "goal": "Đọc hộp đen lỗi trong 60s, cấm sửa mò đặt xô hứng nước, khóa lặp vĩnh viễn bằng BUG_LEDGER.",
       "sub_topics": [
-        "C17_01_FIVE_STEP_DEBUG",
-        "C17_02_FOUR_SECURITY_CAMERAS",
-        "C17_03_ROOT_CAUSE_VS_PATCH",
-        "C17_04_RULE_OF_3_UNSTUCK",
-        "C17_05_BUG_LEDGER_ZERO_RECUR"
+        "M06_3_01_DOCTOR_5_STEP_DEBUG",
+        "M06_3_02_4_SECURITY_CAMERAS",
+        "M06_3_03_RULE_OF_3_ROLLBACK",
+        "M06_3_04_ZERO_RECURRENCE_LEDGER"
       ]
     },
     {
-      "cluster_id": 18,
-      "code": "M06.4",
+      "numeric_id": 18,
+      "cluster_id": "M06.4",
+      "pillar_id": "M06",
+      "phase": "P5",
       "domain": "Vibe Code & AI",
-      "name": "Kim tự tháp Test, TDD, Evals & CI/CD",
+      "title": "Kim Tự Tháp Test, TDD Khóa File, Playwright & CI/CD",
+      "goal": "Chống 5 mánh test xanh giả, chạy QA nhiều cổng và Playwright tự động trước mỗi lần phát hành.",
       "sub_topics": [
-        "C18_01_TESTING_PYRAMID",
-        "C18_02_VITEST_PYTEST_UNIT",
-        "C18_03_PLAYWRIGHT_E2E_POV",
-        "C18_04_TDD_ANTI_FAKE_GREEN",
-        "C18_05_PRECOMMIT_GITHUB_CI"
+        "M06_4_01_TEST_PYRAMID_TDD",
+        "M06_4_02_PLAYWRIGHT_CODEGEN_E2E",
+        "M06_4_03_CORRELATED_TEST_TRAP",
+        "M06_4_04_CI_QA_GATES"
       ]
     },
     {
-      "cluster_id": 19,
-      "code": "M07.1",
+      "numeric_id": 19,
+      "cluster_id": "M07.1",
+      "pillar_id": "M07",
+      "phase": "P4",
       "domain": "Vibe Code & AI",
-      "name": "Lập trình LLM API, Structured Output, Batch & Xoay Key",
+      "title": "Lập Trình LLM API, Xoay Vòng Key & Bắt Lỗi 429/Timeout",
+      "goal": "Thiết kế bộ xoay vòng Key đa nhà cung cấp (Gemini/Groq), xử lý Structured JSON & Retry an toàn.",
       "sub_topics": [
-        "C19_01_LLM_GATEWAY_WRAPPER",
-        "C19_02_STREAMING_TOOL_LOOP",
-        "C19_03_STRUCTURED_JSON_OUT",
-        "C19_04_CACHE_BATCH_SAVINGS",
-        "C19_05_RETRY_BACKOFF_KEYS"
+        "M07_1_01_LLM_API_TIMEOUT_RETRY",
+        "M07_1_02_KEY_POOL_ROTATION_429",
+        "M07_1_03_STRUCTURED_JSON_OUT",
+        "M07_1_04_TRACK2_WEB_PRO_FALLBACK"
       ]
     },
     {
-      "cluster_id": 20,
-      "code": "M07.2",
+      "numeric_id": 20,
+      "cluster_id": "M07.2",
+      "pillar_id": "M07",
+      "phase": "P8",
       "domain": "Vibe Code & AI",
-      "name": "RAG, Embeddings, Chunking, pgvector & Hybrid Search",
+      "title": "RAG, Embeddings, Vector DB (pgvector) & Hybrid Search",
+      "goal": "Hiểu đúng kiến trúc truy xuất tri thức lớn, chia chunk thông minh & chống ảo giác RAG.",
       "sub_topics": [
-        "C20_01_WHEN_RAG_VS_PROMPT",
-        "C20_02_EMBEDDINGS_CHUNKING",
-        "C20_03_PGVECTOR_HYBRID_RERANK",
-        "C20_04_RAG_GOLDEN_EVALS",
-        "C20_05_RAG_SQL_ACL_SECURITY"
+        "M07_2_01_CHUNKING_METADATA",
+        "M07_2_02_EMBEDDINGS_PGVECTOR",
+        "M07_2_03_HYBRID_SEARCH_RERANK",
+        "M07_2_04_RAG_CITATION_AUDIT"
       ]
     },
     {
-      "cluster_id": 21,
-      "code": "M07.3",
+      "numeric_id": 21,
+      "cluster_id": "M07.3",
+      "pillar_id": "M07",
+      "phase": "P8",
       "domain": "Vibe Code & AI",
-      "name": "Scale-Up (Next.js + Supabase + R2) & Strangler Fig",
+      "title": "Scale-Up Hạ Tầng (Supabase/R2) & Tách Monolith Strangler Fig",
+      "goal": "Biết đúng 4 mốc rời Sheets lên DB thật và bóc tách Monolith không làm gián đoạn App đang chạy.",
       "sub_topics": [
-        "C21_01_FOUR_SCALEUP_GATES",
-        "C21_02_NEXTJS_SUPABASE_CRUD",
-        "C21_03_OAUTH_BETTER_AUTH",
-        "C21_04_PRIVATE_BUCKET_SIGNED",
-        "C21_05_STRANGLER_FIG_MONOLITH"
+        "M07_3_01_SHEETS_TO_SUPABASE_4",
+        "M07_3_02_STRANGLER_FIG_SPLIT",
+        "M07_3_03_EXPAND_CONTRACT_MIG",
+        "M07_3_04_PITR_BACKUP_DRILL"
       ]
     },
     {
-      "cluster_id": 22,
-      "code": "M07.4",
+      "numeric_id": 22,
+      "cluster_id": "M07.4",
+      "pillar_id": "M07",
+      "phase": "P8",
       "domain": "Vibe Code & AI",
-      "name": "Agent Production (ADK), Capstone & Kiếm tiền SePay/Polar",
+      "title": "Vận Hành Production, Capstone & Kiếm Tiền (SePay / VietQR)",
+      "goal": "Hoàn thiện 6 chốt Webhook thanh toán, đặt trần chi phí AI và vận hành sản phẩm kiếm tiền.",
       "sub_topics": [
-        "C22_01_WORKFLOW_VS_AGENT",
-        "C22_02_GOOGLE_ADK_GUARDRAILS",
-        "C22_03_OBSERVABILITY_TRACES",
-        "C22_04_CAPSTONE_FEATURE_FREEZE",
-        "C22_05_SEPAY_VIETQR_POLAR"
+        "M07_4_01_OBSERVABILITY_SENTRY",
+        "M07_4_02_COST_CIRCUIT_BREAKER",
+        "M07_4_03_SEPAY_VIETQR_6_GATES",
+        "M07_4_04_LAUNCH_4_WEEKS"
       ]
     },
     {
-      "cluster_id": 23,
-      "code": "M08.1",
+      "numeric_id": 23,
+      "cluster_id": "M08.1",
+      "pillar_id": "M08",
+      "phase": "P2",
       "domain": "Tiếng Anh & Sư Phạm",
-      "name": "AI Trợ giảng, NotebookLM Web học liệu & Podcast lớp học",
+      "title": "AI Trợ Giảng, NotebookLM Grounding & Thiết Kế Web Học Liệu",
+      "goal": "Biến SGK/PDF thành Website ôn bài Flashcard/Quiz 0 ảo giác bằng dây chuyền 3 bước 0% code.",
       "sub_topics": [
-        "C23_01_NLM_TO_CANVAS_WEB",
-        "C23_02_AUDIO_PODCAST_CLASS",
-        "C23_03_LESSON_PLAN_DESIGN",
-        "C23_04_GLOBAL_SUCCESS_L6_L9",
-        "C23_05_EDTECH_PRIVACY_PII"
+        "M08_1_01_NLM_TO_WEB_3_STEPS",
+        "M08_1_02_TEACHER_PROMPT_PATTERNS",
+        "M08_1_03_GLOBAL_SUCCESS_FLOW",
+        "M08_1_04_NO_CODE_QUIZ_APPS"
       ]
     },
     {
-      "cluster_id": 24,
-      "code": "M08.2",
+      "numeric_id": 24,
+      "cluster_id": "M08.2",
+      "pillar_id": "M08",
+      "phase": "P6",
       "domain": "Tiếng Anh & Sư Phạm",
-      "name": "Chuẩn hóa đề TS10, Giữ thẻ <u>, Plain Text Word & Gamification",
+      "title": "Tự Động Hóa Học Liệu Tiếng Anh, Đề Thi TS10 & Gamification",
+      "goal": "Đồng bộ 2 chiều Học Viện/S16/ELT ↔ Drive Docs ↔ NotebookLM, sinh câu bẫy chuẩn & Podcast ôn bài.",
       "sub_topics": [
-        "C24_01_OCR_UNDERLINE_GUARD",
-        "C24_02_PLAIN_TEXT_MSWORD",
-        "C24_03_IPA_PHONETICS_STRESS",
-        "C24_04_TS10_EXAM_TRAPS",
-        "C24_05_GAMIFICATION_S16"
+        "M08_2_01_TS10_EXAM_AUTOMATION",
+        "M08_2_02_PLAIN_TEXT_WORD_EXPORT",
+        "M08_2_03_AUDIO_PODCAST_STUDY",
+        "M08_2_04_GAMIFICATION_S16"
       ]
     }
   ]

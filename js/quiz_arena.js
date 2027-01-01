@@ -1,8 +1,31 @@
-/* FILE: js/quiz_arena.js | TRUNG TAM ON PHAN XA 3 PHUT (QUICK QUIZ 5 CAU TU 272 CAU HOI) */
+/* FILE: js/quiz_arena.js | TRUNG TAM ON PHAN XA 5 CAU TU KHO 272 QUIZ DA SACH (v3.1.0) */
 window.HVQuizArena = (function () {
-  var stArena = { mode: 'ALL', pool: [], picks: {} };
+  var session = { scope: 'ALL', pillar: 'ALL', questions: [], picked: {}, started: false };
 
   function esc(s) { return window.HVViewsLearn.esc(s); }
+
+  function collectValidPool(st, scope, pillar) {
+    var items = window.HVBooks.getAllItems();
+    var pool = [];
+    items.forEach(function (it) {
+      var ps = (st.progress && st.progress[it.id] && st.progress[it.id].status) || 'todo';
+      if (scope === 'DONE' && ps !== 'done') return;
+      if (scope === 'FUZZY' && ps !== 'fuzzy') return;
+      if (pillar !== 'ALL' && (it.topics || []).indexOf(pillar) === -1) return;
+      var uData = window.HVBooks.getLessonData(it.id);
+      if (!uData || !Array.isArray(uData.quiz)) return;
+      uData.quiz.forEach(function (q, qi) {
+        if (!q || !q.q || !Array.isArray(q.options) || q.options.length < 2) return;
+        var ans = Number(q.ans);
+        if (isNaN(ans) || ans < 0 || ans >= q.options.length) return;
+        pool.push({
+          uid: it.id, unitTitle: it.title, bookIcon: it.bookIcon, bookColor: it.bookColor,
+          q: q.q, options: q.options, ans: ans, explain: q.explain || '', key: it.id + '_' + qi
+        });
+      });
+    });
+    return pool;
+  }
 
   function shuffle(arr) {
     var a = arr.slice();
@@ -13,85 +36,95 @@ window.HVQuizArena = (function () {
     return a;
   }
 
-  function buildPool(mode) {
-    var appSt = window.HVSync.getState();
-    var all = window.HVBooks.getAllQuizzes();
-    var filtered = all.filter(function (q) {
-      var ps = (appSt.progress && appSt.progress[q.lessonId] && appSt.progress[q.lessonId].status) || 'todo';
-      if (mode === 'DONE') return ps === 'done';
-      if (mode === 'FUZZY') return ps === 'fuzzy';
-      if (mode && mode.indexOf('M0') === 0) return (q.topics || []).indexOf(mode) !== -1;
-      return true;
-    });
-    if (!filtered.length) filtered = all;
-    return shuffle(filtered).slice(0, 5);
+  function startRound(scope, pillar) {
+    var st = window.HVSync.getState();
+    session.scope = scope || session.scope;
+    session.pillar = pillar || session.pillar;
+    var pool = collectValidPool(st, session.scope, session.pillar);
+    session.questions = shuffle(pool).slice(0, 5);
+    session.picked = {};
+    session.started = true;
+    renderModal(pool.length);
   }
 
-  function open(mode) {
-    stArena.mode = mode || 'ALL';
-    stArena.pool = buildPool(stArena.mode);
-    stArena.picks = {};
-    renderModal();
-  }
+  function renderModal(poolSize) {
+    var st = window.HVSync.getState();
+    var pOpts = '<option value="ALL">Tất cả 8 Mảng (M01–M08)</option>' +
+      (window.HV_TOPICS || []).map(function (t) {
+        return '<option value="' + esc(t.id) + '"' + (session.pillar === t.id ? ' selected' : '') + '>' + esc(t.icon + ' ' + t.title) + '</option>';
+      }).join('');
 
-  function renderModal() {
-    var appSt = window.HVSync.getState();
-    var allCount = window.HVBooks.getAllQuizzes().length;
-    var pillars = window.HV_MASTER_PILLARS || [];
-    var answered = 0, correct = 0;
-    stArena.pool.forEach(function (q, idx) {
-      if (stArena.picks[idx] !== undefined) {
-        answered++;
-        if (stArena.picks[idx] === q.ans) correct++;
-      }
-    });
+    var ctrl = '<div class="prompt-card" style="margin:0 0 10px;">' +
+      '<div class="chip-row" style="margin-bottom:7px;">' +
+        [['ALL', '🌐 Toàn kho'], ['DONE', '✅ Đã Hiểu'], ['FUZZY', '⚠️ Chuyên trị Lơ Mơ']].map(function (sc) {
+          return '<button type="button" class="chip ' + (session.scope === sc[0] ? 'active' : '') + '" data-act="qaSetScope" data-val="' + sc[0] + '">' + sc[1] + '</button>';
+        }).join('') +
+      '</div>' +
+      '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">' +
+        '<select class="sel" style="flex:1;min-width:180px;padding:5px 8px;font-size:12.5px;" data-chg="qaSetPillar">' + pOpts + '</select>' +
+        '<button type="button" class="btn btn-pri btn-sm" data-act="qaRoll">🎲 Bốc 5 Câu Mới</button>' +
+      '</div></div>';
 
-    var filters = '<div class="chip-row" style="margin-bottom:10px;">' +
-      [['ALL', '🔀 Toàn bộ (' + allCount + ')'], ['DONE', '✅ Bài đã học'], ['FUZZY', '⚠️ Trị bài Lơ mơ']].map(function (f) {
-        return '<button type="button" class="chip ' + (stArena.mode === f[0] ? 'active' : '') + '" data-act="qaSetMode" data-val="' + f[0] + '">' + f[1] + '</button>';
-      }).join('') +
-      pillars.map(function (p) {
-        return '<button type="button" class="chip ' + (stArena.mode === p.id ? 'active' : '') + '" data-act="qaSetMode" data-val="' + esc(p.id) + '">' + esc(p.icon + ' ' + p.id) + '</button>';
-      }).join('') + '</div>';
+    var totalQ = session.questions.length;
+    var answered = Object.keys(session.picked).length;
+    var correct = session.questions.filter(function (q, idx) { return session.picked[idx] === q.ans; }).length;
 
-    var scoreBar = '<div class="card-hd" style="background:var(--soft);padding:8px 10px;border-radius:9px;border:1px solid var(--border);margin-bottom:10px;">' +
-      '<b>Kết quả lượt này: ' + correct + '/' + stArena.pool.length + ' đúng</b>' +
-      '<span class="sub-txt">Đã trả lời: ' + answered + '/' + stArena.pool.length + '</span></div>';
+    var banner = '';
+    if (totalQ && answered === totalQ) {
+      banner = '<div class="qa-score-banner"><b>🏆 HOÀN THÀNH VÒNG ÔN: ' + correct + '/' + totalQ + ' CÂU ĐÚNG!</b>' +
+        '<div class="sub-txt" style="margin-top:4px;">' + (correct === totalQ ? 'Phản xạ xuất sắc — đã thông toàn bộ 5 tình huống!' : 'Chạm vào mã bài ở các câu sai bên dưới để ôn lại ngay trong 30 giây.') + '</div></div>';
+    }
 
-    var cards = stArena.pool.map(function (q, idx) {
-      var pk = stArena.picks[idx];
-      return '<div class="prompt-card" style="margin-bottom:9px;">' +
-        '<div class="card-hd" style="margin-bottom:5px;">' +
-          '<span class="badge" style="background:' + esc(q.bookColor) + ';color:#fff;">Câu ' + (idx + 1) + ' • ' + esc(q.bookIcon + ' ' + q.lessonId) + '</span>' +
-          '<button type="button" class="btn btn-sm" data-act="openUnitFromSearch" data-id="' + esc(q.lessonId) + '">📖 Mở bài gốc</button>' +
-        '</div>' +
-        '<div style="font-weight:800;font-size:13.8px;margin-bottom:6px;">' + esc(q.q) + '</div>' +
-        '<div style="display:flex;flex-direction:column;gap:5px;">' +
-          q.options.map(function (op, oi) {
-            var cls = 'btn btn-sm' + (pk !== undefined ? (oi === q.ans ? ' btn-grn' : (oi === pk ? ' btn-red' : '')) : '');
-            return '<button type="button" class="' + cls + '" style="justify-content:flex-start;text-align:left;white-space:normal;" data-act="qaPick" data-qi="' + idx + '" data-oi="' + oi + '">' + esc(op) + '</button>';
-          }).join('') +
-        '</div>' +
-        (pk !== undefined ? '<div class="sub-txt" style="margin-top:6px;color:var(--grn);"><b>💡 Giải thích:</b> ' + esc(q.explain) + '</div>' : '') +
-      '</div>';
-    }).join('');
+    var body = '';
+    if (!totalQ) {
+      body = '<div class="card sub-txt">Chưa có câu Quiz nào khớp bộ lọc hiện tại (VD: bạn chưa đánh dấu bài nào là Đã Hiểu hoặc Lơ Mơ). Hãy chọn <b>🌐 Toàn kho</b> để luyện ngay!</div>';
+    } else {
+      body = '<div class="sub-txt" style="margin-bottom:6px;">Đang bốc ngẫu nhiên <b>' + totalQ + '</b> câu từ bể <b>' + (poolSize || totalQ) + '</b> câu hợp lệ (Đã làm: ' + answered + '/' + totalQ + ' · Đúng: ' + correct + '):</div>' +
+        session.questions.map(function (q, idx) {
+          var pk = session.picked[idx];
+          return '<div class="qa-qbox">' +
+            '<div class="card-hd" style="margin-bottom:4px;">' +
+              '<b>Câu ' + (idx + 1) + ': ' + esc(q.q) + '</b>' +
+              '<button type="button" class="badge" style="cursor:pointer;border:1px solid ' + esc(q.bookColor) + ';color:' + esc(q.bookColor) + ';" data-act="openUnit" data-id="' + esc(q.uid) + '">' + esc(q.bookIcon + ' ' + q.uid) + '</button>' +
+            '</div>' +
+            q.options.map(function (op, oi) {
+              var cls = 'btn btn-sm qa-opt' + (pk !== undefined ? (oi === q.ans ? ' btn-grn' : (oi === pk ? ' btn-red' : '')) : '');
+              return '<button type="button" class="' + cls + '" data-act="qaPick" data-qi="' + idx + '" data-oi="' + oi + '">' + esc(op) + '</button>';
+            }).join('') +
+            (pk !== undefined ? ('<div class="sub-txt" style="margin-top:6px;color:var(--grn);"><b>💡 Giải thích (' + esc(q.uid) + '):</b> ' + esc(q.explain) + '</div>') : '') +
+          '</div>';
+        }).join('');
+    }
 
-    window.HVModals.open('⚡ Trung Tâm Ôn Phản Xạ 3 Phút (5 Câu Thực Chiến)', filters + scoreBar + cards,
-      '<button type="button" class="btn btn-pri btn-sm" data-act="qaNextBatch">🔄 Bốc 5 Câu Mới</button>' +
+    window.HVModals.open('⚡ Ôn Phản Xạ 3 Phút (5 Câu Tình Huống)', ctrl + banner + body,
+      '<button type="button" class="btn btn-pri btn-sm" data-act="qaRoll">🎲 Vòng 5 Câu Khác</button>' +
       '<button type="button" class="btn btn-sm" data-act="closeModal">Đóng</button>');
   }
 
-  function handleAction(act, el) {
-    if (act === 'openQuizArena') { open(el.getAttribute('data-val') || 'ALL'); return true; }
-    if (act === 'qaSetMode') { open(el.getAttribute('data-val')); return true; }
-    if (act === 'qaNextBatch') { open(stArena.mode); return true; }
+  function openArena(pillarInit) {
+    session.pillar = pillarInit || 'ALL';
+    window.HVBooks.ensureAllCatalogBooksLoaded().then(function () {
+      startRound(session.scope, session.pillar);
+    });
+  }
+
+  function handleClick(act, el) {
+    if (act === 'openQuizArena') { openArena(el.getAttribute('data-val') || 'ALL'); return true; }
+    if (act === 'qaSetScope') { startRound(el.getAttribute('data-val'), session.pillar); return true; }
+    if (act === 'qaRoll') { startRound(session.scope, session.pillar); return true; }
     if (act === 'qaPick') {
-      stArena.picks[Number(el.getAttribute('data-qi'))] = Number(el.getAttribute('data-oi'));
-      renderModal();
+      var qi = Number(el.getAttribute('data-qi')), oi = Number(el.getAttribute('data-oi'));
+      session.picked[qi] = oi;
+      renderModal(collectValidPool(window.HVSync.getState(), session.scope, session.pillar).length);
       return true;
     }
     return false;
   }
 
-  return { open: open, handleAction: handleAction };
+  function handleChange(k, el) {
+    if (k === 'qaSetPillar') { startRound(session.scope, el.value); return true; }
+    return false;
+  }
+
+  return { openArena: openArena, handleClick: handleClick, handleChange: handleChange };
 })();

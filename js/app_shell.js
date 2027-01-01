@@ -1,6 +1,11 @@
-/* FILE: js/app_shell.js | BO DIEU PHOI CHINH DELEGATE TOAN BO 5 TAB & PHONG THAM DINH (v1.2.0) */
+/* FILE: js/app_shell.js | BO DIEU PHOI PLUGIN CHUAN V3.1 (IME-SAFE + CURSOR GUARD + DYNAMIC COUNTS) */
 window.HVApp = (function () {
-  var activeTab = 'roadmap', toastTimer = null;
+  var activeTab = 'roadmap', toastTimer = null, searchTimer = null;
+  var modules = [];
+
+  function registerModule(mod) {
+    if (mod && modules.indexOf(mod) === -1) modules.push(mod);
+  }
 
   function toast(msg) {
     var el = document.getElementById('hvToast');
@@ -24,13 +29,23 @@ window.HVApp = (function () {
     document.body.removeChild(ta);
   }
 
+  function updateDynamicLabels(st) {
+    var lbl = document.getElementById('hvDictPromptTabLbl');
+    if (lbl && window.HVBooks) {
+      var dN = window.HVBooks.getAllDict().length;
+      var pN = window.HVBooks.getAllPrompts(st.customPrompts).length;
+      lbl.textContent = '📚 Từ Điển (' + dN + ') & ⚔️ Lệnh (' + pN + ')';
+    }
+  }
+
   function render() {
-    var st = window.HVSync.getState();
+    var st = window.HVStateV3.ensureState(window.HVSync.getState());
     document.body.classList.toggle('dark', Boolean(st.dark));
     document.documentElement.style.setProperty('--fs-base', (st.fontPx || 15) + 'px');
     Array.prototype.forEach.call(document.querySelectorAll('.pc-tab, .bnav-btn'), function (b) {
       b.classList.toggle('active', b.getAttribute('data-val') === activeTab);
     });
+    updateDynamicLabels(st);
     var main = document.getElementById('hvMain');
     if (!main) return;
     if (activeTab === 'roadmap') main.innerHTML = window.HVViewsLearn.renderTab1(st);
@@ -38,6 +53,8 @@ window.HVApp = (function () {
     else if (activeTab === 'dict') main.innerHTML = window.HVViewsLearn.renderTab3(st);
     else if (activeTab === 'improve') main.innerHTML = window.HVViewsImprove.renderTab4(st);
     else if (activeTab === 'apps') main.innerHTML = window.HVViewsApps.renderTab5(st);
+    else if (activeTab === 'studio' && window.HVBookStudio) main.innerHTML = window.HVBookStudio.renderView(st);
+    else if (activeTab === 'playbook' && window.HVPlaybookStudio) main.innerHTML = window.HVPlaybookStudio.renderView(st);
   }
 
   async function handleClick(ev) {
@@ -46,23 +63,16 @@ window.HVApp = (function () {
     var act = el.getAttribute('data-act');
     if (act === 'closeModalBackdrop') { if (ev.target === el) window.HVModals.close(); return; }
     if (act === 'closeModal') { window.HVModals.close(); return; }
+    if (act === 'applyPwaUpdate') { window.HVStateV3.applyPwaUpdate(); return; }
 
-    // Delegate to specialized GD3 engines first
-    if (window.HVVerify && window.HVVerify.handleAction(act, el)) return;
-    if (window.HVViewsImprove && window.HVViewsImprove.handleAction(act, el)) return;
-    if (window.HVViewsApps && window.HVViewsApps.handleAction(act, el)) return;
-    if (window.HVViewsRoadmap && window.HVViewsRoadmap.handleAction(act, el)) return;
-    if (window.HVViewsUnified && window.HVViewsUnified.handleAction(act, el)) return;
-    if (window.HVQuizArena && window.HVQuizArena.handleAction(act, el)) return;
-    if (window.HVWorkshop && window.HVWorkshop.handleAction(act, el)) return;
-    if (window.HVPlaybook && window.HVPlaybook.handleAction(act, el)) return;
+    for (var mi = 0; mi < modules.length; mi++) {
+      var fn = modules[mi].onClick || modules[mi].handleClick || modules[mi].handleAction;
+      if (fn && fn(act, el)) return;
+    }
 
-    var st = window.HVSync.getState();
+    var st = window.HVStateV3.ensureState(window.HVSync.getState());
     if (act === 'goTab') { activeTab = el.getAttribute('data-val'); render(); window.scrollTo({ top: 0 }); return; }
     if (act === 'goTabFromModal') { window.HVModals.close(); activeTab = el.getAttribute('data-val'); render(); return; }
-    if (act === 'setT1Sub') { window.HVViewsLearn.ui.tab1Sub = el.getAttribute('data-val'); render(); return; }
-    if (act === 'setRmFilt') { window.HVViewsLearn.ui.roadmapFilt = el.getAttribute('data-val'); render(); return; }
-    if (act === 'setRmSrc') { window.HVViewsLearn.ui.roadmapSrc = el.getAttribute('data-val'); render(); return; }
     if (act === 'setDictSrc') { window.HVViewsLearn.ui.dictSrc = el.getAttribute('data-val'); render(); return; }
     if (act === 'setPrmSrc') { window.HVViewsLearn.ui.prmSrc = el.getAttribute('data-val'); render(); return; }
     if (act === 'setT3Sub') { window.HVViewsLearn.ui.tab3Sub = el.getAttribute('data-val'); render(); return; }
@@ -72,7 +82,9 @@ window.HVApp = (function () {
     if (act === 'setPrmAppFilt') { window.HVViewsLearn.ui.prmApp = el.getAttribute('data-val'); render(); return; }
 
     if (act === 'openUnit' || act === 'openUnitFromSearch') {
-      window.HVModals.close(); var targetId = el.getAttribute('data-id'); st.lastUnitId = targetId;
+      window.HVModals.close();
+      var targetId = el.getAttribute('data-id');
+      st.lastUnitId = targetId;
       var m = window.HVBooks && window.HVBooks.findItemMeta(targetId);
       if (m && m.book) await window.HVBooks.ensureBookLoaded(m.book.id).catch(function () {});
       window.HVSync.saveImmediate(); activeTab = 'learn'; render(); window.scrollTo({ top: 0 }); return;
@@ -104,8 +116,7 @@ window.HVApp = (function () {
     }
     if (act === 'pinUnitImprove') {
       var uId = el.getAttribute('data-uid'), ix = Number(el.getAttribute('data-idx'));
-      var uObj = window.HVBooks.getLessonData(uId);
-      var imp = uObj && uObj.improves && uObj.improves[ix];
+      var uObj = window.HVBooks.getLessonData(uId), imp = uObj && uObj.improves && uObj.improves[ix];
       if (!imp) return;
       var ref = uId + '_IMP_' + ix;
       if (!(st.items || []).some(function (x) { return x.sourceRef === ref; })) {
@@ -146,6 +157,18 @@ window.HVApp = (function () {
       window.HVSync.saveImmediate(); window.HVModals.close(); render(); toast('✅ Đã lưu vào Kho Gom (' + qs2.apps.join(', ') + ')!'); return;
     }
     if (act === 'delItem') { st.items = (st.items || []).filter(function (x) { return x.id !== el.getAttribute('data-id'); }); window.HVSync.saveImmediate(); render(); return; }
+    if (act === 'removeCustomBook') {
+      var rbid = el.getAttribute('data-id');
+      if (rbid && window.HVBooks && window.HVBooks.unregisterBook(rbid)) {
+        if (window.HVBookIDB) await window.HVBookIDB.deleteBook(rbid).catch(function () {});
+        st.customBooksIndex = (st.customBooksIndex || []).map(function (x) {
+          return x.id === rbid ? Object.assign({}, x, { deletedAt: Date.now(), updatedAt: Date.now() }) : x;
+        });
+        if (!window.HVBooks.findItemMeta(st.lastUnitId || '')) st.lastUnitId = 'U0.1.1';
+        window.HVSync.saveImmediate(); render(); toast('🗑️ Đã gỡ sạch sách ' + rbid + ' khỏi Kệ Sách & 24 Cụm!');
+      }
+      return;
+    }
 
     if (act === 'openAddPrompt') {
       window.HVModals.open('+ Thêm Lệnh AI Vào Kho',
@@ -159,19 +182,19 @@ window.HVApp = (function () {
       window.HVSync.saveImmediate(); window.HVModals.close(); render(); toast('✅ Đã thêm vào Kho Lệnh!'); return;
     }
     if (act === 'openImportUnit') {
-      window.HVModals.open('📥 Nạp Nhanh Gói Unit (JSON)', '<textarea id="impUnitTa" class="ta" style="min-height:130px;" placeholder=\'{"id":"U0.1.1","eli6":"...","flow":[...]}\'></textarea>', '<button type="button" class="btn btn-pri" data-act="doImportUnit">📥 Nạp Ngay</button>'); return;
+      window.HVModals.open('📥 Nạp Nhanh Gói Bài Học (JSON)', '<textarea id="impUnitTa" class="ta" style="min-height:130px;" placeholder=\'{"id":"U0.1.1","eli6":"...","flow":[...]}\'></textarea>', '<button type="button" class="btn btn-pri" data-act="doImportUnit">📥 Nạp Ngay</button>'); return;
     }
     if (act === 'doImportUnit') {
       try {
         var obj = JSON.parse((document.getElementById('impUnitTa') || {}).value || '');
-        if (!obj || !obj.id) throw new Error('Thiếu mã id Unit');
+        if (!obj || !obj.id) throw new Error('Thiếu mã id bài học');
         window.HV_DATA.units[obj.id] = obj; st.lastUnitId = obj.id;
-        window.HVModals.close(); activeTab = 'learn'; render(); toast('✅ Đã nạp nóng Unit ' + obj.id + '!');
+        window.HVModals.close(); activeTab = 'learn'; render(); toast('✅ Đã nạp nóng ' + obj.id + '!');
       } catch (e) { toast('Lỗi JSON: ' + e.message); }
       return;
     }
     if (act === 'openAddAppModal') {
-      window.HVModals.open('+ Thêm App Mới', '<div style="display:flex;flex-direction:column;gap:8px;"><input id="naId" class="inp" placeholder="Mã viết tắt không dấu (VD: NGHE_TA)"><input id="naName" class="inp" placeholder="Tên App (VD: App Luyện Nghe Tiếng Anh)"><input id="naKws" class="inp" placeholder="Từ khóa tự nhận diện, cách nhau bằng dấu phẩy"></div>', '<button type="button" class="btn btn-grn" data-act="saveNewApp">✅ Tạo App &amp; Thư Mục Drive</button>'); return;
+      window.HVModals.open('+ Thêm App Mới', '<div style="display:flex;flex-direction:column;gap:8px;"><input id="naId" class="inp" placeholder="Mã viết tắt không dấu (VD: NGHE_TA)"><input id="naName" class="inp" placeholder="Tên App"><input id="naKws" class="inp" placeholder="Từ khóa tự nhận diện, cách nhau dấu phẩy"></div>', '<button type="button" class="btn btn-grn" data-act="saveNewApp">✅ Tạo App &amp; Thư Mục Drive</button>'); return;
     }
     if (act === 'saveNewApp') {
       var aid2 = String((document.getElementById('naId') || {}).value || '').toUpperCase().replace(/[^A-Z0-9_]/g, ''), anm = String((document.getElementById('naName') || {}).value || '').trim();
@@ -182,11 +205,10 @@ window.HVApp = (function () {
       var c2 = window.HVSync.getConn();
       if (c2.gasUrl && c2.token) {
         var rr = await window.HVSync.apiPost({ action: 'registerCustomApp', appId: aid2, appName: anm });
-        if (rr && rr.ok) { await window.HVSync.pullFromDrive(); toast('✅ Đã tạo App ' + aid2 + ' + thư mục riêng trên Drive!'); }
+        if (rr && rr.ok) { await window.HVSync.pullFromDrive(); toast('✅ Đã tạo App ' + aid2 + ' + thư mục Drive!'); }
       } else toast('✅ Đã thêm App ' + aid2 + '!');
       window.HVModals.close(); render(); return;
     }
-
     if (act === 'doConnectGas') {
       var u = String((document.getElementById('cfgGasUrl') || {}).value || '').trim(), pin = String((document.getElementById('cfgPin') || {}).value || '').trim();
       if (!u) { toast('Hãy dán link /exec của Apps Script!'); return; }
@@ -215,10 +237,8 @@ window.HVApp = (function () {
     if (act === 'probeServerKeys') {
       toast('🩺 Đang soi dàn Key trên máy chủ GAS...');
       var pk = await window.HVSync.apiPost({ action: 'probeKeysLive' });
-      if (pk && pk.ok) {
-        var okN = (pk.results || []).filter(function (x) { return x.ok; }).length;
-        toast('🩺 Kết quả soi: ' + okN + '/' + (pk.results || []).length + ' Key đang sống!');
-      } else toast('❌ ' + ((pk && pk.error) || 'Không soi được Key'));
+      if (pk && pk.ok) toast('🩺 Kết quả soi: ' + (pk.results || []).filter(function (x) { return x.ok; }).length + '/' + (pk.results || []).length + ' Key đang sống!');
+      else toast('❌ ' + ((pk && pk.error) || 'Không soi được Key'));
       return;
     }
     if (act === 'saveModelTiers') {
@@ -230,8 +250,7 @@ window.HVApp = (function () {
         var hit = baseT.find(function (b) { return b.tier === tc; });
         if (hit && ms.length) hit.models = ms;
       });
-      st.modelTiers = baseT;
-      window.HVSync.saveImmediate(); render(); toast('✅ Đã cập nhật Bảng Model Tier toàn App!'); return;
+      st.modelTiers = baseT; window.HVSync.saveImmediate(); render(); toast('✅ Đã cập nhật Bảng Model Tier!'); return;
     }
     if (act === 'doColdBackup') {
       var bk = await window.HVSync.apiPost({ action: 'createColdBackup' });
@@ -251,35 +270,42 @@ window.HVApp = (function () {
   document.addEventListener('input', function (ev) {
     var k = ev.target && ev.target.getAttribute('data-in');
     if (!k) return;
-    if (window.HVVerify && window.HVVerify.handleInput(k, ev.target.value)) return;
-    if (window.HVViewsImprove && window.HVViewsImprove.handleInput(k, ev.target.value)) return;
-    if (window.HVViewsUnified && window.HVViewsUnified.handleInput(k, ev.target)) return;
-    if (window.HVPlaybook && window.HVPlaybook.handleInput(k, ev.target)) return;
-    if (k === 'dictQ') { window.HVViewsLearn.ui.dictQ = ev.target.value; render(); var i1 = document.querySelector('[data-in="dictQ"]'); if (i1) { i1.focus(); i1.setSelectionRange(i1.value.length, i1.value.length); } }
-    else if (k === 'prmQ') { window.HVViewsLearn.ui.prmQ = ev.target.value; render(); var i2 = document.querySelector('[data-in="prmQ"]'); if (i2) { i2.focus(); i2.setSelectionRange(i2.value.length, i2.value.length); } }
-    else if (k === 'globalSearch') { var out = document.getElementById('hvGlobalSearchOut'); if (out) out.innerHTML = window.HVModals.buildSearchHtml(ev.target.value); }
-    else if (k === 'qcAutoDetect') {
+    for (var mi = 0; mi < modules.length; mi++) {
+      var fn = modules[mi].onInput || modules[mi].handleInput;
+      if (fn && fn(k, ev.target.value, ev.target)) return;
+    }
+    if (k === 'dictQ') {
+      window.HVViewsLearn.ui.dictQ = ev.target.value;
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(function () { var box = document.getElementById('hvDictList'); if (box) box.innerHTML = window.HVViewsLearn.buildDictListHtml(); }, 120);
+    } else if (k === 'prmQ') {
+      window.HVViewsLearn.ui.prmQ = ev.target.value;
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(function () { var box = document.getElementById('hvPrmList'); if (box) box.innerHTML = window.HVViewsLearn.buildPromptListHtml(window.HVSync.getState()); }, 120);
+    } else if (k === 'globalSearch') {
+      var out = document.getElementById('hvGlobalSearchOut'); if (out) out.innerHTML = window.HVModals.buildSearchHtml(ev.target.value);
+    } else if (k === 'qcAutoDetect') {
       var txt = ((document.getElementById('qcTitle') || {}).value || '') + ' ' + ((document.getElementById('qcDetail') || {}).value || '');
       window.HVModals.setQuickApps(window.HVAuto.detectApps(txt, window.HVSync.getState().customApps));
-    }
-    else if (k === 'unitNote') {
+    } else if (k === 'unitNote') {
       var st = window.HVSync.getState(), u = ev.target.getAttribute('data-uid');
       st.progress[u] = st.progress[u] || {}; st.progress[u].note = ev.target.value;
-      window.HVSync.saveImmediate();
+      window.HVStateV3.saveDebounced(300);
     }
   });
 
   document.addEventListener('change', function (ev) {
     var k = ev.target && ev.target.getAttribute('data-chg');
     if (!k) return;
-    if (window.HVVerify && window.HVVerify.handleChange(k, ev.target.value)) return;
-    if (window.HVViewsImprove && window.HVViewsImprove.handleChange(k, ev.target)) return;
-    if (window.HVViewsUnified && window.HVViewsUnified.handleChange(k, ev.target.value)) return;
-    if (window.HVPlaybook && window.HVPlaybook.handleChange(k, ev.target.value)) return;
+    for (var mi = 0; mi < modules.length; mi++) {
+      var fn = modules[mi].onChange || modules[mi].handleChange;
+      if (fn && fn(k, ev.target)) return;
+    }
     if (k === 'selPrmApp') { window.HVViewsRoadmap.ui.selectedAppForPrm = ev.target.value; render(); }
     else if (k === 'importBackupFile' && ev.target.files && ev.target.files[0]) {
       ev.target.files[0].text().then(function (txt) {
-        window.HVSync.importJsonBackup(txt); window.HVModals.close(); render(); toast('✅ Đã khôi phục dữ liệu .json!');
+        window.HVSync.importJsonBackup(txt); window.HVStateV3.ensureState(window.HVSync.getState());
+        window.HVModals.close(); render(); toast('✅ Đã khôi phục dữ liệu .json!');
       }).catch(function (e) { toast('❌ File lỗi: ' + e.message); });
     }
   });
@@ -290,15 +316,28 @@ window.HVApp = (function () {
   });
 
   window.addEventListener('DOMContentLoaded', function () {
+    [window.HVVerify, window.HVViewsImprove, window.HVViewsApps, window.HVViewsRoadmap, window.HVViewsUnified, window.HVPromptWorkshop, window.HVQuizArena, window.HVBookStudio, window.HVBridge, window.HVPlaybookStudio].forEach(registerModule);
+    window.HVStateV3.init();
+    if (window.HVBridge) window.HVBridge.initHandshake();
+    if (window.HVBooks && window.HVBookIDB) {
+      window.HVBooks.setExternalLoader(function (bid) { return window.HVBookIDB.getBook(bid).then(function (bk) { if (bk) window.HVBooks.registerBook(bk); return Boolean(bk); }); });
+      window.HVBookIDB.hydrateAllBooksToEngine().then(function (n) { if (n > 0 && !window.HVStateV3.isUserTypingOrModal()) render(); });
+    }
     if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
       navigator.serviceWorker.register('./sw.js').catch(function () {});
     }
     render();
     var c = window.HVSync.getConn();
-    if (c.gasUrl && c.token) window.HVSync.pullFromDrive().then(function () {
-      if (window.HVBookCache) return window.HVBookCache.syncDriveManifest();
-    }).then(render).catch(function () {});
+    if (c.gasUrl && c.token) {
+      window.HVSync.pullFromDrive().then(function () {
+        window.HVStateV3.ensureState(window.HVSync.getState());
+        if (!window.HVStateV3.isUserTypingOrModal()) render();
+      }).catch(function () {});
+    }
   });
 
-  return { render: render, toast: toast, copyText: copyText, goTab: function (t) { activeTab = t; render(); window.scrollTo({ top: 0 }); } };
+  return {
+    registerModule: registerModule, render: render, toast: toast, copyText: copyText,
+    goTab: function (t) { activeTab = t; render(); window.scrollTo({ top: 0 }); }
+  };
 })();

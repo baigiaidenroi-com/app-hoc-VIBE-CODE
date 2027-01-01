@@ -1,7 +1,7 @@
 {
   "projectId": "HOC_VIEN_SOLO_ARCHITECT",
-  "version": "3.2.0",
-  "buildId": "HV-20270101-V3.2.0",
-  "stage": "V3-C — Hoàn Tất Đợt 1: Xưởng Đúc 2 Bộ Quy Trình Master A–Z + Google Docs Thật + Cây Drive 8 Mảng + Sync NotebookLM 1 Chạm + INGEST_KIT Đợt 2",
+  "version": "3.3.0",
+  "buildId": "HV-20270101-V3.3.0",
+  "stage": "V3-D — 🏆 Xưởng Đúc 2 Bộ Quy Trình Master A–Z + Xuất NotebookLM/Word + Toàn Kho Offline + INGEST_KIT Pyramid V1.1",
   "releasedAt": "01/01/2027"
 }
