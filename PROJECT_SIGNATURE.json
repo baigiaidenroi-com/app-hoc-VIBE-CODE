@@ -1,9 +1,9 @@
 {
   "project_id": "HOC_VIEN_SOLO_ARCHITECT",
   "project_name": "Học Viện Solo AI Systems Architect",
-  "version": "3.3.0",
-  "stage": "V3D_PLAYBOOK_MASTER_NLM_INGESTKIT",
-  "build_id": "HV-20270101-V3.3.0",
+  "version": "3.3.1",
+  "stage": "V3D_PLAYBOOK_MASTER_AND_AI_PACKER",
+  "build_id": "HV-20270101-V3.3.1",
   "managed_dirs": [
     "css",
     "js",

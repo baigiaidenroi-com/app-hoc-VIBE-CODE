@@ -106,7 +106,7 @@ window.HV_BOOK_CATALOG = [
     "includeInMaster": true,
     "driveFolderKey": "book_NLM_AZ",
     "scripts": [
-      "./data/books/b03_notebooklm_az.js?v=3.3.0"
+      "./data/books/b03_notebooklm_az.js?v=3.3.1"
     ],
     "chapters": [
       {
