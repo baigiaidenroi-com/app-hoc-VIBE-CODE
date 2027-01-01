@@ -45,7 +45,7 @@ window.HVViewsRoadmap = (function () {
       '<div class="ls-status" data-act="openUnit" data-id="' + esc(item.id) + '">' + stIcon + '</div>' +
       '<div class="ls-main" data-act="openUnit" data-id="' + esc(item.id) + '">' +
         '<div class="ls-top">' +
-          '<div class="ls-title"><b style="color:' + esc(item.bookColor) + ';">' + esc(item.id) + '</b> — ' + esc(item.title) + '</div>' +
+          '<div class="ls-title"><span class="ls-id-pill" style="background:' + esc(item.bookColor) + ';">' + esc(item.id) + '</span>' + esc(item.title) + '</div>' +
           (rightBadge ? '<div>' + rightBadge + '</div>' : '') +
         '</div>' +
         '<div class="ls-goal">' + esc(item.goal) + (appStr ? ' <span class="ls-apps-txt">(' + esc(appStr) + ')</span>' : '') + '</div>' +
@@ -99,7 +99,7 @@ window.HVViewsRoadmap = (function () {
       var filtered = ch.items.filter(function (it) { return matchFilt(it, st); });
       if (!filtered.length) return '';
       var pr = window.HVBooks.calcProgress(ch.items, st);
-      var rows = filtered.map(function (it) { return renderLessonRow(it, st); }).join('');
+      var rows = '<div class="ls-grid">' + filtered.map(function (it) { return renderLessonRow(it, st); }).join('') + '</div>';
       var foot = ch.gate ? ('<div class="acc-gate"><b>🏁 Cổng Kiểm Định (' + esc(ch.code) + '):</b> ' + esc(ch.gate) + '</div>') : '';
       return renderAccordion(ch.id, ch.code, ch.title, ch.sub, activeBook.color, pr, rows, foot);
     }).join('');
@@ -118,7 +118,7 @@ window.HVViewsRoadmap = (function () {
       return '<option value="' + esc(a.id) + '"' + (ui.selectedAppForPrm === a.id ? ' selected' : '') + '>' + esc(a.name) + '</option>';
     }).join('');
     var intro = '<div class="card card-strong"><div class="card-hd"><h2 class="card-title">🧭 Quy Trình Vibe Code Chuẩn A–Z (6 Giai Đoạn Khép Kín)</h2>' +
-      '<div class="chip-row"><span class="sub-txt">Điền sẵn App:</span><select class="sel" style="width:auto;padding:4px 8px;font-size:12.5px;" data-chg="selPrmApp">' + appOpts + '</select></div></div>' +
+      '<div class="chip-row"><span class="sub-txt">Điền sẵn App:</span><select class="sel" style="width:auto;padding:4px 8px;font-size:14px;" data-chg="selPrmApp">' + appOpts + '</select></div></div>' +
       '<div class="sub-txt">Bấm <b>✏️ Chỉnh &amp; Lưu</b> trên từng lệnh để cá nhân hóa cho 4 App của bạn — bản sửa tự động chảy vào Xưởng Đúc Quy Trình Master (V3-D)!</div></div>';
 
     return intro + stages.map(function (s) {
@@ -128,9 +128,9 @@ window.HVViewsRoadmap = (function () {
       var preId = 'sopPre_' + s.code;
       return '<div class="card"><div class="card-hd"><h3 class="card-title">' + esc(s.name) + '</h3>' +
         '<div class="chip-row">' + window.HVViewsLearn.renderTierBadge(s.tier) + '<span class="badge b-pri">' + esc(s.tool) + '</span></div></div>' +
-        '<div style="font-size:13.5px;margin-bottom:5px;"><b>1. Nghĩ gì:</b> ' + esc(s.think) + '</div>' +
-        '<div style="font-size:13.5px;margin-bottom:5px;"><b>2. Chuẩn bị gì:</b> ' + esc(s.prepare) + '</div>' +
-        '<div style="font-size:13.5px;margin-bottom:8px;color:var(--grn);"><b>3. Cổng Đậu/Trượt:</b> ' + esc(s.gate) + '</div>' +
+        '<div style="font-size:15px;margin-bottom:5px;"><b>1. Nghĩ gì:</b> ' + esc(s.think) + '</div>' +
+        '<div style="font-size:15px;margin-bottom:5px;"><b>2. Chuẩn bị gì:</b> ' + esc(s.prepare) + '</div>' +
+        '<div style="font-size:15px;margin-bottom:8px;color:var(--grn);"><b>3. Cổng Đậu/Trượt:</b> ' + esc(s.gate) + '</div>' +
         '<div class="prompt-card"><div class="card-hd"><b>⚔️ ' + esc(res.title) + '</b><div class="chip-row">' +
         window.HVPromptWorkshop.renderWorkshopBadges(pid, st) +
         window.HVAuto.renderTierSelectHtml(s.tier, '', 'data-sop-sel="' + esc(s.code) + '"', st.modelTiers) + '</div></div>' +
@@ -151,29 +151,26 @@ window.HVViewsRoadmap = (function () {
 
     if (ui.sub === 'sop') return seg + renderSopPlaybook(st);
 
-    var topCard = '<div class="card card-strong" style="padding:12px 14px;">' +
-      '<div class="card-hd" style="margin-bottom:6px;">' +
-        '<div><h2 class="card-title">Tiến Độ Toàn Hệ Thống: ' + pr.done + '/' + pr.total + ' Bài (' + pr.pct + '%)</h2>' +
+    var topCard = '<section class="zone-command">' +
+      '<div class="card-hd" style="margin-bottom:8px;">' +
+        '<div><h2 class="card-title">📊 Khu Điều Hành &amp; Tiến Độ: ' + pr.done + '/' + pr.total + ' Bài (' + pr.pct + '%)</h2>' +
         '<div class="sub-txt">' + books.length + ' Bộ Sách • 24 Cụm A–Z • Lơ mơ: <b>' + pr.fuzzy + '</b> • Kho gom: <b>' + (st.items || []).length + '</b></div></div>' +
         '<div class="chip-row">' +
           '<button type="button" class="btn btn-pri btn-sm" data-act="openUnit" data-id="' + esc(st.lastUnitId || 'U0.1.1') + '">▶ Học Tiếp (' + esc(st.lastUnitId || 'U0.1.1') + ')</button>' +
-          '<button type="button" class="btn btn-pur btn-sm" data-act="openQuizArena" data-val="ALL">⚡ Ôn Quiz 5 Câu</button>' +
-          '<button type="button" class="btn btn-grn btn-sm" data-act="openBookStudio">🏭 Đúc Sách PDF</button>' +
-          '<button type="button" class="btn btn-amb btn-sm" data-act="openPlaybookStudio">🏆 Đúc Quy Trình A–Z</button>' +
           '<button type="button" class="btn btn-sm" data-act="openImportUnit">📥 Nạp Bài</button>' +
         '</div></div>' +
-      '<div class="prog-track" style="height:8px;margin:6px 0 9px;"><div class="prog-fill" style="width:' + pr.pct + '%"></div></div>' +
+      '<div class="prog-track" style="height:10px;margin:8px 0 11px;"><div class="prog-fill" style="width:' + pr.pct + '%"></div></div>' +
       '<div class="chip-row">' +
         [['ALL', 'Tất cả'], ['TODO', 'Chưa học'], ['FUZZY', '⚠️ Lơ mơ'], ['DONE', '✅ Đã thông']].map(function (f) {
           return '<button type="button" class="chip ' + (ui.filt === f[0] ? 'active' : '') + '" data-act="setRmFilt" data-val="' + f[0] + '">' + f[1] + '</button>';
         }).join('') +
         '<button type="button" class="btn btn-sm" data-act="expandAllAcc">📂 Mở hết</button>' +
         '<button type="button" class="btn btn-sm" data-act="collapseAllAcc">📁 Thu gọn</button>' +
-      '</div></div>';
+      '</div></section>';
 
     var focusBar = window.HVViewsUnified.renderFocusBar(st);
     var body = (ui.sub === 'unified') ? window.HVViewsUnified.renderUnifiedView(st, ui.filt) : renderBooksMode(st);
-    return seg + topCard + focusBar + body;
+    return seg + topCard + focusBar + '<div class="zone-main">' + body + '</div>';
   }
 
   function handleClick(act, el) {
@@ -201,7 +198,7 @@ window.HVViewsRoadmap = (function () {
     }
     if (act === 'openBookSlotInfo') {
       window.HVModals.open('➕ Khe Cắm Sách Mới & Xưởng Đúc Sách (V3-C)',
-        '<div style="font-size:13.5px;display:flex;flex-direction:column;gap:8px;">' +
+        '<div style="font-size:15px;display:flex;flex-direction:column;gap:8px;">' +
         '<p style="margin:0;">Cuốn #3 (<b>🎙️ Thực Chiến NotebookLM A–Z</b>) vừa được cắm trực tiếp theo chuẩn <b>Lazy-Load</b> (tải lười khi bấm mở để bảo vệ điện thoại 2GB RAM).</p>' +
         '<div class="field-pill"><b>Ở GĐ V3-C tiếp theo:</b> Nút này sẽ mở thẳng <b>🏭 Xưởng Đúc Sách (Book Studio)</b> cho bạn thả PDF/DOCX vào cắt mẻ, xuất Super Prompt dán Gemini Web Pro và ghép thành khóa học mới trên Kệ Sách mà 0 cần deploy lại Vercel!</div></div>');
       return true;

@@ -1,0 +1,276 @@
+/* FILE: css/v3_responsive.css | V3.4.0 UX/UI PRO: FULL-WIDTH PC, 16PX TYPOGRAPHY, 60-30-10, MOBILE 360PX LOCK */
+:root {
+  --bg: #f1efe9;
+  --surface: #ffffff;
+  --surface-tint: #f8fafc;
+  --soft: #eef2f6;
+  --ink: #0f172a;
+  --muted: #475569;
+  --border: #cbd5e1;
+  --border-dark: #1e293b;
+  --zone-cmd-bg: #ffffff;
+  --zone-cmd-bd: #1d4ed8;
+  --zone-dock-bg: #e8edf5;
+  --zone-focus-bg: #fffbeb;
+  --zone-focus-bd: #d97706;
+  --fs-base: 16px;
+  --nav-h: 64px;
+}
+
+body.dark {
+  --bg: #0a101f;
+  --surface: #131d33;
+  --surface-tint: #182540;
+  --soft: #1b2842;
+  --ink: #f8fafc;
+  --muted: #a3b3c9;
+  --border: #334155;
+  --border-dark: #64748b;
+  --zone-cmd-bg: #15223b;
+  --zone-cmd-bd: #60a5fa;
+  --zone-dock-bg: #10192c;
+  --zone-focus-bg: #2a1c08;
+  --zone-focus-bd: #f59e0b;
+}
+
+html, body {
+  font-size: var(--fs-base);
+  line-height: 1.62;
+  overflow-x: clip;
+}
+
+/* 1. PC FULL-WIDTH SHELL & SMART 2-3 COLUMN GRIDS */
+.shell {
+  width: 100%;
+  max-width: none;
+  margin: 0 auto;
+  padding: 16px clamp(12px, 2.2vw, 32px) calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 86px);
+}
+
+.shelf-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.ls-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.cards-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 1080px) {
+  .ls-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .cards-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+}
+
+@media (min-width: 1520px) {
+  .shelf-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ls-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; }
+}
+
+/* 2. TYPOGRAPHY SCALE (>=13PX FLOOR, READABLE PROSE) */
+.card { padding: 16px; margin-bottom: 14px; }
+.card-title { font-size: 18px; line-height: 1.38; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.ls-title { font-size: 15.5px; font-weight: 700; line-height: 1.44; overflow-wrap: anywhere; }
+.ls-goal, .sub-txt, .acc-sub, .acc-gate { font-size: 14px; line-height: 1.54; overflow-wrap: anywhere; }
+.prose-txt { font-size: 15.5px; line-height: 1.66; white-space: pre-wrap; overflow-wrap: anywhere; }
+.prompt-pre, .hf-item { font-size: 14px; line-height: 1.58; overflow-wrap: anywhere; word-break: break-word; }
+.lesson-head-title { font-size: 18px; font-weight: 900; line-height: 1.38; overflow-wrap: anywhere; }
+
+.btn {
+  min-height: 44px;
+  padding: 9px 15px;
+  font-size: 14px;
+  line-height: 1.35;
+  white-space: normal;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.btn-sm {
+  min-height: 38px;
+  padding: 6px 12px;
+  font-size: 13.5px;
+  line-height: 1.32;
+}
+.chip, .bk-pill {
+  min-height: 36px;
+  padding: 5px 12px;
+  font-size: 13.5px;
+  line-height: 1.32;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.badge, .app-tag, .tier-badge, .phase-pill, .acc-code, .ver-pill, .sync-pill,
+.prm-ov-tag, .prm-master-tag, .ls-apps-txt, .acc-cnt, .stat-box span, .bs-kpi span,
+.flow-step, .light-item, .field-pill, .warn-box {
+  font-size: 13px;
+  line-height: 1.38;
+}
+.inp, .sel, .ta { font-size: 15px; min-height: 42px; line-height: 1.55; }
+.book-card { padding: 13px 15px; }
+.book-hd { font-size: 15.5px; flex-wrap: wrap; }
+
+/* High-contrast Book & Lesson ID pill in BOTH Light & Dark Mode */
+.ls-id-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 8px;
+  border-radius: 6px;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  vertical-align: baseline;
+  margin-right: 4px;
+}
+
+/* Remove 560px subtitle truncation on PC & enable natural wrapping */
+.acc-sub {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  max-width: none;
+  margin-top: 2px;
+}
+.acc-titles { font-size: 16px; line-height: 1.42; overflow-wrap: anywhere; }
+.acc-head, .uni-cl-head { padding: 12px 14px; align-items: flex-start; gap: 10px; }
+.acc-left { flex-wrap: wrap; align-items: flex-start; }
+.acc-body { padding: 10px 12px 12px; }
+.ls-row { margin-top: 0; padding: 11px 12px; gap: 10px; }
+.ls-top { flex-wrap: wrap; align-items: flex-start; gap: 6px 10px; }
+.ls-pin-btn {
+  min-width: 38px;
+  min-height: 38px;
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 3. 60-30-10 TONAL SECTION SEPARATION & STUDIO DOCK */
+.topbar { min-height: 58px; height: auto; padding: 6px clamp(10px, 2vw, 24px); gap: 8px; }
+.brand-btn { font-size: 16px; }
+.brand-mark { font-size: 13px; padding: 3px 8px; }
+.icon-btn { min-width: 42px; min-height: 42px; padding: 0 10px; font-size: 14px; }
+
+.pc-tabs { padding: 8px clamp(12px, 2vw, 24px); gap: 10px; }
+.pc-tab { min-height: 42px; padding: 8px 16px; font-size: 14.5px; }
+
+.studio-dock {
+  background: var(--zone-dock-bg);
+  border-bottom: 1.5px solid var(--border);
+  padding: 8px clamp(10px, 2.2vw, 32px);
+}
+.studio-dock-inner {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.dock-btn {
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  white-space: normal;
+  line-height: 1.25;
+}
+.dock-btn:hover { border-color: var(--border-dark); }
+.dock-amb { border-left: 4px solid #d97706; }
+.dock-grn { border-left: 4px solid #15803d; }
+.dock-pur { border-left: 4px solid #7c3aed; }
+.dock-pri { border-left: 4px solid #1d4ed8; }
+.dock-btn.active { background: #0f172a; color: #facc15; border-color: #0f172a; }
+body.dark .dock-btn.active { background: #facc15; color: #0f172a; border-color: #facc15; }
+
+.zone-command {
+  background: var(--zone-cmd-bg);
+  border: 1.5px solid var(--border);
+  border-top: 4px solid var(--zone-cmd-bd);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+}
+.zone-main { margin-top: 14px; }
+
+.focus-bar {
+  background: var(--zone-focus-bg);
+  border: 1.5px solid var(--zone-focus-bd);
+  border-left: 5px solid var(--zone-focus-bd);
+  border-radius: 14px;
+  padding: 12px 15px;
+  margin-bottom: 16px;
+}
+.focus-hd { font-size: 14.5px; }
+.focus-chip {
+  min-height: 38px;
+  padding: 5px 10px;
+  font-size: 13.5px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.band-box, .chk30-box, .ext-fomo-box, .ext-side-pane, .diff-pane { font-size: 14.5px; line-height: 1.58; }
+.band-hd, .cnote-hd { font-size: 14px; }
+.qa-opt { min-height: 44px; font-size: 14.5px; padding: 10px 12px; }
+.bnav-btn small { font-size: 12.5px; }
+.modal-box { max-width: 820px; }
+.toast { font-size: 14px; }
+
+/* 4. MOBILE 360PX - 720PX LOCK (ZERO OVERLAP, ZERO HORIZONTAL OVERFLOW) */
+@media (min-width: 860px) {
+  .shell { padding: 18px clamp(16px, 2.5vw, 36px) 84px; }
+}
+@media (max-width: 859px) {
+  .hide-md { display: none; }
+}
+@media (max-width: 720px) {
+  .studio-dock-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .dock-btn { font-size: 13.5px; padding: 8px 8px; }
+  .seg-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)); overflow-x: visible; gap: 6px; }
+  .seg-btn { min-height: 44px; padding: 7px 6px; font-size: 13.5px; white-space: normal; line-height: 1.28; }
+  .btn-sm { min-height: 42px; }
+  .chip, .bk-pill { min-height: 40px; }
+  .acc-head, .uni-cl-head { flex-wrap: wrap; padding: 11px 12px; }
+  .acc-left { width: 100%; }
+  .acc-right { width: 100%; justify-content: flex-end; padding-top: 2px; }
+  .acc-sub { display: block; font-size: 13.5px; }
+  .card-hd, .band-hd { align-items: flex-start; }
+  .modal-box { max-width: 100%; }
+  .card { padding: 13px; }
+  .unit-row { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 520px) {
+  .hide-sm { display: none; }
+  .topbar { padding: 6px 10px; gap: 5px; }
+  .brand-btn { font-size: 14.5px; gap: 5px; }
+  .sync-pill {
+    max-width: 118px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 6px 8px;
+    font-size: 13px;
+  }
+  .icon-btn { min-width: 40px; min-height: 40px; padding: 0 7px; }
+  .zone-command { padding: 13px; }
+}

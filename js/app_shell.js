@@ -41,9 +41,16 @@ window.HVApp = (function () {
   function render() {
     var st = window.HVStateV3.ensureState(window.HVSync.getState());
     document.body.classList.toggle('dark', Boolean(st.dark));
-    document.documentElement.style.setProperty('--fs-base', (st.fontPx || 15) + 'px');
+    if (st.v3Meta && !st.v3Meta.font34Upgraded) {
+      if (!st.fontPx || st.fontPx === 15) st.fontPx = 16;
+      st.v3Meta.font34Upgraded = true;
+    }
+    document.documentElement.style.setProperty('--fs-base', (st.fontPx || 16) + 'px');
     Array.prototype.forEach.call(document.querySelectorAll('.pc-tab, .bnav-btn'), function (b) {
       b.classList.toggle('active', b.getAttribute('data-val') === activeTab);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.dock-btn[data-studio]'), function (b) {
+      b.classList.toggle('active', b.getAttribute('data-studio') === activeTab);
     });
     updateDynamicLabels(st);
     var main = document.getElementById('hvMain');
@@ -261,7 +268,7 @@ window.HVApp = (function () {
       if (rS && rS.ok) toast('✅ Đã đồng bộ lên Google Drive!'); else window.HVModals.openSettings(); return;
     }
     if (act === 'toggleDark') { st.dark = !st.dark; window.HVSync.saveImmediate(); render(); window.HVModals.openSettings(); return; }
-    if (act === 'stepFont') { st.fontPx = Math.max(13, Math.min(20, (st.fontPx || 15) + Number(el.getAttribute('data-d')))); window.HVSync.saveImmediate(); render(); return; }
+    if (act === 'stepFont') { st.fontPx = Math.max(14, Math.min(22, (st.fontPx || 16) + Number(el.getAttribute('data-d')))); window.HVSync.saveImmediate(); render(); return; }
     if (act === 'exportBackup') { window.HVSync.exportJsonBackup(); toast('⬇️ Đã xuất file sao lưu .json!'); return; }
   }
 

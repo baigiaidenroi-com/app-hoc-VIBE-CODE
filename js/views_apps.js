@@ -55,7 +55,7 @@ window.HVViewsApps = (function () {
       '</div></div>';
 
     var strengthsHtml = (prof.strengths && prof.strengths.length) ? ('<div class="card"><div class="card-hd"><h3 class="card-title">🟢 Điểm Mạnh Đang Làm Tốt (Cần Giữ &amp; Học Theo)</h3></div>' +
-      prof.strengths.map(function (s) { return '<div style="font-size:13.5px;margin-bottom:4px;">• ' + esc(s) + '</div>'; }).join('') + '</div>') : '';
+      prof.strengths.map(function (s) { return '<div style="font-size:15px;margin-bottom:4px;">• ' + esc(s) + '</div>'; }).join('') + '</div>') : '';
 
     var lights = '<div class="card"><div class="card-hd"><h3 class="card-title">🚦 10 Đèn Sức Khỏe (Chạm đèn Đỏ nhảy về đúng bài học gốc)</h3></div>' +
       '<div class="lights-grid">' + (prof.lights || []).map(function (l) {

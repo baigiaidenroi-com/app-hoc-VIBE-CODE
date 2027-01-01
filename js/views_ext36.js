@@ -48,7 +48,7 @@ window.HVViewsExt36 = (function () {
 
     var head = '<div class="ext-card card-strong" style="border-color:' + esc(bk.color) + ';">' +
       '<div class="card-hd"><div><span class="badge ' + esc(bk.badgeCls) + '">' + esc(bk.icon) + ' ' + esc(cg.code) + (ls.pdf ? ' • ' + esc(ls.pdf) : '') + '</span> ' +
-      '<b style="font-size:16px;color:' + esc(bk.color) + ';">' + esc(ls.id) + ' — ' + esc(ls.title) + '</b></div>' +
+      '<span class="ls-id-pill" style="background:' + esc(bk.color) + ';">' + esc(ls.id) + '</span> <b class="lesson-head-title">' + esc(ls.title) + '</b></div>' +
       '<div class="chip-row">' +
         '<button type="button" class="btn btn-sm ' + (prog.status === 'done' ? 'btn-grn' : '') + '" data-act="markUnit" data-id="' + esc(kid) + '" data-st="done">✅ Đã Hiểu</button>' +
         '<button type="button" class="btn btn-sm ' + (prog.status === 'fuzzy' ? 'btn-amb' : '') + '" data-act="markUnit" data-id="' + esc(kid) + '" data-st="fuzzy">⚠️ Lơ Mơ</button>' +
@@ -68,12 +68,12 @@ window.HVViewsExt36 = (function () {
       if (Array.isArray(kData.tldr) && kData.tldr.length) {
         body += '<div class="ext-box"><div class="card-hd"><h3 class="card-title" style="color:var(--ext);">⚡ Tóm Tắt Đầy Đủ' + (ls.pdf ? ' Từ ' + esc(ls.pdf) : '') + '</h3>' +
           (kData.mantra ? '<span class="badge b-ext">🎯 ' + esc(kData.mantra) + '</span>' : '') + '</div>' +
-          kData.tldr.map(function (x) { return '<div style="font-size:13.5px;margin-bottom:3px;">• ' + esc(x) + '</div>'; }).join('') + '</div>';
+          kData.tldr.map(function (x) { return '<div style="font-size:15px;line-height:1.62;margin-bottom:3px;">• ' + esc(x) + '</div>'; }).join('') + '</div>';
       }
       if (Array.isArray(kData.sections) && kData.sections.length) {
         body += kData.sections.map(function (sec) {
           return '<div class="card" style="border-left:4px solid ' + esc(bk.color) + ';"><h3 class="card-title" style="color:' + esc(bk.color) + ';margin-bottom:6px;">' + esc(bk.icon) + ' ' + esc(sec.heading) + '</h3>' +
-            '<div style="white-space:pre-wrap;font-size:13.8px;">' + esc(sec.body) + '</div></div>';
+            '<div style="white-space:pre-wrap;font-size:15.5px;line-height:1.66;">' + esc(sec.body) + '</div></div>';
         }).join('');
       }
       if (Array.isArray(kData.hardFacts) && kData.hardFacts.length) {
@@ -86,7 +86,7 @@ window.HVViewsExt36 = (function () {
       }
       if (kData.geminiBridge) {
         body += '<div class="ext-bridge-box"><h3 class="card-title" style="margin-bottom:5px;">🔄 Chuyển Đổi Thực Chiến Sang Hệ Gemini Pro + Antigravity &amp; 4 App</h3>' +
-          '<div style="white-space:pre-wrap;font-size:13.5px;">' + esc(kData.geminiBridge) + '</div></div>';
+          '<div style="white-space:pre-wrap;font-size:15px;line-height:1.62;">' + esc(kData.geminiBridge) + '</div></div>';
       }
       if (kData.fomoNote) {
         body += '<div class="ext-fomo-box"><b>⚖️ Phản Biện Thực Tế (12GB RAM / 2GB Mobile / 0 FOMO):</b> ' + esc(kData.fomoNote) + '</div>';
@@ -98,7 +98,7 @@ window.HVViewsExt36 = (function () {
 
     var ovHtml = overlay ? ('<div class="eli6-box"><div class="card-hd"><b>✨ Kiến Thức Nâng Cấp Của Bạn (' + esc(overlay.updatedAt || '') + ')</b>' +
       (overlay.history && overlay.history.length ? '<button type="button" class="btn btn-sm" data-act="revertOverlay" data-uid="' + esc(kid) + '">↩️ Hoàn Tác (' + overlay.history.length + ')</button>' : '') +
-      '</div><div style="white-space:pre-wrap;font-size:13.5px;">' + esc(overlay.text || '') + '</div></div>') : '';
+      '</div><div style="white-space:pre-wrap;font-size:15px;line-height:1.62;">' + esc(overlay.text || '') + '</div></div>') : '';
     var noteHtml = '<div class="card"><div class="card-hd"><h3 class="card-title">📝 Ghi Chú Riêng Cho ' + esc(kid) + ' (Auto-Save Drive)</h3></div>' +
       '<textarea class="ta" data-in="unitNote" data-uid="' + esc(kid) + '" placeholder="Ghi lại ý bạn rút ra hoặc ví dụ thực hành...">' + esc(prog.note || '') + '</textarea></div>';
     var nav = '<div class="card"><div class="card-hd" style="margin:0;">' +

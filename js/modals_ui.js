@@ -27,7 +27,7 @@ window.HVModals = (function () {
       '<div class="chip-row">' + [['P0', '🔴 P0 Chặn lỗi'], ['P1', '🟠 P1 Tối ưu'], ['SCALE', '🟣 Scale-Up']].map(function (im) {
         return '<button type="button" class="chip ' + (quickImpact === im[0] ? 'active' : '') + '" data-act="qcImpact" data-val="' + im[0] + '">' + im[1] + '</button>';
       }).join('') + '</div>' +
-      '<details style="font-size:12.5px;"><summary style="cursor:pointer;font-weight:800;color:var(--pri);">+ Mở rộng đủ 7 Ô Phiếu Việc (File, Vùng cấm, Test, Luật GEMINI.md)</summary>' +
+      '<details style="font-size:14px;"><summary style="cursor:pointer;font-weight:800;color:var(--pri);">+ Mở rộng đủ 7 Ô Phiếu Việc (File, Vùng cấm, Test, Luật GEMINI.md)</summary>' +
         '<div style="display:flex;flex-direction:column;gap:6px;margin-top:7px;">' +
           '<input id="qcFile" class="inp" placeholder="📁 Địa chỉ file / dòng trong App (VD: api/ai-proxy.js dòng 342)">' +
           '<input id="qcNoGo" class="inp" placeholder="⛔ Vùng cấm đụng (VD: Giữ nguyên Neo-Brutalism CSS & link /exec)">' +
@@ -69,7 +69,7 @@ window.HVModals = (function () {
           (connected ? '<button type="button" class="btn btn-sm" data-act="probeServerKeys">🩺 Soi Key Sống</button>' : '') +
         '</div></div>' +
       '<div class="prompt-card" style="margin:0;"><b>3. Tùy Chỉnh Danh Sách Model Theo Tier (2027–2028)</b>' +
-        '<textarea id="cfgModelTiers" class="ta" style="min-height:86px;font-size:12px;">' + esc(tierLines) + '</textarea>' +
+        '<textarea id="cfgModelTiers" class="ta" style="min-height:86px;font-size:14px;">' + esc(tierLines) + '</textarea>' +
         '<div class="chip-row" style="margin-top:6px;"><button type="button" class="btn btn-sm btn-pri" data-act="saveModelTiers">💾 Lưu Bảng Model</button></div></div>' +
       '<div class="prompt-card" style="margin:0;"><b>4. Giao Diện, Sức Khỏe State &amp; Sao Lưu Ngoại Tuyến (.json)</b>' +
         '<div class="sub-txt" style="margin-top:4px;">Dung lượng State nóng (localStorage &amp; Drive Live): <b>' + sz.kb + ' KB / ' + sz.capKb + ' KB</b> (' + sz.pct + '%)</div>' +

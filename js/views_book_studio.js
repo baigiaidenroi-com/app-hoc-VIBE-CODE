@@ -137,7 +137,7 @@ window.HVBookStudio = (function () {
         '<button type="button" class="btn btn-pri btn-sm" data-act="bsCopyPrompt">📋 Copy Super Prompt M' + b.index + '</button>' +
         '<button type="button" class="btn btn-sm" data-act="bsDownloadPromptTxt">💾 Tải Gói M' + b.index + ' (.txt kéo thả Gemini)</button>' +
       '</div>' +
-      '<textarea id="bsJsonIn" class="ta" style="min-height:120px;font-family:Consolas,monospace;font-size:12px;" placeholder="Dán toàn bộ câu trả lời JSON của Gemini Web Pro cho ' + esc(b.token) + ' vào đây...">' + esc(b.rawJson || '') + '</textarea>' +
+      '<textarea id="bsJsonIn" class="ta" style="min-height:120px;font-family:Consolas,monospace;font-size:14px;" placeholder="Dán toàn bộ câu trả lời JSON của Gemini Web Pro cho ' + esc(b.token) + ' vào đây...">' + esc(b.rawJson || '') + '</textarea>' +
       (ui.pasteErr ? '<div class="sub-txt" style="color:var(--red);margin-top:4px;"><b>' + esc(ui.pasteErr) + '</b></div>' : '') +
       '<div class="chip-row" style="margin-top:7px;">' +
         '<button type="button" class="btn btn-grn btn-sm" data-act="bsValidateBatch">✅ Kiểm Toán 4 Chốt &amp; Lưu M' + b.index + '</button>' +

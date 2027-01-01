@@ -59,7 +59,7 @@ window.HVViewsLearn = (function () {
     var pinnedF = (st.focusQueue || []).indexOf(uid) !== -1;
 
     var head = '<div class="card card-strong"><div class="card-hd">' +
-      '<div><span class="badge b-pri">📘 ' + esc(ch.code) + '</span> <b style="font-size:16px;">' + esc(u.id) + ' — ' + esc(u.title) + '</b></div>' +
+      '<div><span class="badge b-pri">📘 ' + esc(ch.code) + '</span> <b class="lesson-head-title">' + esc(u.id) + ' — ' + esc(u.title) + '</b></div>' +
       '<div class="chip-row">' +
         '<button type="button" class="btn btn-sm ' + (prog.status === 'done' ? 'btn-grn' : '') + '" data-act="markUnit" data-id="' + esc(uid) + '" data-st="done">✅ Đã Hiểu</button>' +
         '<button type="button" class="btn btn-sm ' + (prog.status === 'fuzzy' ? 'btn-amb' : '') + '" data-act="markUnit" data-id="' + esc(uid) + '" data-st="fuzzy">⚠️ Lơ Mơ</button>' +
@@ -77,7 +77,7 @@ window.HVViewsLearn = (function () {
     var ovHtml = overlay ? ('<div class="eli6-box"><div class="card-hd"><b>✨ Kiến Thức Đã Nâng Cấp Của Bạn (' + esc(overlay.updatedAt || '') + ')</b><div class="chip-row">' +
       (overlay.history && overlay.history.length ? '<button type="button" class="btn btn-sm" data-act="revertOverlay" data-uid="' + esc(uid) + '">↩️ Hoàn Tác (' + overlay.history.length + ')</button>' : '') +
       (overlay.driveFileUrl ? '<a class="btn btn-sm btn-grn" href="' + esc(overlay.driveFileUrl) + '" target="_blank" rel="noopener">📂 Mở Drive</a>' : '') +
-      '</div></div><div style="white-space:pre-wrap;font-size:13.5px;">' + esc(overlay.text || '') + '</div></div>') : '';
+      '</div></div><div style="white-space:pre-wrap;font-size:15px;">' + esc(overlay.text || '') + '</div></div>') : '';
 
     var navFoot = '<div class="card"><div class="card-hd" style="margin:0;">' +
       (meta.prevId ? '<button type="button" class="btn btn-sm" data-act="openUnit" data-id="' + esc(meta.prevId) + '">◀ Bài Trước (' + esc(meta.prevId) + ')</button>' : '<span></span>') +
@@ -112,7 +112,7 @@ window.HVViewsLearn = (function () {
         return '<div class="improve-box"><div class="card-hd"><b>💡 THẺ IMPROVE ĐỂ DÀNH: ' + esc(imp.title) + '</b>' +
           '<button type="button" class="btn btn-sm ' + (exists ? 'btn-grn' : 'btn-amb') + '" data-act="pinUnitImprove" data-uid="' + esc(uid) + '" data-idx="' + i + '">' + (exists ? '✅ Đã lưu Kho Gom' : '📌 Lưu vào Kho Gom') + '</button></div>' +
           '<div class="chip-row" style="margin-bottom:6px;">' + renderAppTags(imp.apps) + '<span class="badge ' + (imp.impact === 'P0' ? 'b-err' : 'b-warn') + '">' + esc(imp.impact || 'P1') + '</span></div>' +
-          '<div style="font-size:13.5px;">' + esc(imp.detail) + '</div>' +
+          '<div style="font-size:15px;">' + esc(imp.detail) + '</div>' +
           (imp.fileHint || imp.lockRule ? '<div class="sub-txt" style="margin-top:5px;">' + (imp.fileHint ? '<b>📁 File:</b> <code>' + esc(imp.fileHint) + '</code> • ' : '') + (imp.lockRule ? '<b>🔒 Luật khóa:</b> ' + esc(imp.lockRule) : '') + '</div>' : '') + '</div>';
       }).join('');
     }
@@ -136,9 +136,9 @@ window.HVViewsLearn = (function () {
     if (Array.isArray(uData.tldr) && uData.tldr.length) {
       html += '<div class="card"><div class="card-hd"><h3 class="card-title">⚡ Tóm Tắt 30 Giây</h3>' +
         (uData.mantra ? '<span class="badge b-warn">🎯 ' + esc(uData.mantra) + '</span>' : '') + '</div>' +
-        uData.tldr.map(function (ln) { return '<div style="font-size:13.5px;margin-bottom:3px;">• ' + esc(ln) + '</div>'; }).join('') + '</div>';
+        uData.tldr.map(function (ln) { return '<div style="font-size:15px;margin-bottom:3px;">• ' + esc(ln) + '</div>'; }).join('') + '</div>';
     }
-    if (uData.eli6) html += '<div class="eli6-box"><h3 class="card-title" style="margin-bottom:6px;">🧒 Hiểu Gốc Kiểu Bé 6 Tuổi + Thuật Ngữ Chuẩn</h3><div style="white-space:pre-wrap;font-size:14px;">' + esc(uData.eli6) + '</div></div>';
+    if (uData.eli6) html += '<div class="eli6-box"><h3 class="card-title" style="margin-bottom:6px;">🧒 Hiểu Gốc Kiểu Bé 6 Tuổi + Thuật Ngữ Chuẩn</h3><div style="white-space:pre-wrap;font-size:15.5px;">' + esc(uData.eli6) + '</div></div>';
     if (Array.isArray(uData.flow) && uData.flow.length) {
       html += '<div class="card"><h3 class="card-title">➡️ Sơ Đồ Chạy Thực Tế</h3><div class="flow-strip">' +
         uData.flow.map(function (s, i) { return '<span class="flow-step">' + (i + 1) + '. ' + esc(s) + '</span>' + (i < uData.flow.length - 1 ? '<span>→</span>' : ''); }).join('') + '</div></div>';
@@ -159,7 +159,7 @@ window.HVViewsLearn = (function () {
         uData.mirror4Apps.map(function (m) {
           return '<div class="prompt-card" style="margin:0;"><div class="card-hd">' + renderAppTags([m.app]) +
             '<span class="badge ' + (m.good ? 'b-ok' : 'b-err') + '">' + (m.good ? '🟢 Tấm Gương Tốt' : '🔴 Bệnh Cần Nhớ') + '</span></div>' +
-            '<div style="font-size:13px;white-space:pre-wrap;">' + esc(m.text) + '</div></div>';
+            '<div style="font-size:14.5px;white-space:pre-wrap;">' + esc(m.text) + '</div></div>';
         }).join('') + '</div></div>';
     }
     if (Array.isArray(uData.playbook5) && uData.playbook5.length) {
@@ -189,8 +189,8 @@ window.HVViewsLearn = (function () {
         '<b style="font-size:15.5px;">' + esc(t.name) + '</b> <span class="sub-txt">(' + esc(t.vn) + ')</span></div>' +
         '<div class="chip-row">' + renderAppTags(t.apps) + '</div></div>' +
         '<div class="' + (isExt ? 'ext-box' : 'eli6-box') + '" style="margin:6px 0;"><b>🧒 Hiểu kiểu 6 tuổi:</b> ' + esc(t.eli6) + '</div>' +
-        '<div style="font-size:13.5px;margin-bottom:5px;"><b>📌 Nói thẳng:</b> ' + esc(t.plain) + '</div>' +
-        '<div style="font-size:13.5px;margin-bottom:7px;"><b>🔍 Áp dụng vào 4 App &amp; Hệ Google:</b> ' + esc(t.evidence) + '</div>' +
+        '<div style="font-size:15px;margin-bottom:5px;"><b>📌 Nói thẳng:</b> ' + esc(t.plain) + '</div>' +
+        '<div style="font-size:15px;margin-bottom:7px;"><b>🔍 Áp dụng vào 4 App &amp; Hệ Google:</b> ' + esc(t.evidence) + '</div>' +
         '<div class="prompt-card"><div class="card-hd"><b>⚔️ Câu lệnh mẫu dùng từ khóa này</b>' +
         '<button type="button" class="btn btn-pri btn-sm" data-act="copyPromptId" data-pid="DICT_' + esc(t.id) + '" data-src="dictCmd_' + esc(t.id) + '">📋 Copy</button></div>' +
         '<div class="prompt-pre" id="dictCmd_' + esc(t.id) + '">' + esc(t.promptCmd) + '</div></div></div>';
@@ -247,7 +247,7 @@ window.HVViewsLearn = (function () {
           '<button type="button" class="chip ' + (ui.prmApp === 'ALL' ? 'active' : '') + '" data-act="setPrmAppFilt" data-val="ALL">Mọi App</button>' +
           apps.map(function (a) { return '<button type="button" class="chip ' + (ui.prmApp === a.id ? 'active' : '') + '" data-act="setPrmAppFilt" data-val="' + esc(a.id) + '">' + esc(a.id) + '</button>'; }).join('') +
         '</div></div>';
-      return seg + pbar + '<div id="hvPrmList">' + buildPromptListHtml(st) + '</div>';
+      return seg + pbar + '<div id="hvPrmList" class="cards-grid-2">' + buildPromptListHtml(st) + '</div>';
     }
     var groups = [['ALL', 'Tất cả'], ['A', 'A. Hạ tầng'], ['B', 'B. Chỉ huy AI'], ['C', 'C. Bảo mật & Dữ liệu'], ['D', 'D. Double-Check'], ['E', 'E. Scale-Up']];
     var dbar = '<div class="card"><input type="search" class="inp" data-in="dictQ" value="' + esc(ui.dictQ) + '" placeholder="🔍 Tìm ' + allD.length + ' thuật ngữ không dấu (VD: rag, mcp, notebooklm, sepay)...">' +
@@ -255,7 +255,7 @@ window.HVViewsLearn = (function () {
       '<div class="chip-row" style="margin-top:6px;">' + groups.map(function (g) {
         return '<button type="button" class="chip ' + (ui.dictGrp === g[0] ? 'active' : '') + '" data-act="setDictGrp" data-val="' + g[0] + '">' + g[1] + '</button>';
       }).join('') + '</div></div>';
-    return seg + dbar + '<div id="hvDictList">' + buildDictListHtml() + '</div>';
+    return seg + dbar + '<div id="hvDictList" class="cards-grid-2">' + buildDictListHtml() + '</div>';
   }
 
   return {

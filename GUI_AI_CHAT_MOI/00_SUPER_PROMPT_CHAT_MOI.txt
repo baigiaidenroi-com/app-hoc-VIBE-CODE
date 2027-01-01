@@ -1,0 +1,37 @@
+[LỆNH KÍCH HOẠT BẮT BUỘC — BƯỚC 0 PHẢI CHẠY PYTHON ĐỌC FULL FILE ZIP ĐÍNH KÈM TRƯỚC KHI TRẢ LỜI]
+1. TUYỆT ĐỐI KHÔNG đoán mò hay bịa nội dung mã nguồn.
+2. NGAY LẬP TỨC chạy Python (`zipfile`) đọc và liệt kê TOÀN BỘ cây thư mục trong file `HV_FULL_CODE_v3.3.1_20270101_134505.zip` đính kèm (đã đóng gói 102 tệp, ~22963 dòng, có `gas_backend/`: True, có `js/state_sync.js`: True, đã tự che 2 chuỗi bí mật), sau đó đọc đầy đủ nội dung thật của:
+   - `00_MANIFEST_FOR_AI.txt`, `PROJECT_SIGNATURE.json`, `version.json`, `CODE_MAP.md`, `GEMINI.md`
+   - `index.html`, `sw.js`, `vercel.json`
+   - `css/app.css`, `css/v3_studio.css`
+   - Các tệp JS lõi: `js/app_shell.js`, `js/state_sync.js`, `js/state_v3_guard.js`, `js/books_engine.js`, `js/views_roadmap.js`, `js/views_unified.js`, `js/views_learn.js`, `js/views_ext36.js`, `js/views_book_studio.js`, `js/views_playbook.js`, `js/modals_ui.js`, `js/pc_bridge_client.js`, `js/prompt_workshop.js`, `js/quiz_arena.js`.
+3. Báo cáo ngắn bằng số liệu đo thật từ Python (tổng số tệp, phiên bản v3.3.1, số dòng từng tệp CSS/JS) trước khi đề xuất phương án hoặc viết code.
+
+================================================================================
+BỐI CẢNH BÀN GIAO 100% — DỰ ÁN "HỌC VIỆN SOLO AI SYSTEMS ARCHITECT" (v3.3.1)
+================================================================================
+- Người dùng: Giáo viên Tiếng Anh THCS (TP.HCM), solo vibe coder (không chuyên code), dùng Laptop Windows i5-8250U / 12GB RAM + Điện thoại RAM yếu 2GB.
+- Tính năng hiện có đủ 100%: 3 Bộ Sách (68 bài Full / 272 Quiz gồm Lõi 4 App 28 bài + Khóa 36 Bài + Cuốn #3 Thực Chiến NotebookLM A-Z Lazy-Load), 8 Trụ (M01..M08) -> 24 Cụm A-Z + 24 Bảng So Sánh 3 Dải + Sổ Tay Cụm, Tiêu Điểm 3 Bài, Ôn Quiz 5 Câu, Xưởng Sửa Prompt SSOT, Xưởng Đúc Sách Lai 2 Chế Độ (Web PDF.js + PC Local Bridge 127.0.0.1:8770 RapidOCR/.DOCX), Xưởng Đúc 2 Bộ Quy Trình Master A-Z (Vibe Code + Antigravity), Xuất NotebookLM/Word, Toàn Kho Offline & INGEST_KIT/.
+- Quy trình deploy 1-Click của người dùng: Thả file `.zip` mới vào `_00_DROP_ZIP_HERE\` -> nhấp đúp `2_CAP_NHAT_1_CLICK.bat`.
+
+================================================================================
+RÀO CHẮN KỸ THUẬT BẤT KHẢ XÂM PHẠM (ZERO-BREAKAGE LOCK)
+================================================================================
+1. Mọi tệp `.js`, `.css`, `.py`, `.gs` BẮT BUỘC <= 420 dòng/tệp (tách thêm `css/v3_responsive.css` nếu cần và khai báo ĐỦ trong cả `index.html` lẫn `sw.js`).
+2. Chuẩn Mobile 2GB RAM & Bảo mật: 0 `backdrop-filter`, 0 `onclick=`, 0 `alert/confirm/prompt`, 100% nội dung động thoát HTML qua `esc()`, giữ kiến trúc Plugin `HVApp.registerModule`.
+3. KHÔNG XÓA tính năng hay dữ liệu cũ; KHÔNG đụng `gas_backend/*.gs` trừ khi cần (luôn giữ nguyên link `/exec` & `STATE_MASTER_LIVE.json` < 400KB).
+4. Trước khi xuất ZIP bàn giao: BẮT BUỘC chạy `python scripts/qa_v3_crossref.py` PASS 100% (trần 420L, cú pháp JS/PY, `index.html <-> sw.js` 100% khớp, 0 sự kiện mồ côi, phiên bản mới > v3.3.1).
+
+================================================================================
+NHIỆM VỤ ĐẦU TIÊN — ĐÓNG VAI CHUYÊN GIA UX/UI ĐẠI TU GIAO DIỆN (v3.4.0)
+================================================================================
+Giải quyết dứt điểm 4 lỗi UX/UI thực tế trên bản v3.3.1:
+1. PC KHÔNG FULL MÀN HÌNH: Mở rộng `.shell` bung trọn chiều rộng PC (100% width thoáng đẹp, lưới 2-3 cột thông minh; bỏ cắt cụt `.acc-sub { max-width: 560px }`).
+2. CHỮ QUÁ BÉ: Nâng cỡ chữ gốc lên `16px` (`--fs-base: 16px`), tuyệt đối không dùng chữ dưới `13px` cho nội dung đọc / nút bấm (`card-title: 18px`, `ls-title: 15.5px`, `ls-goal / sub-txt: 14px`, `btn: 14px`, `prompt-pre: 14px`, `line-height: 1.62`).
+3. MOBILE (360px-390px) BỊ CHỒNG CHÉO & TRÀN CHỮ:
+   - Làm sạch `.topbar` Mobile: chỉ giữ Thương hiệu + Sync + 3 nút thiết yếu, KHÔNG nhồi 10 icon đè nhau trên 1 hàng 52px.
+   - Gom các Xưởng (`🏆 Quy Trình A-Z`, `🏭 Đúc Sách`, `⚡ Ôn Quiz`, `🔬 Thẩm Định`) vào Thanh Công Cụ Nhanh phân vùng rõ ràng, dễ chạm (`min-height: 44px`).
+   - Cho phép nút dài, tiêu đề bài, `.ls-top`, `.acc-head`, `.uni-cl-head` xuống dòng tự nhiên (`white-space: normal; overflow-wrap: anywhere;`), chống tràn ngang tuyệt đối (`overflow-x: clip`).
+4. PHÂN VÙNG SECTION KHOA HỌC & TINH GỌN (60-30-10 Tonal Separation): Tách rõ Khu Điều Hành/Tiến Độ, Khu Tiêu Điểm 3 Bài, Khu Nội Dung Chính, màu định danh từng Sách hài hòa cả Sáng & Dark Mode.
+
+=> Hãy chạy Python đọc FULL ZIP ngay, phân tích nhanh các điểm gãy thực tế rồi code xuất luôn gói **`HV_V3.4_UX_UI_PRO_FULLWIDTH_MOBILE.zip`** (tích lũy đủ v3.3.1 + vượt qua 100% QA) để tôi thả `_00_DROP_ZIP_HERE\` bấm `2_CAP_NHAT_1_CLICK.bat` dùng ngay!

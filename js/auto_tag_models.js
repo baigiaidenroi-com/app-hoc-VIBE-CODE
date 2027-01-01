@@ -93,7 +93,7 @@ window.HVAuto = (function () {
           return '<option value="' + val.replace(/"/g, '&quot;') + '"' + sel + '>[' + t.tier + '] ' + m + '</option>';
         }).join('') + '</optgroup>';
     }).join('');
-    return '<select class="sel" style="width:auto;max-width:100%;padding:4px 8px;font-size:12px;font-weight:800;" ' + attrPrefix + '>' + opts + '</select>';
+    return '<select class="sel" style="width:auto;max-width:100%;padding:4px 8px;font-size:14px;font-weight:800;" ' + attrPrefix + '>' + opts + '</select>';
   }
 
   return {

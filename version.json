@@ -1,7 +1,7 @@
 {
   "projectId": "HOC_VIEN_SOLO_ARCHITECT",
-  "version": "3.3.1",
-  "buildId": "HV-20270101-V3.3.1",
-  "stage": "V3.3.1 — Bổ sung 0_GOM_CODE_GUI_AI.bat (1-Click đóng gói FULL CODE sạch + che bí mật + copy Super Prompt)",
+  "version": "3.4.0",
+  "buildId": "HV-20270101-V3.4.0",
+  "stage": "V3.4.0 — UX/UI Pro: Full-Width PC, Chữ >=16px, Mobile 360px Clean Topbar + Studio Dock, 60-30-10 Tonal Separation",
   "releasedAt": "01/01/2027"
 }

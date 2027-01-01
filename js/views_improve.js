@@ -85,7 +85,7 @@ window.HVViewsImprove = (function () {
           '</div></div>' +
         '<div class="chip-row" style="margin-bottom:6px;">' + window.HVViewsLearn.renderAppTags(it.apps) +
           (it.driveFileUrl ? '<a class="btn btn-sm btn-grn" href="' + esc(it.driveFileUrl) + '" target="_blank" rel="noopener">📂 Drive</a>' : '') + '</div>' +
-        '<div style="font-size:13.5px;white-space:pre-wrap;">' + esc(it.detail || '') + '</div>' +
+        '<div style="font-size:15px;white-space:pre-wrap;">' + esc(it.detail || '') + '</div>' +
         ((it.fileHint || it.noGo || it.testCheck || it.lockRule) ? (
           '<div class="field-grid">' +
             (it.fileHint ? '<div class="field-pill"><b>📁 File/Vị trí:</b> <code>' + esc(it.fileHint) + '</code></div>' : '') +
@@ -165,7 +165,7 @@ window.HVViewsImprove = (function () {
         '<div class="chip-row">' + window.HVViewsLearn.renderAppTags(v.apps) +
         (v.driveFileUrl ? '<a class="btn btn-sm btn-grn" href="' + esc(v.driveFileUrl) + '" target="_blank" rel="noopener">📂 Báo Cáo Drive</a>' : '') + '</div></div>' +
         '<div class="sub-txt"><b>Ý tưởng gốc:</b> ' + esc(v.idea) + '</div>' +
-        '<div style="font-size:13px;margin-top:4px;">' + esc(v.factCheck || '') + '</div></div>';
+        '<div style="font-size:14.5px;margin-top:4px;">' + esc(v.factCheck || '') + '</div></div>';
     }).join('') || '<div class="card"><div class="sub-txt">Chưa có hồ sơ thẩm định nào. Bấm nút 🔬 trên thanh đỉnh để kiểm chứng bất kỳ ý tưởng/công cụ nào bạn thấy trên mạng!</div></div>';
     return bar + cards;
   }

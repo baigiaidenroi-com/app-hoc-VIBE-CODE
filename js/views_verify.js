@@ -61,9 +61,9 @@ window.HVVerify = (function () {
             (ctx.driveFileUrl ? '<a class="btn btn-sm btn-grn" href="' + esc(ctx.driveFileUrl) + '" target="_blank" rel="noopener">📂 Mở Báo Cáo Drive</a>' : '') +
           '</div></div>' +
         '<h4 style="margin:4px 0 8px;">' + esc(r.verdictTitle || '') + '</h4>' +
-        '<div style="font-size:13px;margin-bottom:6px;"><b>1. Fact-Check (Đúng/Sai bản chất):</b> ' + esc(r.factCheck || '') + '</div>' +
-        '<div style="font-size:13px;margin-bottom:6px;"><b>2. So với cái cũ của bạn:</b> ' + esc(r.diffVsCurrent || '') + '</div>' +
-        '<div style="font-size:13px;margin-bottom:6px;"><b>3. Độ hợp Laptop 12GB / Mobile 2GB / 4 App:</b> ' + esc(r.hardwareAnd4AppFit || '') + '</div>' +
+        '<div style="font-size:14.5px;margin-bottom:6px;"><b>1. Fact-Check (Đúng/Sai bản chất):</b> ' + esc(r.factCheck || '') + '</div>' +
+        '<div style="font-size:14.5px;margin-bottom:6px;"><b>2. So với cái cũ của bạn:</b> ' + esc(r.diffVsCurrent || '') + '</div>' +
+        '<div style="font-size:14.5px;margin-bottom:6px;"><b>3. Độ hợp Laptop 12GB / Mobile 2GB / 4 App:</b> ' + esc(r.hardwareAnd4AppFit || '') + '</div>' +
         '<div class="chip-row" style="margin-bottom:8px;"><span class="sub-txt">App liên quan:</span>' + window.HVViewsLearn.renderAppTags(r.suggestedApps || ['NEW_APP']) + '</div>' +
         '<div class="diff-2col">' +
           '<div class="diff-pane"><b>📄 Kiến thức hiện tại:</b>\n' + esc(ctx.currentText || '(Chưa có kiến thức gốc cho mục này)') + '</div>' +
@@ -88,7 +88,7 @@ window.HVVerify = (function () {
           '<button type="button" class="btn btn-sm" data-act="verCopyManual">📋 Copy Hỏi Gemini Chat</button>' +
         '</div></div>' +
       (!canApi ? '<div class="sub-txt" style="color:var(--amb);">Chưa nối Drive/API Key trong ⚙️ Cài Đặt: bạn vẫn có thể bấm <b>📋 Copy Hỏi Gemini Chat</b> (có Google Search), rồi dán JSON trả về vào ô dưới để cập nhật!</div>' : '') +
-      '<details style="font-size:12.5px;"><summary style="cursor:pointer;font-weight:800;color:var(--pri);">📥 Hoặc dán kết quả JSON từ Gemini Pro Chat vào đây</summary>' +
+      '<details style="font-size:14px;"><summary style="cursor:pointer;font-weight:800;color:var(--pri);">📥 Hoặc dán kết quả JSON từ Gemini Pro Chat vào đây</summary>' +
         '<textarea id="verPasteJson" class="ta" style="margin-top:6px;min-height:66px;" placeholder=\'Dán JSON {"verdict":"..."} từ Gemini Chat rồi bấm Phân tích\'></textarea>' +
         '<button type="button" class="btn btn-sm btn-pri" style="margin-top:5px;" data-act="verParseManual">✅ Đọc Kết Quả Từ Gemini Chat</button></details>' +
       resHtml + '</div>';

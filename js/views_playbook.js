@@ -108,7 +108,7 @@ window.HVPlaybookStudio = (function () {
           '<button type="button" class="chip ' + (ui.viewFmt === 'plain' ? 'active' : '') + '" data-act="pbSetFmt" data-val="plain">Plain Text (=>)</button>' +
           '<button type="button" class="btn btn-amb btn-sm" data-act="pbSaveVersion">💾 Lưu Bản Này (v' + (ui.savedDocs.length + 1) + ')</button>' +
         '</div></div>' +
-      '<textarea id="pbPreviewTa" class="ta" style="min-height:240px;font-family:Consolas,monospace;font-size:12.2px;">' + esc(shownTxt) + '</textarea>' +
+      '<textarea id="pbPreviewTa" class="ta" style="min-height:240px;font-family:Consolas,monospace;font-size:14px;">' + esc(shownTxt) + '</textarea>' +
       '<div class="sub-txt" style="margin-top:5px;">💡 Mẹo: Sau khi tinh luyện 2 nửa trên <b>Gemini Pro</b>, bạn có thể dán thẳng bản hoàn chỉnh 10/10 vào ô trên rồi bấm <b>💾 Lưu Bản Này</b> để giữ lịch sử phiên bản trên máy!</div>' +
     '</div>';
 
@@ -128,7 +128,7 @@ window.HVPlaybookStudio = (function () {
       '<div class="chip-row" style="margin-bottom:7px;">' +
         '<button type="button" class="chip ' + (ui.nlmType === 'pillar' ? 'active' : '') + '" data-act="pbNlmType" data-val="pillar">Theo 8 Mảng (M01–M08)</button>' +
         '<button type="button" class="chip ' + (ui.nlmType === 'book' ? 'active' : '') + '" data-act="pbNlmType" data-val="book">Theo Từng Cuốn Sách</button>' +
-        '<select class="sel" style="flex:1;min-width:200px;padding:5px 8px;font-size:12.5px;" data-chg="pbNlmTarget">' + nlmOpts + '</select>' +
+        '<select class="sel" style="flex:1;min-width:200px;padding:5px 8px;font-size:14px;" data-chg="pbNlmTarget">' + nlmOpts + '</select>' +
       '</div>' +
       '<div class="chip-row">' +
         '<button type="button" class="btn btn-pur btn-sm" data-act="pbExportNlmTxt">📓 Tải Nguồn NotebookLM (.txt)</button>' +

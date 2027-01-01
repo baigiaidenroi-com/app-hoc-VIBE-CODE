@@ -100,7 +100,7 @@ window.HVPromptWorkshop = (function () {
         '<div><div class="sub-txt">Cấp độ kiểm chứng:</div><select id="pwTier" class="sel">' + tierOpts + '</select></div>' +
       '</div>' +
       '<div><div class="sub-txt">Ghim vào 2 Bộ Quy Trình Master A–Z:</div><select id="pwDocs" class="sel">' + docOpts + '</select></div>' +
-      '<textarea id="pwBody" class="ta" style="min-height:150px;font-family:Consolas,monospace;font-size:12.5px;">' + esc(cur.body) + '</textarea>' +
+      '<textarea id="pwBody" class="ta" style="min-height:150px;font-family:Consolas,monospace;font-size:14px;">' + esc(cur.body) + '</textarea>' +
       '<div class="chip-row">' +
         '<button type="button" class="btn btn-pur btn-sm" data-act="pwCopyRefine">✨ Copy Nhờ Gemini Pro Tối Ưu</button>' +
         (cur.isEdited ? '<button type="button" class="btn btn-sm" data-act="pwRestoreOrig">↩️ Khôi Phục Bản Gốc</button>' : '') +

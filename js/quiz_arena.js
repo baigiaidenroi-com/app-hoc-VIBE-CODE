@@ -61,7 +61,7 @@ window.HVQuizArena = (function () {
         }).join('') +
       '</div>' +
       '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">' +
-        '<select class="sel" style="flex:1;min-width:180px;padding:5px 8px;font-size:12.5px;" data-chg="qaSetPillar">' + pOpts + '</select>' +
+        '<select class="sel" style="flex:1;min-width:180px;padding:5px 8px;font-size:14px;" data-chg="qaSetPillar">' + pOpts + '</select>' +
         '<button type="button" class="btn btn-pri btn-sm" data-act="qaRoll">🎲 Bốc 5 Câu Mới</button>' +
       '</div></div>';
 

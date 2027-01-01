@@ -88,8 +88,7 @@ window.HVViewsUnified = (function () {
         return '<div class="ls-row ' + (ps === 'done' ? 'is-done' : (ps === 'fuzzy' ? 'is-fuzzy' : '')) + '" style="border-left:4px solid ' + esc(it.bookColor) + ';">' +
           '<div class="ls-status" data-act="openUnit" data-id="' + esc(it.id) + '">' + stIcon + '</div>' +
           '<div class="ls-main" data-act="openUnit" data-id="' + esc(it.id) + '">' +
-            '<div class="ls-top"><div class="ls-title"><span class="ls-bk-dot" style="background:' + esc(it.bookColor) + ';">' + esc(it.bookIcon) + '</span> ' +
-            '<b style="color:' + esc(it.bookColor) + ';">' + esc(it.id) + '</b> — ' + esc(it.title) + roleTag + '</div></div>' +
+            '<div class="ls-top"><div class="ls-title"><span class="ls-id-pill" style="background:' + esc(it.bookColor) + ';">' + esc(it.bookIcon + ' ' + it.id) + '</span>' + esc(it.title) + roleTag + '</div></div>' +
             '<div class="ls-goal">' + esc(it.goal) + '</div>' +
           '</div>' +
           '<button type="button" class="ls-pin-btn ' + (pinnedF ? 'pinned' : '') + '" data-act="toggleFocusItem" data-id="' + esc(it.id) + '" title="Ghim vào Tiêu điểm tuần">🎯</button>' +
@@ -106,7 +105,7 @@ window.HVViewsUnified = (function () {
       '</div>';
 
       bodyHtml = '<div class="uni-cl-body">' +
-        '<div><div class="sub-txt" style="margin-bottom:4px;"><b>🧩 Bài học phân màu theo Sách (' + shownItems.length + ' bài):</b></div>' + (rows || '<div class="sub-txt">Không có bài khớp bộ lọc trạng thái.</div>') + moreBtn + '</div>' +
+        '<div><div class="sub-txt" style="margin-bottom:4px;"><b>🧩 Bài học phân màu theo Sách (' + shownItems.length + ' bài):</b></div>' + (rows ? ('<div class="ls-grid">' + rows + '</div>') : '<div class="sub-txt">Không có bài khớp bộ lọc trạng thái.</div>') + moreBtn + '</div>' +
         renderMatrixBox(cl, allItems, st) +
         noteBox +
       '</div>';
